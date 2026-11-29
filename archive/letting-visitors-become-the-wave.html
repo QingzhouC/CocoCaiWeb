@@ -44,7 +44,7 @@
       <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>After the session on SUBMERSE, our task was to look back at how the whole project was developed and suggest one way to take it further, using what we had learned about plankton. This post is my proposal, from the first thing I noticed to a plan for how it could work. It is a design proposal, not a built piece, so the process here is a sketch, a room plan, the planned logic and a small browser test of how the behaviour feels.</p>
+<p>After the session on SUBMERSE, our task was to look back at how the whole project was developed and suggest one way to take it further, using what we had learned about plankton. This post is my proposal, from the first thing I noticed to a plan for how it could work. It is a design proposal, not a built piece, so the process here is my design sketch, the planned logic and a small browser test of how the behaviour feels.</p>
 
 <h3>What I noticed</h3>
 <p>Everything about SUBMERSE is calm. It starts when you put on the headphones and the sound slowly fills your ears, and it carries on when you walk into the dark room and the projection surrounds you. I liked that calm, and I did not want to lose it.</p>
@@ -59,27 +59,8 @@
 <li>When someone moves, the video plays and the room glows blue.</li>
 <li>When everyone stands still, the sensors stop picking up any change. The video stops and the whole room slowly fades to dark.</li>
 </ol>
-<figure class="img-slot"><div class="img-slot__box"><span class="img-slot__tag">image to add</span><span class="img-slot__what">my hand-drawn sketch of the room: projector on the ceiling, sensors on the four walls, visitors moving through the blue glow</span></div><figcaption>My first sketch of the idea.</figcaption></figure>
+<figure><img src="../assets/posts/ifcb/visitors-wave-sketch.webp" alt="Hand-drawn sketch: a ceiling projector casting algae footage, a top view of the room with ultrasonic sensors on the walls around the installation, and a sensor reading a person’s movement to switch between dark and glowing" loading="lazy" width="1600" height="1093"/><figcaption>My design sketch. Left: the ceiling projector casting the algae footage. Right: the room from above, with ultrasonic sensors on the walls, their beams in yellow, and the installation in the middle. Bottom: the sensor reads a person’s movement, and the algae switch between dark and glowing.</figcaption></figure>
 <p>The headphones and the sound would stay as they are. I am only changing what starts the light.</p>
-
-<h3>The room</h3>
-<figure class="md-fig"><svg class="md__svg md__svg--cycle" viewBox="0 0 440 300" role="img" aria-label="Top view of the room: a projector in the middle of the ceiling, one ultrasonic sensor in the middle of each wall with a narrow beam, and visitors moving through the blue projection">
-<defs><radialGradient id="rg" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#3ab4ff" stop-opacity=".55"/><stop offset=".6" stop-color="#1b6dff" stop-opacity=".25"/><stop offset="1" stop-color="#1b6dff" stop-opacity="0"/></radialGradient></defs>
-<rect x="20" y="20" width="400" height="260" rx="10" fill="#0b1220"/>
-<rect x="34" y="34" width="372" height="232" rx="8" fill="url(#rg)"/>
-<g fill="#F7C948" fill-opacity=".22">
-<polygon points="220,28 196,190 244,190"/><polygon points="220,272 196,110 244,110"/>
-<polygon points="28,150 200,127 200,173"/><polygon points="412,150 240,127 240,173"/>
-</g>
-<g fill="#F7C948"><rect x="208" y="20" width="24" height="8" rx="2"/><rect x="208" y="272" width="24" height="8" rx="2"/><rect x="20" y="138" width="8" height="24" rx="2"/><rect x="412" y="138" width="8" height="24" rx="2"/></g>
-<circle cx="220" cy="150" r="11" fill="#fff"/><circle cx="220" cy="150" r="4" fill="#0b1220"/>
-<text class="md__t md__t--inv" x="220" y="176" text-anchor="middle">ceiling projector</text>
-<text class="md__t md__t--inv" x="250" y="46">ultrasonic sensor · 15° beam</text>
-<g fill="#7fd3ff"><circle cx="120" cy="210" r="6"/><circle cx="330" cy="90" r="6"/></g>
-<g stroke="#7fd3ff" stroke-width="1.5" fill="none" stroke-dasharray="3 4"><path d="M74 236 Q96 226 112 214"/><path d="M366 64 Q350 78 337 86"/></g>
-<text class="md__t md__t--inv" x="132" y="226">visitor moving</text>
-<g class="md__t--mute" font-size="10"><text class="md__t md__t--mute" x="40" y="54">blind spot</text><text class="md__t md__t--mute" x="352" y="258">blind spot</text></g>
-</svg><figcaption>Top view of the proposed room. Each sensor only sees a narrow beam, which leaves blind spots that I come back to below.</figcaption></figure>
 
 <h3>Why ultrasonic sensors</h3>
 <p>I chose ultrasonic sensors because they measure distance without touching anyone and without needing light, which matters in a room that is meant to be dark. A common module like the HC-SR04 sends out a short burst of 40 kHz sound, far above human hearing, and times how long the echo takes to come back. It works from about 2 cm to 4 m, within a beam of about 15° (SparkFun Electronics, n.d.). Because the sound travels there and back, the distance is half of the echo time multiplied by the speed of sound.</p>
