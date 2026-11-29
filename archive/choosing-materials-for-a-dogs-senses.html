@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 4 Experiment: Choosing Materials for a Dog’s Senses</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 4 Experiment: Choosing Materials for a Dog’s Senses</h1>
+      <p class="post__meta"><span class="t-en">26 oct 2026</span><span class="t-zh">2026 年 10 月 26 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>In my reading this week, O’Mahony’s book made me realise that the material is already a design decision. If something is uncomfortable, even the most intelligent sensor inside it is meaningless, because nobody will use it (O’Mahony, 2011). For my final project the “nobody” is a dog. A dog cannot tell me a bed feels wrong or a bowl tastes strange. It will simply stop using it, and then the system has no data at all. So before building anything, I went through each sense a dog relies on and asked what that means for the materials of the bowls, the bed and the collar.</p>
+
+<h3>Sight: blue and yellow</h3>
+<p>Dogs are not colour blind in the black-and-white sense. They have two types of cone instead of our three, which makes their vision similar to a person with red–green colour blindness (AKC, n.d.a). A study using an adapted colour-blindness test confirmed that dogs cannot separate red from green (Siniscalchi et al., 2017). In practice dogs see blues and yellows best, and much of the rest of the world turns into greyish browns (AKC, n.d.a).</p>
+<figure class="dv"><div class="dv__grid"><div class="dv__lab"><span>human</span><span>dog</span><span></span></div><div class="dv__col"><span class="dv__sw" style="background:#D62828"></span><span class="dv__sw" style="background:#8C7D1F"></span><span class="dv__n">red</span></div><div class="dv__col"><span class="dv__sw" style="background:#2A9D3F"></span><span class="dv__sw" style="background:#928547"></span><span class="dv__n">green</span></div><div class="dv__col"><span class="dv__sw" style="background:#F77F00"></span><span class="dv__sw" style="background:#C0AA00"></span><span class="dv__n">orange</span></div><div class="dv__col"><span class="dv__sw" style="background:#F5C518"></span><span class="dv__sw" style="background:#E9D029"></span><span class="dv__n">yellow</span></div><div class="dv__col"><span class="dv__sw" style="background:#1F6FEB"></span><span class="dv__sw" style="background:#006CE9"></span><span class="dv__n">blue</span></div><div class="dv__col"><span class="dv__sw" style="background:#7B2CBF"></span><span class="dv__sw" style="background:#0058BC"></span><span class="dv__n">purple</span></div></div><figcaption>Six colours as a person sees them (top) and an approximate dog view (bottom), simulated with a standard red–green colour-blindness model. Red and green collapse into the same dull olive, while blue and yellow stay clear.</figcaption></figure>
+<p>To check this myself, I ran six colours through a standard simulation of red–green colour blindness. Red and green, the two colours most pet products use for “good” and “bad”, become almost the same olive. Blue and yellow survive. So any part the dog needs to find, such as the bowl or the edge of the bed, will be blue or yellow and contrast strongly with the floor. That matters even more for an older dog whose eyesight is starting to fade. Indicator lights meant for the owner can be any colour, but nothing dog-facing should rely on red or green.</p>
+
+<h3>Touch: avoiding static</h3>
+<p>A dog with a thick coat, like my curly-coated dog, rubs its fur against the bed every time it turns or gets up. When two materials rub, one gives up electrons and the other takes them, and the further apart they are in the triboelectric series, the stronger the charge (Carolina Biological Supply, n.d.). Fur sits near the positive end, while polyester, polyurethane, PVC and silicone rubber sit near the negative end, with cotton close to the middle (University of Iowa, n.d.).</p>
+<figure class="tri"><div class="tri__bar"><span class="tri__end">gives up electrons (+)</span><span class="tri__end">takes electrons (−)</span></div><ol class="tri__list"><li class="tri__i tri__i--pos" style="left:4%"><span>human skin</span></li><li class="tri__i tri__i--pos" style="left:12%"><span>nylon</span></li><li class="tri__i tri__i--pos" style="left:16%"><span>wool</span></li><li class="tri__i tri__i--fur" style="left:20%"><span>fur</span></li><li class="tri__i tri__i--pos" style="left:26%"><span>silk</span></li><li class="tri__i tri__i--mid" style="left:44%"><span>cotton</span></li><li class="tri__i tri__i--mid" style="left:50%"><span>steel</span></li><li class="tri__i tri__i--mid" style="left:54%"><span>wood</span></li><li class="tri__i tri__i--neg" style="left:70%"><span>polyester</span></li><li class="tri__i tri__i--neg" style="left:76%"><span>polyurethane</span></li><li class="tri__i tri__i--neg" style="left:88%"><span>PVC (vinyl)</span></li><li class="tri__i tri__i--neg" style="left:96%"><span>silicone rubber</span></li></ol><figcaption>A simplified triboelectric series, based on common published versions. The further apart two materials are, the stronger the static when they rub (Carolina Biological Supply, n.d.). Dog fur sits near the positive end, so materials close to it, or in the middle, charge it least.</figcaption></figure>
+<p>This changed several choices. Many dog beds use polyester fleece or plush covers, which sit far from fur and are likely to build static, especially in dry winter air. A cotton or cotton canvas cover is closer to neutral. Memory foam is polyurethane, but it sits inside the cover, so the dog never rubs against it directly. For the collar, nylon webbing sits right next to fur and wool in the series, so it should charge the coat very little, and it is also light. Silicone is excellent for food contact, but as a collar band it would sit at the opposite end of the series from fur.</p>
+<p>Comfort for an older dog is not only about static. Senior dogs benefit from orthopaedic foam, and vets stress that for dogs with incontinence a waterproof liner and a washable cover are essential (SheKnows, n.d.). That suits the sensors too. The pressure sensor layer can sit between the foam and the waterproof liner, protected from accidents and invisible to the dog. This is where my earlier idea from O’Mahony’s book comes back: a soft textile sensor made with conductive fabric, rather than a hard component under the dog.</p>
+
+<h3>Smell and taste: the bowl problem</h3>
+<p>I had assumed dogs have a better sense of taste than us. They do not. Dogs have about 1,700 taste buds compared with our 9,000 (Coren, 2011). But their sense of smell is up to a million times stronger (AKC, n.d.b), and smell decides most of what we call flavour. So when people report that some silicone bowls taste bitter, a dog will almost certainly notice the smell even before the taste.</p>
+<p>That bitterness usually comes from cheap silicone. Food-grade, platinum-cured silicone is meant to transfer no taste, smell or colour, while low-grade silicone may contain fillers or curing by-products (RY Silicone, n.d.). A simple twist test helps: if the silicone turns white when pinched, it probably contains filler. Plastic is a worse option. Scratched plastic holds bacteria, and some plastics are linked to a loss of pigment on the nose and lips known as plastic dish nasal dermatitis (PetSafe, n.d.).</p>
+<p>My decision is to make the bowl itself from 304 (18/8) stainless steel, the grade recommended for pet dishes (Today’s Veterinary Nurse, n.d.), and to use silicone only for the non-slip ring underneath. Stainless steel has two drawbacks for some dogs: the noise of tags against metal, and the reflection (Today’s Veterinary Nurse, n.d.). A silicone rim and a matt finish can soften both. The steel bowl lifts out of the sensor base, so it can go in the dishwasher while the load cell stays dry.</p>
+
+<h3>Hearing: no ultrasonic sensors</h3>
+<p>This was the point I had not thought about at all. Dogs hear up to around 45 kHz, far above our 20 kHz limit (Strain, n.d.). In week 3 I planned to use ultrasonic sensors for an installation, and those sensors work at 40 kHz. To a person they are silent. To a dog they could be a constant high-pitched sound in its own home. So in this project movement and presence will be measured with load cells, pressure mats and passive infrared sensors, which make no sound. The same thinking applies to any pump, motor or fan: if it hums, it does not go near the bed.</p>
+
+<h3>Safety: the things a dog might chew</h3>
+<p>Electronics in a dog’s space must assume they will be chewed. Electrical cords and batteries are among the household items that can seriously injure pets (Texas A&amp;M University, 2024), and lithium button batteries are the most dangerous kind: one can cause severe damage to the throat or stomach within 15 to 30 minutes (Pet Poison Helpline, n.d.). So every battery will be a rechargeable pack inside a screw-closed case, cables will run inside the furniture or through chew-resistant sleeves, and no small part will be detachable.</p>
+
+<h3>The material list</h3>
+<table class="spec"><thead><tr><th>part</th><th>choose</th><th>avoid</th></tr></thead><tbody><tr><td>food and water bowls</td><td>304 (18/8) stainless steel insert, lifted out for washing</td><td>plastic, cheap silicone, unglazed or uncertified ceramic</td></tr><tr><td>non-slip ring and bowl base</td><td>platinum-cured, food-grade silicone that passes a smell and pinch test</td><td>silicone with fillers or a chemical smell</td></tr><tr><td>bed cover</td><td>tightly woven cotton or cotton canvas, removable and washable</td><td>polyester fleece and plush, which build static against fur</td></tr><tr><td>bed core</td><td>orthopaedic memory foam with a waterproof liner</td><td>thin loose fill that flattens</td></tr><tr><td>bed sensor layer</td><td>flat pressure sensor between foam and liner, never touching the dog</td><td>sensors the dog can feel or chew</td></tr><tr><td>collar band</td><td>light nylon webbing with a small sealed module</td><td>heavy modules, sharp edges, rubbery bands that drag on fur</td></tr><tr><td>electronics housing</td><td>sealed, screw-closed case, rechargeable pack inside</td><td>reachable button batteries and loose cables</td></tr><tr><td>dog-facing colours</td><td>blue and yellow, high contrast against the floor</td><td>red and green, which look the same to a dog</td></tr><tr><td>movement and presence sensing</td><td>load cells, pressure mats and silent infrared sensors</td><td>ultrasonic sensors, which dogs can hear</td></tr></tbody></table>
+
+<h3>What I will test first</h3>
+<ol class="stages">
+<li>Bowl test. Put a stainless steel bowl and two silicone bowls of different grades side by side with the same food, and record which one my dog chooses over a week.</li>
+<li>Static test. Rub a fur-covered sample against cotton, polyester fleece and nylon in dry conditions, and compare the charge with a simple electroscope.</li>
+<li>Colour test. Place a blue and a red bowl in the same spot on different days and see which one my dog finds faster.</li>
+<li>Sensor comfort. Lay a pressure mat under the current bed and check whether my dog behaves any differently.</li>
+</ol>
+<p>Thinking through each sense made it clear that the materials are part of the interface. A dog will never see my app, but it will feel the bed, smell the bowl and hear the electronics every day. If those are wrong, the data will be wrong too.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>AKC (n.d.a) <em>Are dogs color blind?</em> American Kennel Club. Available at: <a href="https://www.akc.org/expert-advice/health/are-dogs-color-blind/" target="_blank" rel="noopener">https://www.akc.org/expert-advice/health/are-dogs-color-blind/</a> (Accessed: 26 October 2026).</li>
+<li>AKC (n.d.b) <em>Can dogs taste?</em> American Kennel Club. Available at: <a href="https://www.akc.org/expert-advice/health/can-dogs-taste/" target="_blank" rel="noopener">https://www.akc.org/expert-advice/health/can-dogs-taste/</a> (Accessed: 26 October 2026).</li>
+<li>Carolina Biological Supply (n.d.) <em>The triboelectric series: an introduction for static electricity labs</em>. Available at: <a href="https://knowledge.carolina.com/uncategorized/the-triboelectric-series-an-introduction-for-static-electricity-labs/" target="_blank" rel="noopener">https://knowledge.carolina.com/uncategorized/the-triboelectric-series-an-introduction-for-static-electricity-labs/</a> (Accessed: 26 October 2026).</li>
+<li>Coren, S. (2011) <em>How good is your dog’s sense of taste?</em> Psychology Today. Available at: <a href="https://www.psychologytoday.com/us/blog/canine-corner/201104/how-good-is-your-dogs-sense-taste" target="_blank" rel="noopener">https://www.psychologytoday.com/us/blog/canine-corner/201104/how-good-is-your-dogs-sense-taste</a> (Accessed: 26 October 2026).</li>
+<li>O’Mahony, M. (2011) <em>Advanced Textiles for Health and Wellbeing</em>. London: Thames &amp; Hudson.</li>
+<li>Pet Poison Helpline (n.d.) <em>Are batteries poisonous to dogs?</em> Available at: <a href="https://petpoisonhelpline.com/pet-safety-tips/are-batteries-poisonous-to-dogs/" target="_blank" rel="noopener">https://petpoisonhelpline.com/pet-safety-tips/are-batteries-poisonous-to-dogs/</a> (Accessed: 26 October 2026).</li>
+<li>PetSafe (n.d.) <em>Best material for your pet’s dish</em>. Available at: <a href="https://www.petsafe.com/blog/best-material-for-your-pets-dish/" target="_blank" rel="noopener">https://www.petsafe.com/blog/best-material-for-your-pets-dish/</a> (Accessed: 26 October 2026).</li>
+<li>RY Silicone (n.d.) <em>Is silicone safe? A compliance-based look at toxicity, migration, and chemical safety</em>. Available at: <a href="https://rysilicone.com/?p=16226" target="_blank" rel="noopener">https://rysilicone.com/?p=16226</a> (Accessed: 26 October 2026).</li>
+<li>SheKnows (n.d.) <em>The best dog beds for older dogs</em>. Available at: <a href="https://www.sheknows.com/living/articles/1234864905/best-dog-bed-for-older-dogs/" target="_blank" rel="noopener">https://www.sheknows.com/living/articles/1234864905/best-dog-bed-for-older-dogs/</a> (Accessed: 26 October 2026).</li>
+<li>Siniscalchi, M., d’Ingeo, S., Fornelli, S. and Quaranta, A. (2017) ‘Are dogs red–green colour blind?’, <em>Royal Society Open Science</em>, 4(11), 170869. doi: 10.1098/rsos.170869.</li>
+<li>Strain, G.M. (n.d.) <em>How well do dogs and other animals hear?</em> Louisiana State University. Available at: <a href="https://www.lsu.edu/deafness/HearingRange.html" target="_blank" rel="noopener">https://www.lsu.edu/deafness/HearingRange.html</a> (Accessed: 26 October 2026).</li>
+<li>Texas A&amp;M University (2024) <em>Household threats for pets</em>. Available at: <a href="https://stories.tamu.edu/news/2024/11/07/household-threats-for-pets/" target="_blank" rel="noopener">https://stories.tamu.edu/news/2024/11/07/household-threats-for-pets/</a> (Accessed: 26 October 2026).</li>
+<li>Today’s Veterinary Nurse (n.d.) <em>Counseling clients on food bowl selection: what’s the dish?</em> Available at: <a href="https://todaysveterinarynurse.com/nutrition/counseling-clients-on-food-bowl-selection-whats-the-dish/" target="_blank" rel="noopener">https://todaysveterinarynurse.com/nutrition/counseling-clients-on-food-bowl-selection-whats-the-dish/</a> (Accessed: 26 October 2026).</li>
+<li>University of Iowa (n.d.) <em>Triboelectric series</em>. Physics and Astronomy Instructional Resources. Available at: <a href="https://instructional-resources.physics.uiowa.edu/node/5006" target="_blank" rel="noopener">https://instructional-resources.physics.uiowa.edu/node/5006</a> (Accessed: 26 October 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+</body>
+</html>
