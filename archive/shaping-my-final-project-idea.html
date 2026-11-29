@@ -60,8 +60,32 @@
 </ul>
 <p>I also want to explore a few more sensors, such as one on the door the dog uses to go outside, and one for room temperature, since dogs naturally drink more on hot days and after exercise (American Kennel Club, n.d.).</p>
 
+<h3>What is already out there</h3>
+<p>Before going further I looked more closely at what existing pet tech already does, grouped by the same parts my system would have: camera, collar, bowls and bed.</p>
+<table class="spec">
+<thead><tr><th>product</th><th>type</th><th>what it tracks</th><th>what it leaves out</th></tr></thead>
+<tbody>
+<tr><td>Furbo 360° Dog Camera</td><td>camera</td><td>barking, activity, abnormal behaviour and home emergencies, using AI on video and sound</td><td>only what one camera can see and hear, and most smart alerts need the Furbo Nanny subscription</td></tr>
+<tr><td>Tractive DOG 6</td><td>collar</td><td>GPS, activity, sleep, heart and breathing rate, barking and scratching</td><td>knows nothing about eating or drinking</td></tr>
+<tr><td>PetPace</td><td>collar</td><td>pulse, breathing, temperature, heart rate variability, activity, posture and sleep</td><td>a medical-style collar with a subscription, still a single device</td></tr>
+<tr><td>Petlibro Dockstream 2</td><td>water fountain</td><td>water intake and number of drinking sessions</td><td>tracks one pet at a time and is designed mainly for cats and small dogs</td></tr>
+<tr><td>Sure Petcare</td><td>bowls and cat flap</td><td>feeding, drinking and coming and going, through a shared hub</td><td>built around cats and microchip doors</td></tr>
+<tr><td>Carepet and Petrics</td><td>smart beds</td><td>heart rate, breathing and sleep quality (Carepet), or weight and rest (Petrics)</td><td>mostly shown at trade fairs and crowdfunding, not widely sold</td></tr>
+</tbody></table>
+<p>A few details stood out. Furbo’s camera uses AI to send alerts about abnormal behaviour and emergencies, but most of these sit behind its subscription (Furbo, n.d.). Tractive is the most advanced on the collar side. It builds a baseline of each dog’s resting heart and breathing rate after seven days (Tractive, n.d.b), and only sends a health alert when activity, sleep, vitals or scratching change over a longer period (Tractive, n.d.a). PetPace goes further into medical data, measuring vital signs every few minutes (PetPace, n.d.).</p>
+<p>On the bowl side, Petlibro’s fountain records water intake and drinking sessions, but only for one pet, and syncing data across several fountains needs a paid plan (Petlibro, n.d.). Sure Petcare is the closest thing to an ecosystem I found. Its app shows feeding, drinking and outdoor activity from its connected products in one place (Sure Petcare, n.d.), but the range is designed around cats.</p>
+<p>Smart beds are the least developed area. Carepet, shown at CES 2024, monitors heart rate, breathing and sleep quality while the dog rests (Sypnotix, 2024). Petrics went further, with a bed that had a built-in scale and climate control (CES, n.d.) and came with an activity collar (VentureBeat, n.d.). That pairing of bed and collar is the closest precedent to my idea, but it covered rest and activity only, not food or water.</p>
+
+<h3>What I learned from them</h3>
+<ul>
+<li>The idea of a personal baseline is already proven. Tractive learns each dog’s normal before it alerts, which supports my plan to start with a learning period.</li>
+<li>Almost everything runs in the cloud, and many of the most useful features need a subscription. A local system that keeps data at home would be a real difference.</li>
+<li>Ecosystems exist, but they stay inside one brand and one area, such as feeding and drinking. None of the products I looked at reads eating, drinking, sleep and activity together for a dog.</li>
+<li>Collars are already very good. Instead of building my own from scratch, I could connect an existing collar and spend my time on the parts nobody has done well yet: the bowls, the bed and the combined analysis.</li>
+</ul>
+
 <h3>Why the data is read together</h3>
-<p>A single reading is easy to misread. Drinking more might be a warning sign, or it might just be a warm afternoon after a long walk. When the bowls, collar, bed and other sensors are analysed together, the system can tell these situations apart. This is the main difference from the single-purpose products I looked at in my possibility map review.</p>
+<p>A single reading is easy to misread. Drinking more might be a warning sign, or it might just be a warm afternoon after a long walk. When the bowls, collar, bed and other sensors are analysed together, the system can tell these situations apart. This is the main difference from every product in the table above.</p>
 
 <h3>Local AI and calm alerts</h3>
 <p>All the data goes to a small computer at home, where a local AI model first learns what a normal day looks like for this particular dog. After that, it compares each day with that baseline and only alerts the owner when several signals point to the same change. The app will not name a disease. It shows what changed, so the owner can decide whether to talk to a vet.</p>
@@ -72,6 +96,15 @@
 <h3>Bibliography</h3>
 <ul>
 <li>American Kennel Club (n.d.) <em>Why is my dog drinking so much water?</em> Available at: <a href="https://www.akc.org/expert-advice/health/why-is-my-dog-drinking-so-much-water/" target="_blank" rel="noopener">https://www.akc.org/expert-advice/health/why-is-my-dog-drinking-so-much-water/</a> (Accessed: 11 October 2026).</li>
+<li>CES (n.d.) <em>What dog dreams are made of: the pet bed helping you love your pet longer</em>. Available at: <a href="https://www.ces.tech/articles/what-dog-dreams-are-made-of-the-pet-bed-helping-you-love-your-pet-longer/" target="_blank" rel="noopener">https://www.ces.tech/articles/what-dog-dreams-are-made-of-the-pet-bed-helping-you-love-your-pet-longer/</a> (Accessed: 11 October 2026).</li>
+<li>Furbo (n.d.) <em>Furbo Nanny plans</em>. Available at: <a href="https://www.furbo.com/plans" target="_blank" rel="noopener">https://www.furbo.com/plans</a> (Accessed: 11 October 2026).</li>
+<li>Petlibro (n.d.) <em>Dockstream 2 Smart Cordless Fountain</em>. Available at: <a href="https://petlibro.com/products/dockstream-2-smart-cordless-fountain-test1" target="_blank" rel="noopener">https://petlibro.com/products/dockstream-2-smart-cordless-fountain-test1</a> (Accessed: 11 October 2026).</li>
+<li>PetPace (n.d.) <em>PetPace smart collar</em>. Available at: <a href="https://petpace.com/" target="_blank" rel="noopener">https://petpace.com/</a> (Accessed: 11 October 2026).</li>
+<li>Sure Petcare (n.d.) <em>Sure Petcare</em> [Mobile app]. App Store. Available at: <a href="https://apps.apple.com/gb/app/sure-petcare/id1036175339" target="_blank" rel="noopener">https://apps.apple.com/gb/app/sure-petcare/id1036175339</a> (Accessed: 11 October 2026).</li>
+<li>Sypnotix (2024) <em>CES 2024: Carepet is the smart bed that monitors your pet’s health by Domethics</em>. Available at: <a href="https://www.sypnotix.com/reviews/ces-2024-domethics-carepet" target="_blank" rel="noopener">https://www.sypnotix.com/reviews/ces-2024-domethics-carepet</a> (Accessed: 11 October 2026).</li>
+<li>Tractive (n.d.a) <em>Dog GPS and health tracker</em>. Available at: <a href="https://tractive.com/en/pd/gps-tracker-dog?shopCountry=GB" target="_blank" rel="noopener">https://tractive.com/en/pd/gps-tracker-dog</a> (Accessed: 11 October 2026).</li>
+<li>Tractive (n.d.b) <em>Activity monitoring</em>. Available at: <a href="https://tractive.com/cs/c/activity-monitoring" target="_blank" rel="noopener">https://tractive.com/cs/c/activity-monitoring</a> (Accessed: 11 October 2026).</li>
+<li>VentureBeat (n.d.) <em>Petrics’s smart bed monitors your pet’s health</em>. Available at: <a href="https://venturebeat.com/technology/petricss-smart-bed-monitors-your-pets-health" target="_blank" rel="noopener">https://venturebeat.com/technology/petricss-smart-bed-monitors-your-pets-health</a> (Accessed: 11 October 2026).</li>
 </ul>
     </article>
   </main>
