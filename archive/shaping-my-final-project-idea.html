@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 3 Experiment: Shaping My Final Project Idea</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 3 Experiment: Shaping My Final Project Idea</h1>
+      <p class="post__meta"><span class="t-en">11 oct 2026</span><span class="t-zh">2026 年 10 月 11 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>In the possibility map session my idea was only a few lines: furniture with sensors, data on a phone, and an AI that sends an alert. After the crit I kept thinking about it, and by the end of the week it had become a clearer first version of my final project. This post sets out that version. The detailed plan, layout and storyboard will come in the following weeks.</p>
+
+<h3>Who it is for: dogs</h3>
+<p>At first I wanted to design for both cats and dogs. But this is a one-year project, and the most valuable thing I can have is a real animal to test with every day. We have a dog at home and no cat. Designing for cats would mean guessing, while designing for dogs means every prototype can be tried at home, for weeks, with an animal whose normal routine I already know. So the project now focuses on dogs.</p>
+<figure class="img-slot"><div class="img-slot__box"><span class="img-slot__tag">image to add</span><span class="img-slot__what">a photo of my dog, who will be the main tester for every prototype</span></div><figcaption>My test partner for the year.</figcaption></figure>
+
+<h3>The idea</h3>
+<p>A whole-home smart system for dogs. Instead of one gadget that tracks one thing, several connected pieces around the home each collect part of the dog’s day:</p>
+<ul>
+<li>Smart food and water bowls with built-in sensors, to measure how much the dog eats and drinks each day.</li>
+<li>A camera for general monitoring, so the owner can see what is happening.</li>
+<li>A smart collar, because a camera always has blind spots, and the collar follows the dog everywhere.</li>
+<li>A smart bed with sensors, to record how long the dog sleeps and how many times it leaves the bed at night.</li>
+</ul>
+<p>I also want to explore a few more sensors, such as one on the door the dog uses to go outside, and one for room temperature, since dogs naturally drink more on hot days and after exercise (American Kennel Club, n.d.).</p>
+
+<h3>Why the data is read together</h3>
+<p>A single reading is easy to misread. Drinking more might be a warning sign, or it might just be a warm afternoon after a long walk. When the bowls, collar, bed and other sensors are analysed together, the system can tell these situations apart. This is the main difference from the single-purpose products I looked at in my possibility map review.</p>
+
+<h3>Local AI and calm alerts</h3>
+<p>All the data goes to a small computer at home, where a local AI model first learns what a normal day looks like for this particular dog. After that, it compares each day with that baseline and only alerts the owner when several signals point to the same change. The app will not name a disease. It shows what changed, so the owner can decide whether to talk to a vet.</p>
+
+<h3>Next steps</h3>
+<p>Next I will develop the detailed plan: where each device sits in the home, a storyboard of how an owner uses the system, and the order in which I build and test each part with my dog.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>American Kennel Club (n.d.) <em>Why is my dog drinking so much water?</em> Available at: <a href="https://www.akc.org/expert-advice/health/why-is-my-dog-drinking-so-much-water/" target="_blank" rel="noopener">https://www.akc.org/expert-advice/health/why-is-my-dog-drinking-so-much-water/</a> (Accessed: 11 October 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+</body>
+</html>
