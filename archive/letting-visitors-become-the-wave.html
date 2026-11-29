@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 3 Experiment: Letting Visitors Become the Wave</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 3 Experiment: Letting Visitors Become the Wave</h1>
+      <p class="post__meta"><span class="t-en">10 oct 2026</span><span class="t-zh">2026 年 10 月 10 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>After the session on SUBMERSE, our task was to look back at how the whole project was developed and suggest one way to take it further, using what we had learned about plankton. This post is my proposal, from the first thing I noticed to a plan for how it could work. It is a design proposal, not a built piece, so the process here is a sketch, a room plan, the planned logic and a small browser test of how the behaviour feels.</p>
+
+<h3>What I noticed</h3>
+<p>Everything about SUBMERSE is calm. It starts when you put on the headphones and the sound slowly fills your ears, and it carries on when you walk into the dark room and the projection surrounds you. I liked that calm, and I did not want to lose it.</p>
+<p>But I also noticed that the visitor’s role is mostly to receive. You stand, you watch, you listen. In the version I saw in the video, the visuals carry on in the same way whatever you do. It is a strong experience, but it is not really an interaction.</p>
+<p>That felt like a gap, because the organism at the centre of the piece is interactive by nature. As I wrote in my reflection this week, dinoflagellates flash blue when the water around them is disturbed (Valiadi and Iglesias-Rodriguez, 2013). In the sea, the light only exists because something moved.</p>
+
+<h3>The idea</h3>
+<p>So my proposal is to give visitors the role of the wave. If the dinoflagellates’ rule is that movement turns into light, the room should follow the same rule.</p>
+<ol class="stages">
+<li>A projector on the ceiling plays the footage of glowing blue algae that the team has already recorded. Projecting from above covers the whole room and keeps visitors’ shadows small, so people stand inside the image rather than in front of it.</li>
+<li>Ultrasonic sensors around the four walls watch for movement.</li>
+<li>When someone moves, the video plays and the room glows blue.</li>
+<li>When everyone stands still, the sensors stop picking up any change. The video stops and the whole room slowly fades to dark.</li>
+</ol>
+<figure class="img-slot"><div class="img-slot__box"><span class="img-slot__tag">image to add</span><span class="img-slot__what">my hand-drawn sketch of the room: projector on the ceiling, sensors on the four walls, visitors moving through the blue glow</span></div><figcaption>My first sketch of the idea.</figcaption></figure>
+<p>The headphones and the sound would stay as they are. I am only changing what starts the light.</p>
+
+<h3>The room</h3>
+<figure class="md-fig"><svg class="md__svg md__svg--cycle" viewBox="0 0 440 300" role="img" aria-label="Top view of the room: a projector in the middle of the ceiling, one ultrasonic sensor in the middle of each wall with a narrow beam, and visitors moving through the blue projection">
+<defs><radialGradient id="rg" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#3ab4ff" stop-opacity=".55"/><stop offset=".6" stop-color="#1b6dff" stop-opacity=".25"/><stop offset="1" stop-color="#1b6dff" stop-opacity="0"/></radialGradient></defs>
+<rect x="20" y="20" width="400" height="260" rx="10" fill="#0b1220"/>
+<rect x="34" y="34" width="372" height="232" rx="8" fill="url(#rg)"/>
+<g fill="#F7C948" fill-opacity=".22">
+<polygon points="220,28 196,190 244,190"/><polygon points="220,272 196,110 244,110"/>
+<polygon points="28,150 200,127 200,173"/><polygon points="412,150 240,127 240,173"/>
+</g>
+<g fill="#F7C948"><rect x="208" y="20" width="24" height="8" rx="2"/><rect x="208" y="272" width="24" height="8" rx="2"/><rect x="20" y="138" width="8" height="24" rx="2"/><rect x="412" y="138" width="8" height="24" rx="2"/></g>
+<circle cx="220" cy="150" r="11" fill="#fff"/><circle cx="220" cy="150" r="4" fill="#0b1220"/>
+<text class="md__t md__t--inv" x="220" y="176" text-anchor="middle">ceiling projector</text>
+<text class="md__t md__t--inv" x="250" y="46">ultrasonic sensor · 15° beam</text>
+<g fill="#7fd3ff"><circle cx="120" cy="210" r="6"/><circle cx="330" cy="90" r="6"/></g>
+<g stroke="#7fd3ff" stroke-width="1.5" fill="none" stroke-dasharray="3 4"><path d="M74 236 Q96 226 112 214"/><path d="M366 64 Q350 78 337 86"/></g>
+<text class="md__t md__t--inv" x="132" y="226">visitor moving</text>
+<g class="md__t--mute" font-size="10"><text class="md__t md__t--mute" x="40" y="54">blind spot</text><text class="md__t md__t--mute" x="352" y="258">blind spot</text></g>
+</svg><figcaption>Top view of the proposed room. Each sensor only sees a narrow beam, which leaves blind spots that I come back to below.</figcaption></figure>
+
+<h3>Why ultrasonic sensors</h3>
+<p>I chose ultrasonic sensors because they measure distance without touching anyone and without needing light, which matters in a room that is meant to be dark. A common module like the HC-SR04 sends out a short burst of 40 kHz sound, far above human hearing, and times how long the echo takes to come back. It works from about 2 cm to 4 m, within a beam of about 15° (SparkFun Electronics, n.d.). Because the sound travels there and back, the distance is half of the echo time multiplied by the speed of sound.</p>
+<p class="formula">distance = (echo time × 343 m/s) ÷ 2</p>
+<p>The part I had to think about is that a sensor does not see movement directly. It only sees distance. A visitor standing still in front of it still sends back an echo, just the same echo every time. So movement has to be worked out by comparing each reading with the one before. If the distance changes by more than a few centimetres, someone moved. If the numbers stay the same, the room reads as still, even with people inside. This actually fits the idea, because the room responds to motion, not to presence, just like the algae.</p>
+
+<h3>How it works</h3>
+<figure class="fig-wide"><ol class="pipe pipe--4">
+<li class="pipe__step"><span class="pipe__n">01</span><b>sense</b><span class="pipe__what">each sensor sends a 40 kHz ping and times the echo</span><span class="pipe__out">distance in cm</span></li>
+<li class="pipe__step"><span class="pipe__n">02</span><b>compare</b><span class="pipe__what">the new distance is checked against the last reading</span><span class="pipe__out">changed by more than 5 cm?</span></li>
+<li class="pipe__step pipe__step--here"><span class="pipe__n">03</span><b>glow</b><span class="pipe__what">yes: the algae video plays and the brightness rises</span><span class="pipe__out">room glows blue</span></li>
+<li class="pipe__step"><span class="pipe__n">04</span><b>rest</b><span class="pipe__what">no change for a few seconds: the video pauses and the light fades</span><span class="pipe__out">room goes dark</span></li>
+</ol><figcaption>The loop the system would run many times a second.</figcaption></figure>
+<p>Below is the logic I have planned for one sensor, written for an Arduino. The board does not control the projector directly. It sends a simple GLOW or FADE message to the computer playing the video, and the computer raises or lowers the brightness gradually. I have not built or tested this yet. It is the plan for how the parts talk to each other.</p>
+<pre><code>// one sensor shown here, the real room repeats this for all four
+const int TRIG = 9, ECHO = 10;
+const float MOVE_CM = 5.0;             // a change bigger than this counts as movement
+const unsigned long STILL_MS = 4000;   // how long it must stay still before fading
+
+float lastCm = 0;
+unsigned long lastMove = 0;
+
+float readCm() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);   // send the ping
+  digitalWrite(TRIG, LOW);
+  unsigned long t = pulseIn(ECHO, HIGH, 30000);      // echo time in microseconds
+  return t * 0.0343 / 2;                             // time to distance in cm
+}
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  float cm = readCm();
+  if (cm &gt; 0 &amp;&amp; abs(cm - lastCm) &gt; MOVE_CM) lastMove = millis();
+  lastCm = cm;
+  bool moving = millis() - lastMove &lt; STILL_MS;
+  Serial.println(moving ? "GLOW" : "FADE");   // read by the computer playing the video
+  delay(60);
+}</code></pre>
+
+<h3>Testing the feeling first</h3>
+<p>Before thinking about hardware, I wanted to check how the behaviour feels. This small sketch stands in for the room. Moving over the box plays the part of a visitor moving, and stopping plays the part of standing still.</p>
+<figure class="sim"><div class="sim__room" id="sim"><canvas></canvas><span class="sim__hint">move here</span><div class="sim__hud"><span id="simS">sensors: still</span><span id="simP">projection: off</span></div></div><figcaption>A browser sketch of the behaviour. Move your mouse or finger over the box to make it glow. Stop, and after a few seconds it fades.</figcaption></figure>
+<script>
+(()=>{const box=document.getElementById('sim'),cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),hint=box.querySelector('.sim__hint'),sS=document.getElementById('simS'),sP=document.getElementById('simP');
+let W=0,H=0;function size(){const d=Math.min(window.devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+const STILL=2500;let last=null,lastMove=-1e9,level=0,run=false,raf=0;const sparks=[];
+const blobs=Array.from({length:7},(_,i)=>({p:i*1.7,k:.6+Math.random()*.8,r:.25+Math.random()*.2}));
+box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(last){const d=Math.hypot(x-last.x,y-last.y);if(d>2){lastMove=performance.now();const n=Math.min(6,d/4);for(let i=0;i<n;i++)sparks.push({x:x+(Math.random()-.5)*34,y:y+(Math.random()-.5)*34,r:3+Math.random()*5,a:1})}}last={x,y}});
+box.addEventListener('pointerleave',()=>{last=null});
+function frame(t){const moving=t-lastMove<STILL;level+=((moving?1:0)-level)*(moving?.06:.012);
+ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='#05070d';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+if(level>.005){for(const b of blobs){const x=W*(.5+.38*Math.sin(t*.00018*b.k+b.p)),y=H*(.5+.34*Math.cos(t*.00023*b.k+b.p*1.3)),R=Math.max(W,H)*b.r;const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(40,150,255,.5)');g.addColorStop(1,'rgba(20,80,255,0)');ctx.globalAlpha=level*.85;ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}}
+for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.a-=moving?.012:.025;if(s.a<=0){sparks.splice(i,1);continue}const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*4);g.addColorStop(0,'rgba(170,230,255,1)');g.addColorStop(.3,'rgba(60,170,255,.6)');g.addColorStop(1,'rgba(30,90,255,0)');ctx.globalAlpha=s.a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r*4,0,7);ctx.fill()}
+hint.style.opacity=level>.05?0:1;sS.textContent='sensors: '+(moving?'moving':'still');sP.textContent='projection: '+(moving?'on':level>.03?'fading':'off');
+if(run)raf=requestAnimationFrame(frame)}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;size();raf=requestAnimationFrame(frame)}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(box)})();
+</script>
+<p>Making this showed me that the fade matters more than the glow. If the light cuts off the moment you stop, it feels like a motion-sensor light in a corridor, which is the opposite of calm. A slow fade over a few seconds feels more like water settling after a wave. It also creates a small moment of choice: people notice that if they want the light back, they have to move.</p>
+
+<h3>Problems I still need to solve</h3>
+<ul>
+<li>Coverage. With 15° beams, four sensors leave large blind spots, especially in the corners. I would need more sensors per wall, or to aim them across the paths people are most likely to walk.</li>
+<li>Textiles. SUBMERSE uses sheer smart textiles. Soft fabric could absorb or scatter the sound and give false readings, so the sensors would need a clear line of sight, and this needs testing in the real space.</li>
+<li>Sensors hearing each other. Several sensors pinging at once can pick up each other’s echoes, so they should take turns.</li>
+<li>Shared control. In a group, one person moving lights the room for everyone. That could feel shared and playful, or annoying for someone who wants stillness. A later version could glow only near the movement, closer to how a wave lights only the water it touches.</li>
+</ul>
+
+<h3>What I take from this</h3>
+<p>This task made me look at SUBMERSE as a set of decisions rather than a finished artwork. Their choice was calm and contemplation. Mine keeps the calm but adds one rule that comes straight from the organism. It also changed how I think about interaction in my own work. The simplest interaction is not always a button or a screen. Sometimes it is just deciding what the space should do when people move, and what it should do when they stop.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Immersive Arts (2025) <em>SUBMERSE</em>. Available at: <a href="https://immersivearts.uk/projects/submerse/" target="_blank" rel="noopener">https://immersivearts.uk/projects/submerse/</a> (Accessed: 10 October 2026).</li>
+<li>SparkFun Electronics (n.d.) <em>Ultrasonic Distance Sensor - HC-SR04</em>. Available at: <a href="https://www.sparkfun.com/products/retired/13959" target="_blank" rel="noopener">https://www.sparkfun.com/products/retired/13959</a> (Accessed: 10 October 2026).</li>
+<li>Valiadi, M. and Iglesias-Rodriguez, D. (2013) ‘Understanding bioluminescence in dinoflagellates: how far have we come?’, <em>Microorganisms</em>, 1(1), pp. 3–25. doi: 10.3390/microorganisms1010003.</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+</body>
+</html>
