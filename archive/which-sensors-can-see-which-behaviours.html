@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 6 Experiment: Which Sensors Can See Which Behaviours?</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 6 Experiment: Which Sensors Can See Which Behaviours?</h1>
+      <p class="post__meta"><span class="t-en">16 nov 2026</span><span class="t-zh">2026 年 11 月 16 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>Last week’s session ended with a question on my notes: are they sleeping? The camera shows very little, there is no sound and almost no movement. In my reading this week I learned that changes in behaviour, such as restless sleep, repeated licking or new fears, can be the first signs of pain or illness. This post takes the next step. For each behaviour, which sensor in my system could actually notice it?</p>
+<figure><img src="../assets/posts/week6/notes-practice-plan.webp" alt="Handwritten notes asking are they sleeping, with arrows to visual, sound, movement, bed and collar heart rate" loading="lazy" width="1022" height="1200" style="max-width:520px;margin:0 auto;display:block"/><figcaption>The question that started this experiment, from my week 6 notes.</figcaption></figure>
+
+<h3>The sensor map</h3>
+<p>I listed the behaviours that matter for a dog’s health and checked them against the seven sensors in my plan. A filled dot means the sensor is the main way to detect the behaviour. An empty dot means it adds context or helps confirm it.</p>
+<figure class="ccfig"><table class="spec mxt"><thead><tr><th>behaviour</th><th>bowl scales</th><th>bed pressure mat</th><th>collar motion sensor</th><th>camera</th><th>microphone</th><th>front door sensor</th><th>room temperature</th></tr></thead><tbody><tr><td>how much and how fast the dog eats</td><td><span class="mx mx--p">●</span></td><td></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--s">○</span></td><td></td><td></td><td></td></tr><tr><td>how much the dog drinks</td><td><span class="mx mx--p">●</span></td><td></td><td><span class="mx mx--s">○</span></td><td></td><td></td><td></td><td><span class="mx mx--s">○</span></td></tr><tr><td>total sleep and night waking</td><td></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--s">○</span></td><td></td><td></td><td></td></tr><tr><td>breathing rate while asleep</td><td></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--s">○</span></td><td></td><td></td><td></td><td><span class="mx mx--s">○</span></td></tr><tr><td>body weight over weeks</td><td></td><td><span class="mx mx--p">●</span></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>activity, walks and limping</td><td></td><td></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--s">○</span></td><td></td><td><span class="mx mx--s">○</span></td><td></td></tr><tr><td>scratching, licking, head shaking</td><td></td><td></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--s">○</span></td><td></td><td></td></tr><tr><td>pacing or restlessness at night</td><td></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--s">○</span></td><td></td><td></td><td></td></tr><tr><td>whining, barking, sudden fear of noise</td><td></td><td></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--p">●</span></td><td></td><td></td></tr><tr><td>trips outside to the toilet</td><td></td><td></td><td><span class="mx mx--s">○</span></td><td></td><td></td><td><span class="mx mx--p">●</span></td><td></td></tr><tr><td>is anyone at home?</td><td></td><td></td><td></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--p">●</span></td><td></td></tr></tbody></table><figcaption>Which sensor sees which behaviour. ● main source, ○ supporting source.</figcaption></figure>
+<p>Reading the map row by row was more useful than I expected. Almost every behaviour needs at least two sensors, and no sensor is useful on its own. The collar appears in the most rows, which supports keeping it even though the camera covers the same room. The bed pressure mat is the most surprising: one flat sensor could give sleep time, night waking, weight and breathing rate.</p>
+
+<h3>Example: is the dog asleep?</h3>
+<p>Here is how the system could answer my tutor’s question by combining weak signals.</p>
+<figure class="fig-wide"><ol class="pipe pipe--4">
+<li class="pipe__step"><span class="pipe__n">bed</span><b>lying in the bed?</b><span class="pipe__what">pressure mat shows weight spread in one place</span><span class="pipe__out">yes, for 40 minutes</span></li>
+<li class="pipe__step"><span class="pipe__n">collar</span><b>still?</b><span class="pipe__what">motion sensor shows almost no movement</span><span class="pipe__out">only small shifts</span></li>
+<li class="pipe__step"><span class="pipe__n">bed</span><b>breathing slow and even?</b><span class="pipe__what">chest movement shows up as a regular rhythm on the mat</span><span class="pipe__out">about 14 breaths a minute</span></li>
+<li class="pipe__step pipe__step--here"><span class="pipe__n">result</span><b>asleep</b><span class="pipe__what">all three agree, so the system logs sleep</span><span class="pipe__out">checked against camera in the pilot</span></li>
+</ol><figcaption>How three weak signals could answer “are they sleeping?” together. The numbers are an illustration, not real data.</figcaption></figure>
+
+<h3>Example: breathing rate in sleep</h3>
+<p>Breathing rate while asleep is one of the few numbers vets already ask owners to count at home. A normal rate at rest or in sleep is between 15 and 30 breaths a minute, and rates consistently above 30 are treated as raised (VCA Animal Hospitals, n.d.). One cardiology service asks owners to call if the rate rises 20 to 30 percent above the pet’s normal for three days in a row (University of Missouri Veterinary Health Center, n.d.). That is exactly the kind of rule my system could follow automatically: learn this dog’s normal, then watch for a sustained rise. Because the bed already holds a pressure sensor, this could come with no extra hardware.</p>
+
+<h3>Context sensors</h3>
+<p>Two sensors in the map do not watch the dog at all. The room temperature sensor explains changes: more drinking or panting on a hot day should not cause an alert. The front door sensor tells the system whether people are at home and when the dog goes out, which matters because a dog behaves differently when it is alone. Together with the date and season, these let the AI compare a Tuesday in December with other days in December, not with July.</p>
+
+<h3>What the sensors cannot do</h3>
+<p>Every row in the map is a behaviour, never a diagnosis. The sensors can tell an owner that their dog has been waking three times a night for a week, or licking its front paw much more than usual. They cannot say why. That stays with the vet.</p>
+<figure><img src="../assets/posts/week6/lego-room-angle.webp" alt="A Lego model of a room with a dog bed, two bowls and a camera" loading="lazy" width="1400" height="788"/><figcaption>The Lego model from the session. Each object now has a clear list of behaviours it is responsible for.</figcaption></figure>
+
+<h3>Next step</h3>
+<p>The December pilot at home will test the first part of this map with the camera, the collar and the bowls. I will use the camera recordings and a written log as ground truth, and check whether each sensor really sees what the map says it should.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>University of Missouri Veterinary Health Center (n.d.) <em>At-home monitoring of pets with heart disease</em>. Available at: <a href="https://vhc.missouri.edu/small-animal-hospital/cardiology/at-home-monitoring-of-pets-with-heart-disease/" target="_blank" rel="noopener">https://vhc.missouri.edu/small-animal-hospital/cardiology/at-home-monitoring-of-pets-with-heart-disease/</a> (Accessed: 16 November 2026).</li>
+<li>VCA Animal Hospitals (n.d.) <em>Home breathing rate evaluation</em>. Available at: <a href="https://vcahospitals.com/know-your-pet/home-breathing-rate-evaluation" target="_blank" rel="noopener">https://vcahospitals.com/know-your-pet/home-breathing-rate-evaluation</a> (Accessed: 16 November 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+</body>
+</html>

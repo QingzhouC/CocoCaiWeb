@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 6 Reflection: Building My Idea in Lego</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 6 Reflection: Building My Idea in Lego</h1>
+      <p class="post__meta"><span class="t-en">13 nov 2026</span><span class="t-zh">2026 年 11 月 13 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>This week’s session was about user experience and interaction. When I explained my final project, a whole-home system that watches a dog’s daily life, the tutor did not ask about sensors or code, but handed me a box of Lego and asked me to build the room.</p>
+<figure><img src="../assets/posts/week6/lego-room-top.webp" alt="Top view of a Lego room with a pink sofa, a purple dog bed, two round bowls, a small camera and sticky notes around it" loading="lazy" width="1400" height="788"/><figcaption>My Lego room: sofa, dog bed, water and food bowls with sensors on them, and a camera in the corner. The sticky notes are the questions it raised.</figcaption></figure>
+
+<h3>What building it showed me</h3>
+<p>I built a sofa, a dog bed and the two bowls, and put a small sensor piece on each. In one corner I placed a camera to track movement, and I noted that I also wanted to measure the room’s temperature. Everything sends data to the owner’s phone, so I drew the owner outside the room.</p>
+<p>Building it by hand was slower than drawing, and that was the point. Every object forced a question: what exactly does this measure, and what type of data is it? A sticky note that just said “are they at home?” turned out to be the owner’s first question, and none of my sensors answered it directly.</p>
+
+<h3>Starting from the owner</h3>
+<p>The tutor then turned it around. Instead of asking what my sensors could collect, the tutor asked: as an owner, what do you want to know? My answer was that I want to know if something changes, early enough to act. That led to the line I boxed on the page: capture behaviour change.</p>
+<figure><img src="../assets/posts/week6/notes-practice-plan.webp" alt="Handwritten notes titled Research and Practice Plan: a December pilot at home with camera, collar and food and water bowls, the question are they sleeping with possible signals, AI prediction, and the boxed phrase capture behaviour change" loading="lazy" width="1022" height="1200" style="max-width:560px;margin:0 auto;display:block"/><figcaption>My notes from the conversation.</figcaption></figure>
+<p>We tested this on a simple question: is the dog sleeping? From the camera there is not much to see. There is no sound. There is almost no movement. The bed might tell me something, and the collar could add heart rate. No single sensor answers the question, but together they might.</p>
+
+<h3>Data has a context</h3>
+<p>We also talked about what else the data needs. The same behaviour means different things at different times, in different weather and seasons. An AI model would need to compare like with like, perhaps over a week or a month. And the owner’s own behaviour, such as being at home or away, is part of the picture too.</p>
+<figure><img src="../assets/posts/week6/notes-data.webp" alt="Handwritten notes: data, time, weather, month, season, AI over a week or month, and interactions of owner and pet" loading="lazy" width="1200" height="608"/><figcaption>The context the data needs, from the same session.</figcaption></figure>
+
+<h3>What changes now</h3>
+<p>Until now I had been designing from the hardware outward. This session moved the starting point to the owner’s question and the dog’s behaviour. My plan is a small pilot at home in December with a camera, a collar and the bowls. Before that, I need to understand which behaviours actually point to health problems, which is what I am reading about next.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Week 6 session (2026) <em>User experience and interaction</em> [Tutorial]. Experimental Practice and Research, 13 November.</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+</body>
+</html>
