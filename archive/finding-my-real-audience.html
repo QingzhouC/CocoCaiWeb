@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 5 Experiment: Finding My Real Audience</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 5 Experiment: Finding My Real Audience</h1>
+      <p class="post__meta"><span class="t-en">9 nov 2026</span><span class="t-zh">2026 年 11 月 9 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>The lecture’s pitch worksheet kept asking the same question: who is it for? For most projects that has one answer. For my final project, a whole-home smart system that watches a dog’s daily life, it has at least two. The hardware is for the dog. The app is for people. And “people” turns out to be a whole family, from young children to grandparents. This post is my attempt to work out who my real audience is, and what that means for the app.</p>
+
+<h3>How big is the audience?</h3>
+<p>In the UK, 30% of adults now have a dog, an estimated 11.1 million pet dogs, a record high (PDSA, 2025a). Owners also see their pets as part of their wellbeing: 88% say owning a pet makes them mentally healthier (PDSA, 2025b). So the market is large, but more importantly it is emotional. People are not buying a gadget, they are trying to look after a family member.</p>
+<figure><img src="../assets/posts/week5/family-dog-walk.webp" alt="A family of five of different ages walking on a beach with a large white dog on a lead" loading="lazy" width="1400" height="933"/><figcaption>One dog, five people of different ages: the real shape of my audience (DeBold, 2014).</figcaption></figure>
+
+<h3>Two kinds of user</h3>
+<p>The dog is the only user of the bowls, the bed and the collar, but it never chooses the product and never sees the app. For the dog, success means not noticing the system at all: the bowl smells of nothing, the bed feels like a bed, and nothing beeps. I covered those choices in my materials experiment. Everyone else in this post is a human user of the software.</p>
+<figure class="rings"><div class="rings__o"><span class="rings__l">outside the home: vet, pet sitter, dog walker</span><div class="rings__m"><span class="rings__l">the rest of the household: partner, teenagers, children, grandparents</span><div class="rings__i"><span class="rings__l">main carer: sets it up, gets the alerts</span><div class="rings__dog">the dog<br><small>uses the hardware, never sees the app</small></div></div></div></div><figcaption>My audience map. The dog sits at the centre of the system but outside the app. Each ring of people needs less detail than the one inside it.</figcaption></figure>
+
+<h3>The people in the house</h3>
+<p>To make the family concrete, I wrote four proto-personas. They are based on my own family and assumptions, not on research yet, so they are things to test, not facts.</p>
+<div class="devices"><div class="dev"><div class="dev__top"><span class="dev__n">1</span><b>Main carer</b><span class="dev__tag">adult, 30–50</span></div><p><span class="dev__k">who</span>Sets up the system, pays for it and gets every alert. Wants an early warning, but not a phone that buzzes all day.</p><p><span class="dev__k">needs</span>a calm daily summary, clear alerts with numbers, an easy way to share data with the vet</p></div><div class="dev"><div class="dev__top"><span class="dev__n">2</span><b>Child</b><span class="dev__tag">about 6–11</span></div><p><span class="dev__k">who</span>Loves the dog and helps with small jobs like filling the water bowl. Should not wake up to a message saying the dog might be ill.</p><p><span class="dev__k">needs</span>simple, positive feedback about care tasks, nothing frightening, information decided by a parent</p></div><div class="dev"><div class="dev__top"><span class="dev__n">3</span><b>Teenager</b><span class="dev__tag">about 12–17</span></div><p><span class="dev__k">who</span>Shares walks and feeding, checks their phone constantly, and notices when they are being treated like a child.</p><p><span class="dev__k">needs</span>quick status at a glance, their own tasks, a fair share of responsibility</p></div><div class="dev"><div class="dev__top"><span class="dev__n">4</span><b>Grandparent</b><span class="dev__tag">70+</span></div><p><span class="dev__k">who</span>Often at home with the dog during the day and may notice things first, but small text and hidden menus are a barrier.</p><p><span class="dev__k">needs</span>large text, few screens, a simple way to log what they see</p></div></div>
+
+<h3>The tension: protecting children</h3>
+<p>The most important thing I noticed is that the adults in a pet-owning family care about how the children feel, sometimes more than about the data itself. Research supports how serious this is. A Massachusetts General Hospital study found that a pet’s death can bring grief in children that is deep and long-lasting, and can be linked to later mental health symptoms (Harvard Gazette, 2020). Vets also warn that wanting to shield children is natural, but making up stories, such as saying the dog went to live on a farm, does not help (VCA Animal Hospitals, n.d.). In an RSPCA survey, 93% of parents said they would have benefited from more guidance on helping children cope with pet loss (RSPCA, n.d.).</p>
+<p>So the app should not treat the whole family the same. A health alert is useful to a parent and could be frightening to an eight-year-old. But hiding everything from children is not right either. My conclusion is that the app should let parents decide what reaches each child, and when.</p>
+
+<h3>Who sees what</h3>
+<table class="spec"><thead><tr><th>what the system notices</th><th>main carer</th><th>teenager</th><th>child</th></tr></thead><tbody>
+<tr><td>a normal day</td><td>daily summary</td><td>green status</td><td>“Bobo drank well today”</td></tr>
+<tr><td>the water bowl is empty</td><td>notification</td><td>notification</td><td>a gentle reminder, if it is their job</td></tr>
+<tr><td>a small change over a few days</td><td>“watch” note with a chart</td><td>nothing</td><td>nothing</td></tr>
+<tr><td>several signals point to a problem</td><td>“check” alert, suggestion to call the vet</td><td>only if the parent shares it</td><td>only through the parent</td></tr>
+</tbody></table>
+<p>This gives me a clear priority. The main carer is the primary user, because they receive the alerts and make the decisions about the vet. The rest of the family are secondary users, and their part of the app should be about shared care, not risk. The child view in particular should be about what they did for the dog, never about what might be wrong with it.</p>
+
+<h3>Design principles that came out of this</h3>
+<ol class="stages">
+<li>One household, several roles. Each person gets a view and notification level that fits them, set by the main carer.</li>
+<li>Adults first for bad news. Anything that suggests illness goes to adults, who then choose how to talk about it.</li>
+<li>Honest but gentle language. No scores or medical words in shared views, and no pretending all is well when it is not.</li>
+<li>Care, not blame. Tasks for children and teenagers should never make them feel responsible if the dog becomes unwell.</li>
+<li>Accessible by default. Large text and a simple layout help grandparents, children and tired adults alike.</li>
+</ol>
+
+<h3>How I will check this</h3>
+<p>My next step is to test these assumptions with real people. I will start with my own family, asking each member which notifications they would want and which would worry them, using a simple card-sorting exercise. If I involve children or other families later, I will need parents’ consent and to follow the university’s ethics process first. The aim is to replace these proto-personas with ones based on what people actually say.</p>
+<p>Before this week I would have described my audience as “dog owners”. Now I see it as a household, with one animal at the centre and several people around it who need very different things from the same data.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>DeBold, D. (2014) <em>Follow the Big Dog!</em> [Photograph]. Wikimedia Commons. Licensed under CC BY 2.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Follow_the_Big_Dog!_(11812044814).jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Follow_the_Big_Dog!_(11812044814).jpg</a> (Accessed: 9 November 2026).</li>
+<li>Harvard Gazette (2020) <em>Losing a pet can affect children’s mental health, study finds</em>. Available at: <a href="https://news.harvard.edu/gazette/story/2020/09/losing-a-pet-can-affect-childrens-mental-health-study-finds/" target="_blank" rel="noopener">https://news.harvard.edu/gazette/story/2020/09/losing-a-pet-can-affect-childrens-mental-health-study-finds/</a> (Accessed: 9 November 2026).</li>
+<li>PDSA (2025a) <em>UK pet populations of dogs, cats and rabbits</em>. Available at: <a href="https://www.pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/uk-pet-populations-of-dogs-cats-and-rabbits" target="_blank" rel="noopener">https://www.pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/uk-pet-populations-of-dogs-cats-and-rabbits</a> (Accessed: 9 November 2026).</li>
+<li>PDSA (2025b) <em>Pet owners fear having to choose between “heating, eating, and caring for their pets”</em>. Available at: <a href="https://www.pdsa.org.uk/press-office/latest-news/pet-owners-fear-having-to-choose-between-heating-eating-and-caring-for-their-pets" target="_blank" rel="noopener">https://www.pdsa.org.uk/press-office/latest-news/pet-owners-fear-having-to-choose-between-heating-eating-and-caring-for-their-pets</a> (Accessed: 9 November 2026).</li>
+<li>RSPCA (n.d.) <em>How to help children grieve the loss of a pet</em>. Available at: <a href="https://www.rspca.org.uk/adviceandwelfare/pets/bereavement/children" target="_blank" rel="noopener">https://www.rspca.org.uk/adviceandwelfare/pets/bereavement/children</a> (Accessed: 9 November 2026).</li>
+<li>VCA Animal Hospitals (n.d.) <em>Children and pets: grief following loss of a dog</em>. Available at: <a href="https://vcahospitals.com/know-your-pet/children-and-pets-grief-following-loss-of-a-dog" target="_blank" rel="noopener">https://vcahospitals.com/know-your-pet/children-and-pets-grief-following-loss-of-a-dog</a> (Accessed: 9 November 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+</body>
+</html>
