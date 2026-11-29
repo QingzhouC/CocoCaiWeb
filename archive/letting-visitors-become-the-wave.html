@@ -71,7 +71,7 @@
 <figure class="fig-wide"><ol class="pipe pipe--4">
 <li class="pipe__step"><span class="pipe__n">01</span><b>sense</b><span class="pipe__what">each sensor sends a 40 kHz ping and times the echo</span><span class="pipe__out">distance in cm</span></li>
 <li class="pipe__step"><span class="pipe__n">02</span><b>compare</b><span class="pipe__what">the new distance is checked against the last reading</span><span class="pipe__out">changed by more than 5 cm?</span></li>
-<li class="pipe__step pipe__step--here"><span class="pipe__n">03</span><b>glow</b><span class="pipe__what">yes: the algae video plays and the brightness rises</span><span class="pipe__out">room glows blue</span></li>
+<li class="pipe__step"><span class="pipe__n">03</span><b>glow</b><span class="pipe__what">yes: the algae video plays and the brightness rises</span><span class="pipe__out">room glows blue</span></li>
 <li class="pipe__step"><span class="pipe__n">04</span><b>rest</b><span class="pipe__what">no change for a few seconds: the video pauses and the light fades</span><span class="pipe__out">room goes dark</span></li>
 </ol><figcaption>The loop the system would run many times a second.</figcaption></figure>
 <p>Below is the logic I have planned for one sensor, written for an Arduino. The board does not control the projector directly. It sends a simple GLOW or FADE message to the computer playing the video, and the computer raises or lowers the brightness gradually. I have not built or tested this yet. It is the plan for how the parts talk to each other.</p>
