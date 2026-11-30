@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Target Audience: Who the System Is For</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Target Audience: Who the System Is For</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 04</span><span class="t-zh">开发作品集 · 04</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>This page defines who the system is for. The project has an unusual shape, because the hardware is used by a dog and the app is used by people. Getting the audience right decides what the app shows, how alerts are worded and what the system must never do.</p>
+
+<h3>The size of the audience</h3>
+<p>The UK dog population reached a record high in 2025, with an estimated 11.1 million pet dogs and 30% of adults owning one (PDSA, 2025a). Owners also see their pets as part of their own wellbeing, with 88% saying that owning a pet makes them mentally healthier (PDSA, 2025b). The wider pet tech market is growing as well, with one industry estimate valuing pet tech products at about 9.2 billion US dollars in 2025 (Grand View Research, n.d.). Market estimates vary a lot between firms, so I treat this figure only as a sign of direction, not as a precise number.</p>
+
+<h3>The situation that creates the need</h3>
+<p>The need for my system comes from time apart. PDSA advises that most dogs should not be left alone for longer than four hours (PDSA, 2025c). Yet a large share of UK dogs are regularly left alone for five hours or more on a typical weekday.</p>
+<figure><div class="hbar"><div class="hbar__row"><span>2018</span><div class="hbar__track"><div class="hbar__fill" style="width:80%"></div></div><span class="hbar__v">24%</span></div><div class="hbar__row"><span>2022</span><div class="hbar__track"><div class="hbar__fill" style="width:50%"></div></div><span class="hbar__v">15%</span></div><div class="hbar__row"><span>2024</span><div class="hbar__track"><div class="hbar__fill" style="width:63%"></div></div><span class="hbar__v">19%</span></div></div><figcaption>UK dogs left alone for five or more hours on a typical weekday. The drop in 2022 reflects people working from home after the pandemic, and the figure is rising again (PDSA, 2018, 2024).</figcaption></figure>
+<p>Being away is not the only problem. In 2023, 13% of owners said their dog showed signs of distress when left alone (PDSA, 2023), and in 2018, 40% of dog owners did not know their dog’s current weight or body condition score (PDSA, 2018). Even owners who are at home miss slow change. In a UK study, owners often put real clinical signs down to “just old age” (Wallis et al., 2023). So the audience is not only people who are away. It is anyone whose attention cannot catch change that is slow or happens when they are not looking.</p>
+<figure class="fig--narrow"><img src="../assets/posts/fp1/man-walking-dog.webp" alt="A man walking a small white dog along a tree-lined path in winter" loading="lazy" width="1050" height="1400"/><figcaption>The daily walk is often the only moment of close attention in a busy day (Theasby, 2014).</figcaption></figure>
+
+<h3>Primary audience</h3>
+<p><b>The main carer of a family dog who is away from home for part of the day.</b> This is the person who sets up the system, receives the alerts and decides what to do. The need is strongest when the dog is getting older, because that is when slow changes in drinking, sleep and movement start to matter.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>what they want</th><th>what frustrates them</th><th>what they will not tolerate</th></tr></thead><tbody><tr><td style="white-space:nowrap">main carer</td><td>an early warning, peace of mind while away, and something clear to show the vet</td><td>several apps for several gadgets, subscriptions, constant notifications</td><td>false alarms at night, anything that stresses the dog, data leaving home without their knowledge</td></tr></tbody></table><figcaption>What the primary audience needs.</figcaption></figure>
+
+<h3>Secondary audience</h3>
+<p>The rest of the household also uses the app, but needs much less from it. Outside the home, a vet or a pet sitter may see part of the data.</p>
+<div class="devices"><div class="dev"><div class="dev__top"><span class="dev__n">1</span><b>Child, about 6–11</b></div><p><span class="dev__k">who</span>Loves the dog and helps with small jobs like filling the water bowl.</p><p><span class="dev__k">needs</span>Simple, positive feedback about care tasks. Nothing frightening, and only the information a parent decides to share.</p></div><div class="dev"><div class="dev__top"><span class="dev__n">2</span><b>Teenager, about 12–17</b></div><p><span class="dev__k">who</span>Shares walks and feeding and checks their phone constantly.</p><p><span class="dev__k">needs</span>Status at a glance, their own tasks, and to be treated as responsible, not as a child.</p></div><div class="dev"><div class="dev__top"><span class="dev__n">3</span><b>Grandparent, 70+</b></div><p><span class="dev__k">who</span>Often at home with the dog in the day and may notice things first.</p><p><span class="dev__k">needs</span>Large text, very few screens, and an easy way to note what they see.</p></div><div class="dev"><div class="dev__top"><span class="dev__n">4</span><b>Vet or pet sitter</b></div><p><span class="dev__k">who</span>Sees the dog occasionally and must make decisions quickly.</p><p><span class="dev__k">needs</span>A short, honest summary of trends. The vet makes any diagnosis, never the app.</p></div></div>
+<p>These personas are based on my own family and on assumptions, so they are things to test, not facts. The most important tension they show is between the adults and the children. Parents care about how the children feel, sometimes more than about the data itself. Messages that a child might see have to be designed separately from the ones a worried adult receives.</p>
+
+<h3>Who needs what</h3>
+<figure class="ccfig"><table class="spec mxt"><thead><tr><th></th><th>main carer</th><th>child</th><th>teenager</th><th>grandparent</th><th>vet</th></tr></thead><tbody><tr><td>safety alert if the dog escapes</td><td><span class="mx mx--p">●</span></td><td></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--p">●</span></td><td></td></tr><tr><td>calm early warning about health</td><td><span class="mx mx--p">●</span></td><td></td><td></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--s">○</span></td></tr><tr><td>simple daily status</td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--p">●</span></td><td></td></tr><tr><td>detailed trends over weeks</td><td><span class="mx mx--p">●</span></td><td></td><td></td><td></td><td><span class="mx mx--p">●</span></td></tr><tr><td>care tasks and reminders</td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--p">●</span></td><td><span class="mx mx--s">○</span></td><td></td></tr><tr><td>privacy and control of data</td><td><span class="mx mx--p">●</span></td><td></td><td><span class="mx mx--s">○</span></td><td><span class="mx mx--s">○</span></td><td></td></tr></tbody></table><figcaption>● main need, ○ useful. The main carer needs almost everything, everyone else needs a small part.</figcaption></figure>
+
+<h3>Non-audience</h3>
+<ul>
+<li><b>Clinics looking for a diagnostic tool.</b> The system shows changes in one dog’s routine. It is not a medical device, and it should never pretend to diagnose.</li>
+<li><b>Kennels, shelters and breeders with many dogs.</b> Learning one dog’s normal in one home is the core of the design. Many animals sharing bowls and beds would break it.</li>
+<li><b>Cat owners, for now.</b> Cats behave differently and hide pain well, and I can only test with a dog.</li>
+</ul>
+
+<h3>What this means for the design</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th>audience finding</th><th>design decision</th></tr></thead><tbody><tr><td>the main carer is away for hours</td><td>alerts must work remotely, and safety alerts must be urgent and immediate</td></tr><tr><td>they do not want more notifications</td><td>health changes are summarised once, calmly, and only when sustained</td></tr><tr><td>children use the app too</td><td>parent controls decide what each family member can see</td></tr><tr><td>grandparents may notice things first</td><td>a simple way to add an observation, which the system can compare with sensor data</td></tr><tr><td>the vet decides, not the app</td><td>an export of trends for the vet, and no diagnosis in any message</td></tr><tr><td>owners worry about data</td><td>processing at home on the Raspberry Pi, with clear information about what is stored</td></tr></tbody></table><figcaption>From audience research to design decisions.</figcaption></figure>
+<h3>Bibliography</h3>
+<ul>
+<li>Grand View Research (n.d.) <em>Pet tech products market size and share report, 2026–2033</em>. Available at: <a href="https://www.grandviewresearch.com/industry-analysis/pet-tech-products-market-report" target="_blank" rel="noopener">https://www.grandviewresearch.com/industry-analysis/pet-tech-products-market-report</a> (Accessed: 30 November 2026).</li>
+<li>PDSA (2018) <em>PDSA Animal Wellbeing (PAW) Report 2018: summary</em>. Available at: <a href="https://Pdsa.org.uk/media/4370/mini-paw-2018-web-ready.pdf" target="_blank" rel="noopener">https://Pdsa.org.uk/media/4370/mini-paw-2018-web-ready.pdf</a> (Accessed: 30 November 2026).</li>
+<li>PDSA (2023) <em>PAW Report 2023: dogs</em>. Available at: <a href="https://pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/paw-report-2023/dogs" target="_blank" rel="noopener">https://pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/paw-report-2023/dogs</a> (Accessed: 30 November 2026).</li>
+<li>PDSA (2024) <em>PAW Report 2024: dogs</em>. Available at: <a href="https://pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/paw-report-2024/dogs" target="_blank" rel="noopener">https://pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/paw-report-2024/dogs</a> (Accessed: 30 November 2026).</li>
+<li>PDSA (2025a) <em>UK pet populations of dogs, cats and rabbits</em>. Available at: <a href="https://www.pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/uk-pet-populations-of-dogs-cats-and-rabbits" target="_blank" rel="noopener">https://www.pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/uk-pet-populations-of-dogs-cats-and-rabbits</a> (Accessed: 30 November 2026).</li>
+<li>PDSA (2025b) <em>Pet owners fear having to choose between “heating, eating, and caring for their pets”</em>. Available at: <a href="https://www.pdsa.org.uk/press-office/latest-news/pet-owners-fear-having-to-choose-between-heating-eating-and-caring-for-their-pets" target="_blank" rel="noopener">https://www.pdsa.org.uk/press-office/latest-news/pet-owners-fear-having-to-choose-between-heating-eating-and-caring-for-their-pets</a> (Accessed: 30 November 2026).</li>
+<li>PDSA (2025c) <em>Charity shares advice for owners to help dogs live their best life this National Dog Day</em>. Available at: <a href="https://www.pdsa.org.uk/press-office/latest-news/it-s-a-dog-s-life" target="_blank" rel="noopener">https://www.pdsa.org.uk/press-office/latest-news/it-s-a-dog-s-life</a> (Accessed: 30 November 2026).</li>
+<li>Theasby, N. (2014) <em>Man walking dog</em> [Photograph]. Wikimedia Commons. Licensed under CC BY-SA 2.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Man_walking_dog_-_geograph.org.uk_-_3864112.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Man_walking_dog_-_geograph.org.uk_-_3864112.jpg</a> (Accessed: 30 November 2026).</li>
+<li>Wallis, L. J., Radford, A. D., Belshaw, Z., Jackson, J., Kubinyi, E., German, A. J. and Westgarth, C. (2023) ‘“Just old age” – a qualitative investigation of owner and veterinary professional experiences of and attitudes to ageing in dogs in the UK’, <em>Journal of Small Animal Practice</em>. doi: 10.1111/jsap.13610.</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

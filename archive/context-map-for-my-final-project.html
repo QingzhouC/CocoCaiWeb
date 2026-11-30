@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Context Map: A Whole-Home Smart System for Dogs</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Context Map: A Whole-Home Smart System for Dogs</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 02</span><span class="t-zh">开发作品集 · 02</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>This context map places my final project in the wider world around it: the industry, the technology, the people with a say in it, and the risks that could stop it. I built it on a board in the same way as my TeleAgriCulture context map last year, one frame for each part, and then answered the worksheet questions underneath.</p>
+
+<h3>1. Project in one sentence</h3>
+<p><b>This project is for families who live with a dog and helps them notice early changes in their dog’s health and daily routine by combining data from smart bowls, a bed, a camera and a collar into one calm alert, analysed at home on a Raspberry Pi.</b></p>
+
+<h3>2. Context map</h3>
+<h4>Project core</h4>
+<figure><img src="../assets/posts/fp1/cm-core.webp" alt="Sticky-note diagram with the project in the centre, creative aspects on the left and deliverables on the right" loading="lazy" width="1600" height="1159"/><figcaption>The project at the centre, with its creative aspects and deliverables.</figcaption></figure>
+<p>The creative side is not the hardware itself. It is the decision to hide sensing inside things a dog already uses, to turn a stream of data into one calm message, and to design every part around how a dog sees, smells and hears. The deliverables are the parts I can actually hand in: the hub, the app, the local AI and the product designs.</p>
+
+<h4>Industry and sector</h4>
+<figure><img src="../assets/posts/fp1/cm-industry.webp" alt="Four blue sticky notes for pet tech, smart home, animal health and UX design, with a yellow SDG 3 note" loading="lazy" width="1600" height="790"/><figcaption>The sectors the project sits between.</figcaption></figure>
+<p>The project sits where four areas meet. Pet tech already makes connected bowls, cameras and trackers. Smart home technology shows how sensors can disappear into furniture. Animal health gives the reason for the whole system, and UX and product design is my own field. SDG 3, Good Health and Well-being, frames the purpose.</p>
+
+<h4>Technical landscape</h4>
+<figure><img src="../assets/posts/fp1/cm-tech.webp" alt="Green sticky notes grouped into sensing, hub and AI, and interface, with orange notes for constraints" loading="lazy" width="1600" height="1077"/><figcaption>The technologies involved, and the constraints around them in orange.</figcaption></figure>
+<p>The orange column matters most. Most of the technology is available, but getting data out of commercial devices, powering them, keeping them safe for a dog and checking the AI model’s licence are all things that could block the plan.</p>
+
+<h4>Relevant precedents</h4>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-prec.webp" alt="Two green best-case notes for Tractive and Sure Petcare, and two red worst-case notes for Petnet and Whistle" loading="lazy" width="1232" height="1124"/><figcaption>Best and worst cases from the pet tech industry.</figcaption></figure>
+<p><b>Best case.</b> <a href="https://tractive.com/en/pd/gps-tracker-dog" target="_blank" rel="noopener">Tractive</a> learns each dog’s own baseline and only alerts on longer changes, which is the approach I want for my AI. <a href="https://www.surepetcare.com/" target="_blank" rel="noopener">Sure Petcare</a> connects bowls, a fountain and a pet flap through one hub, which is the closest thing to a whole-home system on the market.</p>
+<p><b>Worst case.</b> In February 2020, Petnet’s SmartFeeders went through a week-long outage in which the feeders appeared offline, and owners struggled to get answers from the company (TechCrunch, 2020). In 2025, after Tractive bought Whistle, every Whistle tracker stopped working on 31 August, because the servers behind them were switched off (Engadget, 2025). Both failures had the same cause. The device depended on a company’s server, and when the server went, the animal lost the service. This is the strongest argument for my local Raspberry Pi hub. It turns “keep data at home” from a privacy preference into a safety requirement.</p>
+
+<h4>Stakeholder hierarchy</h4>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-stake.webp" alt="Three concentric rings labelled core, direct and indirect, with stakeholders on sticky notes" loading="lazy" width="1600" height="1650"/><figcaption>Stakeholders from the core decision-makers outwards.</figcaption></figure>
+<p>The core is the people who decide: me, the main carer in my family, and my supervisor and the university. The direct ring holds those who shape the outcome without deciding it, including my dog, the device makers, the vet and an ethics review. The indirect ring holds the rest of the household and the wider market.</p>
+
+<h4>Power structures</h4>
+<figure><img src="../assets/posts/fp1/cm-power.webp" alt="Two-by-two grid of power against how affected each group is, with the dog in the low power, most affected corner" loading="lazy" width="1600" height="1192"/><figcaption>Who has power, and who lives with the result.</figcaption></figure>
+<p>This frame showed the main tension of the project. The dog is the most affected by every decision and has no say at all. The device makers have a lot of power, because they own the data and the servers, but they feel almost none of the outcome. My design has to speak for the dog, and it has to reduce the power of the device makers over the family’s data.</p>
+
+<h4>Audience ranking</h4>
+<figure><img src="../assets/posts/fp1/cm-aud.webp" alt="Green sticky notes in three rows: primary audience, secondary audience and non-audience" loading="lazy" width="1600" height="1455"/><figcaption>Primary, secondary and non-audience.</figcaption></figure>
+
+<h4>Ethical and regulatory considerations</h4>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-ethics.webp" alt="Six orange sticky notes on animal welfare, ethics review, data protection, medical claims, safety and licences" loading="lazy" width="1512" height="1056"/><figcaption>The ethical and legal checks the project has to pass.</figcaption></figure>
+
+<h4>Cultural and social tensions, constraints and sustainability</h4>
+<ul>
+<li><b>Cultural and social tensions:</b> pets are treated as family, so health data carries emotion. There is also a tension between caring and watching. A camera that checks on a dog also watches the people at home.</li>
+<li><b>Institutional constraints:</b> one academic year, a student budget, university ethics rules, and the limits of what commercial devices let me access.</li>
+<li><b>Sustainability and ethics:</b> the Whistle case shows how connected devices become electronic waste when a service ends. A local hub, replaceable parts and no required subscription help the system outlive any one company.</li>
+</ul>
+
+<h3>3. Audiences</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>who</th><th>what they want</th><th>what frustrates or what they resist</th><th>what they will not tolerate</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">primary</td><td>the main carer, the adult who sets up the system and gets the alerts</td><td>an early warning and peace of mind when they are away</td><td>too many apps, subscriptions and notifications</td><td>false alarms at night, anything that stresses the dog, data leaving the home without them knowing</td></tr>
+<tr><td style="white-space:nowrap">secondary</td><td>the rest of the family, the vet, pet sitters</td><td>a simple status for the family, clear trends for the vet</td><td>children resist being scared, and a vet may resist an app that encourages owners to self-diagnose</td><td>–</td></tr>
+<tr><td style="white-space:nowrap">non-audience</td><td>clinics needing a diagnosis tool, kennels with many dogs, cat owners for now</td><td colspan="3">The system shows changes for one dog in one home. It is not a medical device, it is not built for many animals at once, and I can only test with a dog.</td></tr>
+</tbody></table><figcaption>The audience worksheet, filled in for my project.</figcaption></figure>
+
+<h3>4. Stakeholder snapshot</h3>
+<ul>
+<li><b>Me:</b> designer and developer, responsible for scope and every design decision.</li>
+<li><b>My supervisor and the university:</b> set the deadlines, the marking criteria and the ethics rules.</li>
+<li><b>The main carer in my family:</b> the first real user, and the one who decides whether the devices stay in the home.</li>
+<li><b>My dog:</b> the only user of the hardware, with no voice except its behaviour.</li>
+<li><b>Device makers:</b> control which data I can access.</li>
+<li><b>A vet:</b> can tell me which changes really matter.</li>
+</ul>
+
+<h3>5. Risk radar</h3>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-risk.webp" alt="Four sticky notes: technical and time risk in red marked high, adoption and ethical risk in yellow marked medium" loading="lazy" width="1600" height="1328"/><figcaption>My risk register. Red is high, yellow is medium.</figcaption></figure>
+<ul>
+<li><b>Technical risk (high):</b> combining data from different commercial devices, and reading accurate data from a dog that moves.</li>
+<li><b>Adoption risk (medium):</b> families may stop reading alerts if there are too many, and many people expect pet apps to be free.</li>
+<li><b>Ethical risk (medium):</b> the privacy of family video, and alerts that cause false worry or false reassurance.</li>
+<li><b>Time and scope risk (high):</b> hardware, AI and an app in one academic year.</li>
+</ul>
+
+<h3>6. Assumptions check</h3>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-assume.webp" alt="Five green sticky notes, each with an assumption and its risk level" loading="lazy" width="1600" height="1043"/><figcaption>The five assumptions the project rests on, ranked by risk.</figcaption></figure>
+<ol>
+<li><b>Data from different devices can be read and combined. High.</b> If the makers do not allow access, the whole-home idea fails. This is the first thing I need to test.</li>
+<li><b>My dog will use new bowls and a new bed normally. High.</b> If the dog avoids them, the data is useless and the dog is stressed.</li>
+<li><b>A Raspberry Pi can run the AI fast enough. Medium.</b> A smaller model or simpler rules could replace a large model if needed.</li>
+<li><b>Families prefer one calm alert to live data. Medium.</b> This comes from my own experience and needs to be checked with real families.</li>
+<li><b>Owners value keeping data at home. Low.</b> The Petnet and Whistle cases already give a strong reason for it.</li>
+</ol>
+
+<h3>7. One real-world action</h3>
+<ul>
+<li><b>Who will I speak to?</b> My family in China, who look after our dog every day.</li>
+<li><b>What will I show or ask?</b> I will show them the one-sentence summary and the project core frame, and ask two questions: which three things they would want to know about the dog every day, and at what times an alert would be welcome rather than annoying.</li>
+<li><b>When?</b> On our weekend video call.</li>
+</ul>
+
+<h3>8. Reflection</h3>
+<p><b>What changed about my thinking?</b> I had treated the local Raspberry Pi as a privacy feature. The precedents changed that. Petnet and Whistle show that when a pet device depends on a company’s server, the animal is the one who loses out when the server fails. Local processing is now a core requirement.</p>
+<p><b>What am I less confident about?</b> Whether commercial devices will let me read their data at all, and whether I can finish hardware, AI and an app in one year. Both are high risks, and both point towards narrowing the scope early.</p>
+<p><b>What am I more confident about?</b> The gap in the market. Every product I mapped watches one object or one behaviour, and none combines the bowls, bed, camera and collar into one view of the dog’s day.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Engadget (2025) <em>Whistle pet trackers are shutting down next month</em>. Available at: <a href="https://www.engadget.com/wearables/whistle-pet-trackers-are-shutting-down-next-month-212828325.html" target="_blank" rel="noopener">https://www.engadget.com/wearables/whistle-pet-trackers-are-shutting-down-next-month-212828325.html</a> (Accessed: 26 October 2026).</li>
+<li>Sure Petcare (n.d.) <em>Sure Petcare</em>. Available at: <a href="https://www.surepetcare.com/" target="_blank" rel="noopener">https://www.surepetcare.com/</a> (Accessed: 26 October 2026).</li>
+<li>TechCrunch (2020) <em>Petnet’s smart pet feeder system is back after a week-long outage, but customers are still waiting for answers</em>. Available at: <a href="https://techcrunch.com/2020/02/24/petnets-smart-pet-feeder-system-is-back-after-a-week-long-outage-but-customers-are-still-waiting-for-answers" target="_blank" rel="noopener">https://techcrunch.com/2020/02/24/petnets-smart-pet-feeder-system-is-back-after-a-week-long-outage-but-customers-are-still-waiting-for-answers</a> (Accessed: 26 October 2026).</li>
+<li>Tractive (n.d.) <em>Dog GPS and health tracker</em>. Available at: <a href="https://tractive.com/en/pd/gps-tracker-dog" target="_blank" rel="noopener">https://tractive.com/en/pd/gps-tracker-dog</a> (Accessed: 26 October 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Use Cases: Two Moments the System Is Built For</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Use Cases: Two Moments the System Is Built For</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 03</span><span class="t-zh">开发作品集 · 03</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>A use case describes one real situation from start to finish: who is involved, what happens, what the system notices and what changes because of it. I chose two situations that test the two promises of the project. The first is about health, where change is slow and easy to miss. The second is about safety, where minutes matter. Both are based on research rather than guesses, and each one ends with the design requirements it creates.</p>
+
+<h3>Use case 1: drinking more, slowly</h3>
+<figure class="fig--narrow"><img src="../assets/posts/fp1/water-bowl.webp" alt="A brown labrador lying next to a plastic water bowl with a tennis ball floating in it" loading="lazy" width="1400" height="1339"/><figcaption>The water bowl is one of the most useful sensors in the home, because drinking changes early in several common illnesses (U.S. National Archives, 1998).</figcaption></figure>
+<h4>Why this situation</h4>
+<p>Healthy dogs drink roughly 50 to 60 ml of water per kg of body weight each day, and drinking more than 100 ml per kg is the usual definition of polydipsia, which means drinking too much (Schoeman, 2008). Excessive drinking can be the first sign of several conditions. In dogs, diabetes mellitus, chronic kidney disease and hyperadrenocorticism (Cushing’s disease) can all show increased thirst before any other sign (Ramsey, n.d.). Other causes include urinary tract infection and, in unspayed females, a uterine infection called pyometra (Collins, 2024).</p>
+<p>The problem is noticing it. A dog that drinks a little more each week does not look different, and an owner who tops up the bowl without measuring has no way to compare. Some owners only realise something is wrong when the dog starts urinating in the house (Whole Dog Journal, n.d.).</p>
+
+<h4>The people and the dog</h4>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>who</th><th>situation</th></tr></thead><tbody><tr><td style="white-space:nowrap">dog</td><td>a 10-year-old family dog, around 15 kg</td><td>healthy so far, gently slowing down with age</td></tr><tr><td style="white-space:nowrap">main carer</td><td>an adult who works away from home on weekdays</td><td>refills the water bowl in the morning and evening but never measures it</td></tr><tr><td style="white-space:nowrap">family</td><td>a partner, a child and a grandparent who visits</td><td>each notices small things, but nobody compares them</td></tr></tbody></table><figcaption>The people involved in use case 1. The details are illustrative.</figcaption></figure>
+
+<h4>What happens, step by step</h4>
+<figure class="fig-wide"><ol class="pipe"><li class="pipe__step"><span class="pipe__n">weeks 1–2</span><b>learning</b><span class="pipe__what">the bowl scale records about 800 ml a day, the door sensor counts trips outside</span><span class="pipe__out">this dog’s normal</span></li><li class="pipe__step"><span class="pipe__n">week 3</span><b>watching</b><span class="pipe__what">drinking rises about 15%, the room sensor shows normal temperature</span><span class="pipe__out">no alert, the change is logged</span></li><li class="pipe__step"><span class="pipe__n">week 4</span><b>combining</b><span class="pipe__what">drinking stays 30% above normal for five days, and night trips outside double</span><span class="pipe__out">two signals agree</span></li><li class="pipe__step"><span class="pipe__n">same day</span><b>telling</b><span class="pipe__what">one calm message: what changed, for how long, and a suggestion to call the vet</span><span class="pipe__out">the owner books an appointment</span></li><li class="pipe__step"><span class="pipe__n">at the vet</span><b>sharing</b><span class="pipe__what">the owner shows a four-week chart of drinking and toilet trips</span><span class="pipe__out">the vet decides on tests</span></li></ol><figcaption>Use case 1 as a timeline. The system never names an illness, it only shows what changed.</figcaption></figure>
+<p>The key moment is week 3. A 15% rise on its own could be warm weather, more exercise or a change of food, so the system notes it but stays quiet. The alert in week 4 is stronger because two independent sensors, the bowl and the door, point the same way and the room temperature rules out heat.</p>
+
+<h4>Alternative paths</h4>
+<figure class="ccfig"><table class="spec"><thead><tr><th>if…</th><th>then the system…</th></tr></thead><tbody><tr><td>it was simply a hot week</td><td>sees the room temperature rise and does not alert</td></tr><tr><td>the bowl was knocked over or refilled twice</td><td>sees a sudden weight drop that is not drinking and marks that reading as unreliable</td></tr><tr><td>the dog also drinks from puddles in the garden</td><td>misses that water, so drinking at home is treated as a trend, not an exact total</td></tr><tr><td>the dog stops drinking</td><td>raises a more urgent message, because no water for a day is a reason to call the vet straight away</td></tr></tbody></table><figcaption>What could go differently, and how the design responds.</figcaption></figure>
+
+<h4>What this use case asks of the design</h4>
+<ul>
+<li><b>A normal for each dog.</b> A fixed limit of 100 ml per kg would not fire here, even though this dog is drinking far more than usual.</li>
+<li><b>Context.</b> Room temperature has to be part of the decision, or every summer week becomes an alert.</li>
+<li><b>Agreement between sensors.</b> An alert is stronger when two independent signals change together.</li>
+<li><b>An alert that says what to do.</b> What changed, for how long, and a suggested next step, in plain words.</li>
+<li><b>Something to show the vet.</b> A simple chart the owner can share, because the vet makes the diagnosis.</li>
+</ul>
+
+<h3>Use case 2: the door was left open</h3>
+<figure class="fig--narrow"><img src="../assets/posts/fp1/dog-door.webp" alt="A small tan dog sitting alone in front of a large old wooden front door" loading="lazy" width="1050" height="1400"/><figcaption>The front door is where most escapes begin, and where the safety part of the system starts (Nir .B., 2007).</figcaption></figure>
+<h4>Why this situation</h4>
+<p>During my <a href="building-my-idea-in-lego.html">Lego modelling session</a>, one sticky note simply asked “are they at home?”. It reminded me that an owner’s first concern is not health but safety: is the dog still in the house, or has it escaped? Research shows how common this worry is. In a national US survey, 14% of dogs had been lost at least once in the previous five years. Most were recovered, but the most common ways of finding them were searching the neighbourhood and the dog returning on its own, and only 14% were found through an identification tag (Weiss, Slater and Lord, 2012). Searching works best when it starts early, so the useful thing a system can give is time.</p>
+
+<h4>The people and the dog</h4>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>who</th><th>situation</th></tr></thead><tbody><tr><td style="white-space:nowrap">dog</td><td>the same family dog</td><td>curious, follows people to the door</td></tr><tr><td style="white-space:nowrap">family</td><td>both adults at work, the child at school</td><td>a parcel arrives at 14:00 and the courier leaves the gate and door ajar</td></tr><tr><td style="white-space:nowrap">neighbour</td><td>lives two doors away</td><td>could help quickly if asked</td></tr></tbody></table><figcaption>The people involved in use case 2. The details are illustrative.</figcaption></figure>
+
+<h4>What happens, step by step</h4>
+<figure class="fig-wide"><ol class="pipe"><li class="pipe__step"><span class="pipe__n">14:05</span><b>door opens</b><span class="pipe__what">the door sensor opens while no family phone is at home</span><span class="pipe__out">unusual, nobody is in</span></li><li class="pipe__step"><span class="pipe__n">14:06</span><b>checking</b><span class="pipe__what">the camera last saw the dog in the hallway, the bed is empty, the collar is not near the indoor hub</span><span class="pipe__out">dog not found inside</span></li><li class="pipe__step"><span class="pipe__n">14:07</span><b>urgent alert</b><span class="pipe__what">door open and dog not detected indoors, with the last camera snapshot and time</span><span class="pipe__out">sent to every adult</span></li><li class="pipe__step"><span class="pipe__n">14:10</span><b>acting</b><span class="pipe__what">the nearest adult calls the neighbour, and the collar’s location shows the next street</span><span class="pipe__out">search starts in minutes</span></li><li class="pipe__step"><span class="pipe__n">14:25</span><b>resolved</b><span class="pipe__what">the dog is home and the door is shut, and the family marks the alert as solved</span><span class="pipe__out">event saved to the log</span></li></ol><figcaption>Use case 2 as a timeline. Here the system is fast and loud on purpose.</figcaption></figure>
+
+<h4>Alternative paths</h4>
+<figure class="ccfig"><table class="spec"><thead><tr><th>if…</th><th>then the system…</th></tr></thead><tbody><tr><td>the dog is asleep behind the sofa where the camera cannot see</td><td>finds the collar near the indoor hub and does not alert</td></tr><tr><td>the door leads to a closed garden</td><td>treats the garden as part of home if the collar stays within it</td></tr><tr><td>a family member opens the door</td><td>recognises their phone at home and stays quiet</td></tr><tr><td>the dog is not wearing its collar</td><td>relies on the camera and bed, and says clearly that it is less certain</td></tr></tbody></table><figcaption>Different endings for use case 2.</figcaption></figure>
+
+<h4>What this use case asks of the design</h4>
+<ul>
+<li><b>Two kinds of alert.</b> Health changes deserve a calm message. A possible escape deserves an urgent one. They must look and sound different.</li>
+<li><b>Knowing who is home.</b> The door sensor only becomes meaningful when the system knows whether family members are present.</li>
+<li><b>Last seen information.</b> The alert should include where and when the dog was last detected.</li>
+<li><b>Honesty about uncertainty.</b> If a sensor is missing, the message should say how sure the system is.</li>
+</ul>
+
+<h3>What the two use cases show together</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>use case 1: health</th><th>use case 2: safety</th></tr></thead><tbody><tr><td style="white-space:nowrap">speed of change</td><td>weeks</td><td>minutes</td></tr><tr><td style="white-space:nowrap">main sensors</td><td>water bowl, door, room temperature</td><td>door, camera, collar, bed</td></tr><tr><td style="white-space:nowrap">type of alert</td><td>calm, once, with a chart</td><td>urgent, to every adult, with last-seen details</td></tr><tr><td style="white-space:nowrap">what the family does</td><td>calls the vet</td><td>searches straight away</td></tr><tr><td style="white-space:nowrap">what the system must never do</td><td>name a disease</td><td>stay silent when the dog is missing</td></tr></tbody></table><figcaption>The two use cases side by side.</figcaption></figure>
+<p>The comparison changed my design in one important way. Until now I had planned only one kind of alert, the calm one. The safety case shows that the app needs two clearly different levels, and that safety comes first.</p>
+<h3>Bibliography</h3>
+<ul>
+<li>Collins, B. (2024) <em>Canine polyuria and polydipsia (PU/PD)</em>. Available at: <a href="https://riney.vet.cornell.edu/member-benefits-health-tips/polyuria-polydipsia-april-2024" target="_blank" rel="noopener">https://riney.vet.cornell.edu/member-benefits-health-tips/polyuria-polydipsia-april-2024</a> (Accessed: 30 November 2026).</li>
+<li>Nir .B. (2007) <em>Dog waiting for his owners to come</em> [Photograph]. Wikimedia Commons. Licensed under CC BY-SA 3.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Dog_waiting_for_his_owners_to_come.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Dog_waiting_for_his_owners_to_come.jpg</a> (Accessed: 30 November 2026).</li>
+<li>Ramsey, I.K. (n.d.) <em>Polyuria and polydipsia</em>. Available at: <a href="https://www.vin.com/doc/?id=3862952" target="_blank" rel="noopener">https://www.vin.com/doc/?id=3862952</a> (Accessed: 30 November 2026).</li>
+<li>Schoeman, J.P. (2008) ‘Approach to polyuria and polydipsia in the dog’, <em>World Small Animal Veterinary Association World Congress Proceedings</em>. Available at: <a href="https://vin.com/doc/?id=3866513" target="_blank" rel="noopener">https://vin.com/doc/?id=3866513</a> (Accessed: 30 November 2026).</li>
+<li>U.S. National Archives (1998) <em>Photograph of Buddy the Dog Drinking from his Water Bowl on the Patio, 07-12-1998 (cropped)</em> [Photograph]. Wikimedia Commons. No known copyright restrictions. Available at: <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_Buddy_the_Dog_Drinking_from_his_Water_Bowl_on_the_Patio-_07-12-1998_(6461537025)_(cropped).jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Photograph_of_Buddy_the_Dog_Drinking_from_his_Water_Bowl_on_the_Patio-_07-12-1998_(6461537025)_(cropped).jpg</a> (Accessed: 30 November 2026).</li>
+<li>Weiss, E., Slater, M. and Lord, L. (2012) ‘Frequency of lost dogs and cats in the United States and the methods used to locate them’, <em>Animals</em>, 2(2), pp. 301–315. Available at: <a href="https://doi.org/10.3390/ani2020301" target="_blank" rel="noopener">https://doi.org/10.3390/ani2020301</a> (Accessed: 30 November 2026).</li>
+<li>Whole Dog Journal (n.d.) <em>What causes excessive thirst and urination in dogs?</em>. Available at: <a href="https://www.whole-dog-journal.com/health/what-causes-excessive-thirst-and-urination-in-dogs/" target="_blank" rel="noopener">https://www.whole-dog-journal.com/health/what-causes-excessive-thirst-and-urination-in-dogs/</a> (Accessed: 30 November 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

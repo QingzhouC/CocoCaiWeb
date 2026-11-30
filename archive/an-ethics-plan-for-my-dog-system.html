@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 7 Experiment: An Ethics Plan for My Dog System</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 7 Experiment: An Ethics Plan for My Dog System</h1>
+      <p class="post__meta"><span class="t-en">23 nov 2026</span><span class="t-zh">2026 年 11 月 23 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>My reading this week argued that animals in technology projects should be treated as participants who can say no. This post turns that into an ethics plan for my own project. It covers what I will actually test, who could be affected, and when I would stop.</p>
+
+<h3>Asking first</h3>
+<p>My project involves data from a real animal, so this week I emailed the university’s Animal Welfare and Ethical Review Body (AWERB) to ask whether I need approval before collecting any data. The key part of the email:</p>
+<blockquote><p>The main focus of my project is not to design and manufacture custom pet furniture or hardware from scratch. Instead, I intend to develop an integrated smart monitoring application using a Raspberry Pi as a central data collection and processing hub. […] No invasive procedures or direct electronic attachments to the animal are planned.</p></blockquote>
+<p>I asked whether a small real-world test would need individual approval or could fall under an existing low-risk process, and what documents I would need. At the time of writing I am waiting for their reply. Even if the test turns out to be outside the Animals (Scientific Procedures) Act, guidance for AWERBs says that every use of, and interaction with, an animal should have an ethical justification, including behavioural studies that fall below the legal threshold (RSPCA, n.d.). So I am writing this plan either way.</p>
+
+<h3>What I test, and what I only design</h3>
+<p>Writing the email made me separate two parts of the project that I had been mixing up.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>part</th><th>what happens</th><th>involves my dog?</th></tr></thead><tbody>
+<tr><td>Raspberry Pi hub and app</td><td>built and tested with simulated data first, like my week 7 experiment</td><td>no</td></tr>
+<tr><td>small real-world test</td><td>commercially available devices work passively in my family’s home in China</td><td>yes, only if approved</td></tr>
+<tr><td>my own designs for bowls, bed and collar</td><td>designed as products: form, materials and hardware layout</td><td>no, these are not part of any test</td></tr>
+</tbody></table><figcaption>The scope of the project, split by whether the dog is involved.</figcaption></figure>
+<p>This also changes the collar. My email says that no electronic devices will be attached to the animal, so in the test the collar stays a design only. Activity will come from the camera and the bed sensor. This is a real loss of data, but it is the right trade. As my reading pointed out, a worn device is the one thing a dog cannot walk away from.</p>
+<figure><img src="../assets/posts/week7/rfid-feeder.webp" alt="A cat eating from a white automatic pet feeder with a clear lid" loading="lazy" width="1400" height="937"/><figcaption>An example of a commercial smart feeder, here used by a cat. The test would use existing devices like this, not my own prototypes (Giraldillo, 2016).</figcaption></figure>
+
+<h3>Consent, twice</h3>
+<p>I used Mancini’s two kinds of consent as a checklist.</p>
+<ul>
+<li><b>Mediated consent:</b> my family are the dog’s carers and also live with the devices. I would ask them to agree in writing, explain every device, and make it clear that they can stop the test at any time.</li>
+<li><b>Contingent consent:</b> the dog answers through behaviour. New devices would be added one at a time, and for the first week the old bowl or bed stays next to the new one, so the dog has a real choice. If the dog keeps avoiding a device, that is a no, and the device goes.</li>
+</ul>
+
+<h3>Stop rules</h3>
+<p>I wrote these before the test so that I cannot argue my way around them later.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>if…</th><th>then</th></tr></thead><tbody>
+<tr><td>the dog eats or drinks clearly less than usual for two days</td><td>put the old bowl back and pause the test</td></tr>
+<tr><td>the dog avoids a device or seems unsettled near it</td><td>remove that device</td></tr>
+<tr><td>anyone in the family wants to stop</td><td>stop, with no questions</td></tr>
+<tr><td>a reading looks like a health problem</td><td>tell the family to see a vet. The app never diagnoses.</td></tr>
+</tbody></table><figcaption>Stop rules for a possible real-world test. The thresholds are a first draft that I would like a vet to check.</figcaption></figure>
+<p>Food and water are never restricted or changed to make a test work, and the dog’s routine stays the same.</p>
+
+<h3>The people in the data</h3>
+<p>This was the part I had not thought about. A camera that watches a dog also watches the family, including children. That makes it a human data question as well as an animal one. I plan to point the camera only at the dog’s areas, process the video on the Raspberry Pi, keep only counts such as minutes of activity, and delete the footage. Because the family lives in China, the country’s Personal Information Protection Law (2021) may also apply, and I will ask the university whether a separate human ethics application is needed.</p>
+<p>There is one more problem. Many commercial pet devices send data to the maker’s cloud by default. So part of choosing devices is checking whether they can work locally. If they cannot, I need to tell my family where their data goes.</p>
+<figure><img src="../assets/posts/week7/pi4.webp" alt="Top view of a green Raspberry Pi 4 Model B circuit board" loading="lazy" width="1400" height="935"/><figcaption>A Raspberry Pi 4, the kind of board planned as the local hub. Processing at home keeps raw video off the internet (Laserlicht, 2019).</figcaption></figure>
+
+<h3>The plan in order</h3>
+<figure class="fig-wide"><ol class="pipe pipe--4">
+<li class="pipe__step"><span class="pipe__n">now</span><b>simulated data</b><span class="pipe__what">build and test the hub and app with no animal involved</span><span class="pipe__out">no approval needed</span></li>
+<li class="pipe__step"><span class="pipe__n">waiting</span><b>AWERB reply</b><span class="pipe__what">find out which approval and documents the test needs</span><span class="pipe__out">email sent</span></li>
+<li class="pipe__step"><span class="pipe__n">if approved</span><b>family consent</b><span class="pipe__what">written agreement, camera placement, local data only</span><span class="pipe__out">plus human ethics if required</span></li>
+<li class="pipe__step"><span class="pipe__n">then</span><b>passive test</b><span class="pipe__what">one device at a time, old items kept nearby, stop rules active</span><span class="pipe__out">dog can say no</span></li>
+</ol><figcaption>Each step only starts once the one before it is done.</figcaption></figure>
+
+<h3>What I learned</h3>
+<p>Before this week, ethics felt like a form to fill in at the end. Writing the email forced me to decide what my project actually is. The software is the real work, the product designs stay as designs, and any real-world test is optional and small. That made the project clearer, not smaller. A system built to notice when a dog is uncomfortable should itself be designed so that the dog can show it is uncomfortable.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Giraldillo (2016) <em>Futterautomat mit RFID – pet feeder, cat feeder, RFID controlled</em> [Photograph]. Wikimedia Commons. Licensed under CC BY-SA 4.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Futterautomat_mit_RFID_-_pet_feeder,_cat_feeder,_RFID_controlled.JPG" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Futterautomat_mit_RFID_-_pet_feeder,_cat_feeder,_RFID_controlled.JPG</a> (Accessed: 30 November 2026).</li>
+<li>Laserlicht (2019) <em>Raspberry Pi 4 Model B – Top</em> [Photograph]. Wikimedia Commons. Licensed under CC BY-SA 4.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg</a> (Accessed: 30 November 2026).</li>
+<li>Mancini, C. (2017) ‘Towards an animal-centred ethics for Animal–Computer Interaction’, <em>International Journal of Human-Computer Studies</em>, 98, pp. 221–233. Available at: <a href="https://doi.org/10.1016/j.ijhcs.2016.04.008" target="_blank" rel="noopener">https://doi.org/10.1016/j.ijhcs.2016.04.008</a> (Accessed: 30 November 2026).</li>
+<li>RSPCA (n.d.) <em>Ethical review of non-ASPA animal use</em> [Resources for AWERB members]. Available at: <a href="https://science.rspca.org.uk/documents/d/science/non-aspa-review" target="_blank" rel="noopener">https://science.rspca.org.uk/documents/d/science/non-aspa-review</a> (Accessed: 30 November 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

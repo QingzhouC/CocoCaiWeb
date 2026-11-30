@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Project Proposal: A Home That Notices</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Project Proposal: A Home That Notices</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 01</span><span class="t-zh">开发作品集 · 01</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>This is the first proposal for my final-year project. It sets out the problem, the concept and the goals at the start of the project. I expect many details to change as I research and prototype, so this page records the starting point rather than a fixed plan.</p>
+
+<h3>The problem</h3>
+<p>My early research on <a href="quiet-signs-of-ageing-pets.html">the quiet signs of ageing pets</a> showed that the most important changes in a pet’s health are often slow. Owners see their pet every day, which makes slow change hard to notice. In one UK study, owners described real clinical signs, such as stiffness or weight change, as “just old age” and did not raise them with their vet (Wallis et al., 2023). Vets, on the other hand, only see a pet for a few minutes a year.</p>
+<p>The information that would show these changes already exists in small daily habits: how much a pet eats and drinks, how long it sleeps, and how often it gets up at night. Nobody is recording it.</p>
+<figure><img src="../assets/posts/fp1/dog-sofa.webp" alt="A brown dog curled up asleep on a sofa among cushions" loading="lazy" width="1400" height="788"/><figcaption>Pets spend most of their day on furniture like this, which makes it a natural place for sensing (Barrie, 2016).</figcaption></figure>
+
+<h3>The concept</h3>
+<p>My idea is a set of smart furniture for pets that quietly notices change. Sensors are built into things a pet already uses every day: a bed, a sofa cushion, and food and water bowls. A Raspberry Pi at home collects the data, and a local AI model learns what is normal for this particular pet. When something changes, such as sleeping much longer than usual or drinking much more, the owner receives one calm alert on their phone.</p>
+<figure class="fig-wide"><ol class="pipe pipe--4">
+<li class="pipe__step"><span class="pipe__n">01 · sense</span><b>smart furniture</b><span class="pipe__what">a bed, a sofa cushion and food and water bowls record rest, getting up, eating and drinking</span><span class="pipe__out">raw readings</span></li>
+<li class="pipe__step"><span class="pipe__n">02 · collect</span><b>Raspberry Pi hub</b><span class="pipe__what">gathers the data from every piece of furniture, inside the home</span><span class="pipe__out">one daily record</span></li>
+<li class="pipe__step"><span class="pipe__n">03 · compare</span><b>local AI</b><span class="pipe__what">learns this pet’s normal and asks whether today is unusual</span><span class="pipe__out">change or no change</span></li>
+<li class="pipe__step"><span class="pipe__n">04 · tell</span><b>owner’s phone</b><span class="pipe__what">nothing on a normal day, one calm message when something changes</span><span class="pipe__out">one alert</span></li>
+</ol><figcaption>The first concept, from furniture to a single alert.</figcaption></figure>
+<p>I chose furniture rather than a wearable because a pet does not have to wear or accept anything new, and because a bed or sofa is where a pet spends most of its day. At this stage I am thinking of both cats and dogs.</p>
+<p>The project sits under SDG 3, Good Health and Well-being. Knowing how a pet is doing reduces the worry owners feel when they are away, and an early alert can lead to an earlier visit to the vet.</p>
+
+<h3>Who it is for</h3>
+<p>Pet owners who are out for much of the day, especially those whose pets are getting older. The pet is the user of the furniture, and the owner is the user of the app.</p>
+
+<h3>Goals</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>goal</th><th>why it matters</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">project</td><td>notice changes in eating, drinking, sleep and activity</td><td>these daily habits show slow change before it is visible</td></tr>
+<tr><td style="white-space:nowrap">project</td><td>compare each pet with its own normal</td><td>a general rule misses what is unusual for one pet</td></tr>
+<tr><td style="white-space:nowrap">project</td><td>one calm alert, not a dashboard</td><td>owners should not have to read charts to know something is wrong</td></tr>
+<tr><td style="white-space:nowrap">project</td><td>data stays at home</td><td>data about a pet and its home should not depend on a company’s server</td></tr>
+<tr><td style="white-space:nowrap">learning</td><td>sensors and a Raspberry Pi</td><td>new to me, and the base of the whole system</td></tr>
+<tr><td style="white-space:nowrap">learning</td><td>running an AI model locally</td><td>needed to keep data at home</td></tr>
+<tr><td style="white-space:nowrap">learning</td><td>building an app in React</td><td>turns my Figma designs into something that works</td></tr>
+<tr><td style="white-space:nowrap">learning</td><td>prototyping and testing in Figma</td><td>lets owners try the alerts before anything is built</td></tr>
+</tbody></table><figcaption>What the project should do, and what I want to learn by making it.</figcaption></figure>
+<p>The project goals describe what the system should do. The learning goals are the skills I have not used together before, which this project gives me a reason to learn.</p>
+<p><b>How I will know it works.</b> These are first targets that I will refine later.</p>
+<ul>
+<li>The system can spot a change in a simulated week of data that differs from the pet’s normal.</li>
+<li>In testing, an owner can understand what an alert means without opening any charts.</li>
+<li>Everything keeps working without an internet connection.</li>
+</ul>
+
+<h3>Deliverables</h3>
+<ul>
+<li>A working prototype of at least one piece of smart furniture</li>
+<li>A Raspberry Pi hub that collects and analyses the data locally</li>
+<li>An app, designed in Figma and built in React, that shows the alerts</li>
+<li>This blog as a record of the process</li>
+</ul>
+
+<h3>How I will work</h3>
+<p>Following my research on <a href="development-methods-practice-based-research.html">development methods</a>, I will work iteratively, in about five rounds. Each round will start by naming the biggest risk and end with a record of what I tested and learned.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>round</th><th>focus</th></tr></thead><tbody>
+<tr><td>1</td><td>research and concept: the problem, existing products, the context of the project</td></tr>
+<tr><td>2</td><td>first sensor prototype: can one piece of furniture record useful data?</td></tr>
+<tr><td>3</td><td>hub and AI: collect data on the Raspberry Pi and find a pet’s normal</td></tr>
+<tr><td>4</td><td>app and alerts: design the interface and test it with owners</td></tr>
+<tr><td>5</td><td>refinement: fix what testing showed, then finish and document</td></tr>
+</tbody></table><figcaption>A first plan of five iterations. The dates will be fixed once the scope is clearer.</figcaption></figure>
+
+<h3>Open questions</h3>
+<ul>
+<li>Cats, dogs or both? Designing for both doubles the testing.</li>
+<li>Which piece of furniture should come first?</li>
+<li>Can a Raspberry Pi run an AI model fast enough, or will simpler rules work better?</li>
+<li>Will owners actually want an alert, or would they rather check the data themselves?</li>
+</ul>
+<p>The next step is a context map, to place the project in its industry and technology and to find the assumptions that need testing first.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Barrie, M. (2016) <em>Dog on sofa</em> [Photograph]. Wikimedia Commons. Licensed under CC BY-SA 2.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Dog_on_sofa_(30897993142).jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Dog_on_sofa_(30897993142).jpg</a> (Accessed: 4 October 2026).</li>
+<li>Wallis, L. J., Radford, A. D., Belshaw, Z., Jackson, J., Kubinyi, E., German, A. J. and Westgarth, C. (2023) ‘“Just old age” – a qualitative investigation of owner and veterinary professional experiences of and attitudes to ageing in dogs in the UK’, <em>Journal of Small Animal Practice</em>. doi: 10.1111/jsap.13610.</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>
