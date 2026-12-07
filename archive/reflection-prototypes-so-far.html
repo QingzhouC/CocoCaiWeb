@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Reflection: What Works, What Is Simulated, and What Is Still Open</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Reflection: What Works, What Is Simulated, and What Is Still Open</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 12</span><span class="t-zh">开发作品集 · 12</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>After four prototypes, this post looks back at all of them together. It sorts every part of PawLife Senior into four groups: what really works, what is simulated, what is still unsolved, and what the experiments have shown so far. The aim is to be honest about where the project stands before the next round of work.</p>
+
+<h3>The project at a glance</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th>part of the system</th><th>status</th><th>where</th></tr></thead><tbody>
+<tr><td>ESP32-S3 hub reading real sensors</td><td><b>works</b></td><td>prototype 4</td></tr>
+<tr><td>room temperature and humidity</td><td><b>works</b></td><td>prototype 4</td></tr>
+<tr><td>movement at the door</td><td><b>works</b></td><td>prototype 4</td></tr>
+<tr><td>heart rate and beat detection</td><td><b>works</b>, on a fingertip</td><td>prototype 4</td></tr>
+<tr><td>live data to a dashboard, with no Wi-Fi</td><td><b>works</b></td><td>prototype 4</td></tr>
+<tr><td>alert rules: escape, door left open, hot, cold, high heart rate</td><td><b>works</b>, on the laptop</td><td>prototype 4</td></tr>
+<tr><td>front door sensor</td><td>simulated: a touch module</td><td>prototype 4</td></tr>
+<tr><td>water bowl, food bowl and bed weight</td><td>simulated: Wokwi load cells and paper props</td><td>prototypes 2 and 4</td></tr>
+<tr><td>breathing and sound</td><td>simulated: stand-ins in Wokwi</td><td>prototype 2</td></tr>
+<tr><td>four viewer roles with their own wording</td><td>simulated: works in the p5.js dashboard, not tested with people</td><td>prototype 2</td></tr>
+<tr><td>phone app</td><td>designed in Figma, not built</td><td>prototype 3</td></tr>
+<tr><td>Raspberry Pi hub</td><td>tested, then removed</td><td>prototype 1</td></tr>
+<tr><td>wireless links between objects (ESP-NOW)</td><td>not yet tested</td><td>next step</td></tr>
+<tr><td>learning each dog’s own normal from real data</td><td>not yet tested</td><td>next step</td></tr>
+</tbody></table><figcaption>Every part of the system and how far it has got.</figcaption></figure>
+
+<h3>What really works</h3>
+<p>The parts below run on real hardware or real code and do what they are meant to do.</p>
+<ul>
+<li><b>A real hub with real sensors.</b> In <a href="prototype-4-wizard-of-oz-hardware.html">prototype 4</a>, one ESP32-S3 reads four sensors: a DHT11 for room temperature and humidity, a PIR for movement at the door, a heart rate sensor, and a touch module. The hub works out beats per minute from the pulse waveform itself, so the dashboard gets a finished number, not only raw data.</li>
+<li><b>A live data link with no Wi-Fi.</b> The hub sends one line of data 50 times a second over USB, and the dashboard reads it in Chrome. It needs no network, no login and no message broker, and it works in any room.</li>
+<li><b>A live dashboard.</b> The p5.js dashboard shows each reading as it arrives: a home map with data moving along the wires, the heart waveform, the temperature over time, a timeline of the door and motion, and a log of events.</li>
+<li><b>Working rules.</b> Five rules react to the real sensors. The most important one combines two signals: when the door is open and the PIR detects movement, the dashboard warns that Milo may have gone out. The others cover a door left open, a hot or cold room, and a high resting heart rate.</li>
+<li><b>Rules tested in simulation.</b> The logic in <a href="prototype-2-wokwi-and-p5js.html">prototype 2</a> also runs as real code. It adds up slow drinking step by step, decides the collar is still by how much it changes, raises an urgent alert for heat with an empty water bowl, and rewrites each alert for four people in the family.</li>
+<li><b>A tested visual language.</b> The final app design from <a href="prototype-3-app-visual-design.html">prototype 3</a> passes the contrast checks it was designed for. Every colour has one job: rust means something has changed, pale blue means as usual.</li>
+</ul>
+
+<h3>What is simulated</h3>
+<p>Some parts of the experience can already be seen, but they are acted out, drawn or generated instead of measured.</p>
+<ul>
+<li><b>The bowls and the bed.</b> These are the most important objects in the design, and none of them has a real load cell yet. In Wokwi their weight is set by sliders; in the room they are paper.</li>
+<li><b>The front door.</b> In the room it is a touch module: one tap opens the door, another closes it. It works the same way in the dashboard as a real door switch would, but someone has to play it.</li>
+<li><b>Milo himself.</b> The heart rate comes from my fingertip, not from a dog, and Milo is a toy moved by hand. The PIR reacts to the warmth of my hand, not to him.</li>
+<li><b>Breathing and sound.</b> These exist only as stand-in controls in the Wokwi simulation.</li>
+<li><b>The phone.</b> The family’s phone is played by a laptop. The real app exists only as screens in Figma.</li>
+<li><b>The family.</b> The four viewer roles, main carer, teenager, child and grandparent, are written and working in the dashboard, but so far only I have read them.</li>
+</ul>
+
+<h3>What is still unsolved</h3>
+<ul>
+<li><b>Getting data to the phone.</b> Without a Raspberry Pi, the plan is for the ESP32 hub to send short summaries to the family’s phones. At home on the same Wi-Fi this is simple. Away from home, the message has to pass through an online relay, which sits uneasily with my aim of keeping the data at home. I have not yet decided how much can leave the house, and I still cannot use Wi-Fi in my accommodation.</li>
+<li><b>Wireless objects.</b> In the final design, each object talks to the hub over ESP-NOW instead of a cable. I have not tested this between two real boards yet, and I have not worked out how each object would be powered.</li>
+<li><b>Real weight measurements.</b> The load cells for the bowls and the bed still need to be built and checked against a kitchen scale. Water spilling, a bowl being moved and the dog leaning on it could all look like drinking.</li>
+<li><b>Telling Milo from a person.</b> The escape rule cannot tell whether the movement at the door is the dog or a family member going out. It needs a second signal, such as the bed being empty or the collar no longer being near the hub.</li>
+<li><b>Heart rate on a real dog.</b> The sensor needs still, firm contact. On a moving dog covered in fur it may not work at all, which is one more reason to measure through the bed instead.</li>
+<li><b>Each dog’s own normal.</b> This is the centre of the whole idea: comparing a dog with itself over weeks. Every test so far has lasted minutes, so this has not been tested with real data yet.</li>
+<li><b>Rules on the hub.</b> The rules currently run in the dashboard on the laptop. In the final system they need to run on the hub itself, so the home keeps noticing even when no screen is open.</li>
+<li><b>Testing with people and a dog.</b> I have not yet tested the four viewer roles with my family, or anything with a real dog. Both depend on ethics approval first.</li>
+</ul>
+
+<h3>What the experiments have shown</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th>finding</th><th>what showed it</th></tr></thead><tbody>
+<tr><td>A simpler structure is stronger. The hub only needs to collect readings and pass them on, so one ESP32 can replace a whole computer.</td><td>prototype 1: the Raspberry Pi added setup and network problems without adding anything the system needed</td></tr>
+<tr><td>Rules that look right on paper fail with realistic behaviour.</td><td>prototype 2: slow drinking slipped under the first threshold, the collar never looked still, and a dangerously hot room gave no warning</td></tr>
+<tr><td>The same alert needs different words for different people.</td><td>prototype 2: one alert, four voices, from full detail for the main carer to large, plain words for a grandparent</td></tr>
+<tr><td>Colour only works as a signal if it has one job.</td><td>prototype 3: alerts disappeared in the all-blue and all-bright designs, and stood out once rust was used only for change</td></tr>
+<tr><td>A wired USB link is the most reliable way to prototype without a network.</td><td>prototype 4: about 50 readings a second, with no network, login or broker</td></tr>
+<tr><td>A single sensor is ambiguous. Signals mean something only when they are read together.</td><td>prototype 4: the PIR reacts to any warm body, so “door open and movement” is a warning, not proof that Milo has left</td></tr>
+<tr><td>Sensing through objects is more practical than sensing on the dog.</td><td>prototype 4: the heart sensor lost the pulse whenever my finger moved</td></tr>
+</tbody></table><figcaption>What each prototype showed. These come from my own testing, not from a study with users or dogs.</figcaption></figure>
+<p>Read together, these results support the proposition behind the project. A home that notices does not need more sensors on the dog or more computers in the house. It needs a few signals from everyday objects, read together, and messages that each person in the family can understand. What the experiments have not shown yet is whether this works over weeks, with a real dog and a real family. That is the question the next prototypes have to answer.</p>
+
+<h3>Reflection</h3>
+<p>Looking at everything together, the part I am most sure of is the experience: how an alert should be worded, how it should look, and when it should appear. The part I am least sure of is the measurement, because the objects that matter most, the bowls and the bed, are still paper. Each prototype has also made the system simpler, not more complicated. The Raspberry Pi went, Wi-Fi was replaced by a cable for now, and the rules became clearer. My next steps follow from the unsolved list: a real load cell under the water bowl, ESP-NOW between two boards, the rules moved onto the hub, and, once ethics approval comes through, testing the four voices with my family.</p>
+
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

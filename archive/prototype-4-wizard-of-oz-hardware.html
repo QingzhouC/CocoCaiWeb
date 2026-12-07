@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Prototype 4: A Wizard-of-Oz Home with Real Sensors</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Prototype 4: A Wizard-of-Oz Home with Real Sensors</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 11</span><span class="t-zh">开发作品集 · 11</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>The first three prototypes each tested one part of PawLife Senior. <a href="prototype-1-raspberry-pi-hub-test.html">Prototype 1</a> tested the hub, <a href="prototype-2-wokwi-and-p5js.html">prototype 2</a> tested the logic in a simulation, and <a href="prototype-3-app-visual-design.html">prototype 3</a> tested how the app should look. This fourth prototype brings the system into a real room. I built a small home scene in a classroom, with paper bowls, a paper bed and Milo, a toy dog. Real sensors are wired to one ESP32-S3 hub, and the hub streams live data to a dashboard.</p>
+<p>I can only use the sensors I have right now, so some parts of the home are still played by hand. That makes this a Wizard-of-Oz prototype. I will complete the system step by step, adding the missing sensors one at a time.</p>
+
+<h3>What a Wizard-of-Oz prototype is</h3>
+<p>In a Wizard-of-Oz study, a person plays the parts of a system that do not exist yet, so the experience can be tested before the technology is finished (Dahlbäck, Jönsson and Ahrenberg, 1993). In the original method the user does not know a person is behind it. In my version nothing is hidden. I play the missing parts openly, so anyone watching can see which parts are real and which are acted.</p>
+<p>Here the “wizard” is me, mostly my hand. I play the front door by tapping a touch sensor, I move Milo between his bed, his bowls and the door, and my fingertip stands in for his heartbeat. Everything else is real: the sensors measure real values, the hub sends real data, and the dashboard reacts to it live.</p>
+
+<h3>The scene</h3>
+<figure class="fig-wide"><img src="../assets/posts/fp1/wizard-of-oz-scene.webp" alt="Two low white tables in a classroom. On the floor are paper food and water bowls, with thin cables taped across the carpet. On the table, a laptop shows the live dashboard, and next to it is a breadboard with the ESP32-S3, its green light on, a blue DHT11 sensor, and a small white paper box holding the PIR sensor" loading="lazy" width="1400" height="789"/><figcaption>The scene in a classroom. Paper food and water bowls sit on the floor, and the hub, sensors and laptop are on the table.</figcaption></figure>
+<p>Two low tables stand in for a living room. On the floor are the paper food and water bowls, with cables taped across the carpet back to the hub. The cables show where each object will be wired. On the table are the breadboard and the ESP32-S3, whose green light means it is powered, the blue DHT11 temperature sensor, and the PIR motion sensor inside a small white paper box, its lens looking out through a round hole. The laptop shows the live dashboard. In the photo it reads 64 bpm, 21.5 °C and 58 % humidity.</p>
+<figure class="fig-wide"><img src="../assets/posts/fp1/wizard-of-oz-milo-bed.webp" alt="A brown curly toy dog sitting on a hand-drawn paper bed labelled Milo’s Bed, on a grey carpet, with a thin cable running from the bed across the floor" loading="lazy" width="1400" height="794"/><figcaption>Milo on his paper bed, with a cable running back to the hub.</figcaption></figure>
+
+<h3>What is real and what is played</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th>part of the home</th><th>in the final design</th><th>in this prototype</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">hub</td><td>an ESP32 hub that gets data from each object over ESP-NOW and sends a short summary to the phone</td><td><b>real</b>: one ESP32-S3, with every sensor wired straight to it and a USB cable to the laptop</td></tr>
+<tr><td style="white-space:nowrap">room temperature</td><td>a temperature and humidity sensor on the wall</td><td><b>real</b>: Grove DHT11</td></tr>
+<tr><td style="white-space:nowrap">movement at the door</td><td>a motion sensor by the front door</td><td><b>real</b>: DFRobot SEN0018 PIR, in a paper housing</td></tr>
+<tr><td style="white-space:nowrap">heart rate</td><td>a sensor on the collar or in the bed</td><td><b>real sensor, played signal</b>: DFRobot SEN0203, read from my fingertip instead of a dog</td></tr>
+<tr><td style="white-space:nowrap">front door</td><td>a magnetic reed switch on the door</td><td><b>played</b>: a Keyes TTP223 touch module. One tap means the door opens, another tap means it closes</td></tr>
+<tr><td style="white-space:nowrap">water and food bowls</td><td>load cells under each bowl</td><td><b>played</b>: paper bowls, with no load cells yet</td></tr>
+<tr><td style="white-space:nowrap">bed</td><td>load cells for lying time and weight</td><td><b>played</b>: a paper bed, with Milo moved by hand</td></tr>
+<tr><td style="white-space:nowrap">phone app</td><td>the app designed in prototype 3</td><td><b>stand-in</b>: a p5.js dashboard on the laptop</td></tr>
+</tbody></table><figcaption>Each part of the home in the final design, and how it appears in this prototype.</figcaption></figure>
+
+<h3>How it is wired</h3>
+<p>All four sensors connect to the same ESP32-S3 and share its 3.3 V and ground on a breadboard.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>sensor</th><th>what it measures</th><th>pin</th></tr></thead><tbody>
+<tr><td>DFRobot SEN0203 heart rate</td><td>the pulse as a waveform, turned into beats per minute by the hub</td><td style="white-space:nowrap">GPIO1 (D0)</td></tr>
+<tr><td>DFRobot SEN0018 PIR</td><td>warm bodies moving near the door</td><td style="white-space:nowrap">GPIO2 (D1)</td></tr>
+<tr><td>Keyes TTP223 touch module</td><td>a tap, which the hub uses to switch the door between open and closed</td><td style="white-space:nowrap">GPIO4 (D3)</td></tr>
+<tr><td>Grove DHT11</td><td>room temperature and humidity, every 2 seconds</td><td style="white-space:nowrap">GPIO5 (D4)</td></tr>
+</tbody></table><figcaption>The four sensors and where they connect on the ESP32-S3. Labels in brackets are for the XIAO board.</figcaption></figure>
+<p>The hub does not use Wi-Fi. I am still sorting out the Wi-Fi in my accommodation, and <a href="prototype-1-raspberry-pi-hub-test.html">prototype 1</a> showed that the campus network does not let devices like this connect. Instead, the hub sends one line of data 50 times a second over the USB cable, and the dashboard reads it in Chrome with the Web Serial API. This turned out to be the most reliable link I have tried: no network, no login and no message broker, and it works in any room.</p>
+
+<h3>The live dashboard</h3>
+<figure class="fig-wide"><img src="../assets/posts/fp1/hardware-dashboard.webp" alt="The dashboard: a red banner reading Milo may have gone out, a home map with the door open and the motion sensor’s cone highlighted in rust, a live heart waveform at 71 bpm, temperature 21.6 °C and 45 % humidity, door and motion chips both in rust, and an event log" loading="lazy" width="1400" height="836"/><figcaption>The dashboard during the door test. This screenshot was taken in demo mode, which has the same layout as the live view.</figcaption></figure>
+<p>The dashboard is built in p5.js. On the left is a map of the home. Every sensor is joined to the hub by a line, and small blue dots travel along each line whenever a reading arrives, then on from the hub to the laptop. The moving dots and the counter at the top, about 50 readings a second, make it easy to see that the system is alive and receiving data all the time. On the right are the heart waveform and beats per minute, the room temperature over the last four minutes, a 60-second timeline of the door and motion, and a log of events.</p>
+<p>The colours follow the final app design from prototype 3. The screen stays pale blue when everything is as usual and turns rust only when something has changed.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>what happens</th><th>what the dashboard says</th></tr></thead><tbody>
+<tr><td>the door is open <b>and</b> the PIR detects movement at the door</td><td><b>urgent</b>: “Milo may have gone out”, until someone confirms they have checked</td></tr>
+<tr><td>the door stays open for more than 20 seconds</td><td>the front door has been left open</td></tr>
+<tr><td>the temperature reaches the hot limit</td><td>the room is getting hot: check Milo has water and shade</td></tr>
+<tr><td>the temperature drops to 16 °C</td><td>the room is cold: older dogs feel the cold more</td></tr>
+<tr><td>the heart rate stays above the high limit for 8 seconds</td><td>the heart rate is higher than usual while resting</td></tr>
+</tbody></table><figcaption>The rules in this prototype. The hot limit and the high heart rate limit can be changed with sliders on the dashboard.</figcaption></figure>
+
+<h3>What I learned</h3>
+<ul>
+<li><b>A PIR senses heat, not movement.</b> The toy dog cannot trigger it, but the warm hand moving it can. A real dog would trigger it too, and so would a person walking out of the door. So “door open and movement” cannot tell Milo apart from a family member leaving. The next version needs a second signal, for example the bed being empty or the collar no longer being near the hub. This is the core idea of the whole project again: signals mean something only when they are read together.</li>
+<li><b>The heart sensor needs still, firm contact.</b> On a fingertip it finds a pulse within a few beats, but any movement breaks the signal. On a moving dog covered in fur it would be much harder. This supports my decision to sense through the objects a dog already uses, like the bed, instead of strapping more sensors onto the dog.</li>
+<li><b>The DHT11 is slow and coarse.</b> It gives one reading every two seconds, in steps of about one degree. That is enough for context, to know whether it is a hot day, but not for anything more precise.</li>
+<li><b>Cables are the weak point of the scene.</b> The wires taped across the carpet are easy to trip over and easy to pull loose. They show clearly why, in the final design, each object talks to the hub without cables, over ESP-NOW.</li>
+<li><b>Seeing the data move matters.</b> When the dots move, the pulse beats and the counter climbs, people understand straight away that the home is listening. When nothing has changed, the screen stays calm.</li>
+</ul>
+
+<h3>What comes next</h3>
+<p>For now this prototype uses only the sensors I have. I will improve it step by step:</p>
+<ul>
+<li>load cells with an HX711 amplifier under the water bowl first, checked against a kitchen scale, then under the food bowl</li>
+<li>a reed switch on a real door, to replace the touch module</li>
+<li>load cells under the bed, to measure lying time and weight</li>
+<li>a second ESP32 board that sends its readings to the hub over ESP-NOW, so the objects no longer need cables</li>
+<li>moving the rules from the dashboard onto the hub, then sending short summaries to a phone using the app design from prototype 3</li>
+</ul>
+
+<h3>Reflection</h3>
+<p>Building the scene by hand changed how I see the system. In the simulation every sensor was perfect. In the room the PIR could not see the toy, the heart sensor lost the pulse whenever my finger moved, and the cables kept getting in the way. These problems are what make this prototype useful. The Wizard-of-Oz approach let me show the whole experience of a home that notices, with real data flowing through a real hub, before every sensor exists. It also makes clear which parts are still missing.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Dahlbäck, N., Jönsson, A. and Ahrenberg, L. (1993) ‘Wizard of Oz studies: why and how’, <em>Proceedings of the 1st International Conference on Intelligent User Interfaces (IUI ’93)</em>. Orlando, FL: ACM, pp. 193–200. Available at: <a href="https://doi.org/10.1145/169891.169968" target="_blank" rel="noopener">https://doi.org/10.1145/169891.169968</a> (Accessed: 6 December 2026).</li>
+</ul>
+
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

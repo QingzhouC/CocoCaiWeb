@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Ethics: Asking the University Before Involving My Dog</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Ethics: Asking the University Before Involving My Dog</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 07</span><span class="t-zh">开发作品集 · 07</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>My <a href="system-design-the-ideal-setup.html">system design</a> ended with an open question. What I can test with my dog depends on what the university says about ethics. So before building anything that would sit in my dog’s home, I wrote to the university’s animal ethics team to ask what approval I need. This page records what I asked, what they replied, and what it changes in my plan.</p>
+
+<h3>Why I asked before building</h3>
+<p>In my <a href="an-ethics-plan-for-my-dog-system.html">ethics plan</a> I decided that no electronics would be attached to my dog, and that I would stop a test if my dog showed any sign of avoiding a device. But a plan I write for myself is not the same as approval. My dog is a living animal, not a test object, and it cannot agree to take part. Asking early also seemed much cheaper than finding out later that a test I had already designed was not allowed.</p>
+
+<h3>What I told them</h3>
+<p>In the email I tried to describe the project as exactly as I could, because the answer would only be as good as my description.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>part</th><th>what I described</th></tr></thead><tbody>
+<tr><td>the system</td><td>an integrated monitoring system for senior pets, focused on everyday health-related data</td></tr>
+<tr><td>devices</td><td>commercially available smart pet devices and sensors, not custom hardware made for the test</td></tr>
+<tr><td>data</td><td>daily food and water, sleeping patterns and duration, and general activity and movement</td></tr>
+<tr><td>hub and app</td><td>data sent to a Raspberry Pi hub, then my own app that shows trends and creates health reports for owners</td></tr>
+<tr><td>first stage</td><td>simulated data only, to test data collection, integration and the app</td></tr>
+<tr><td>possible later test</td><td>a small passive test with my own family dog, at home in China</td></tr>
+<tr><td>what will not happen</td><td>no invasive procedures, no device attached to the dog, and no change to its food, water or daily routine</td></tr>
+</tbody></table><figcaption>How I described the project in my email.</figcaption></figure>
+<p>Writing this down was useful in itself. To describe the test clearly, I had to decide what it would <b>not</b> include, and that made the limits of the project much sharper than they were in my notes.</p>
+
+<h3>My five questions and the answers</h3>
+<p>I asked five questions. The reply came from the university’s animal ethics team, with the Chair of the Animal Committee copied in. I have summarised the answers below.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>my question</th><th>the answer</th></tr></thead><tbody>
+<tr><td>1. Does testing the prototype with simulated data need ethical approval?</td><td>Not from the Animal Committee, but I should check whether my Faculty Research Ethics Committee needs anything.</td></tr>
+<tr><td>2. Would testing with my own family dog in China need an individual application?</td><td>Yes. Approval is needed from the Animal Committee through ERGO, whichever country the dog is in.</td></tr>
+<tr><td>3. Is there a simpler or module-level process for low-risk undergraduate projects?</td><td>No.</td></tr>
+<tr><td>4. What documents are needed when the devices are not final yet?</td><td>The Animal Ethics form, filled in as well as I can.</td></tr>
+<tr><td>5. Is overseas testing handled through ERGO II, and are there extra rules for China?</td><td>Yes, it goes through ERGO II, and there are no additional requirements for testing in China.</td></tr>
+</tbody></table><figcaption>My questions and a summary of the reply.</figcaption></figure>
+
+<h3>What I learned</h3>
+<ul>
+<li><b>I was asking the wrong committee.</b> I wrote to the AWERB, but the reply explained that a project like mine goes to the Animal Committee instead. My earlier posts call it the AWERB, so from now on I will use the right name.</li>
+<li><b>Owning the dog does not remove the need for approval.</b> Even though the dog is my own family pet and the test is passive, any real data collection needs approval first. The country makes no difference.</li>
+<li><b>There is no shortcut.</b> There is no simplified process for low-risk student projects, so I need to plan time for a full Animal Ethics form.</li>
+<li><b>I can apply before the hardware is final.</b> This matters more than I expected. Since sending the email, my hub has already changed from a Raspberry Pi to an ESP32 (see <a href="prototype-1-raspberry-pi-hub-test.html">Prototype 1</a>). The form only needs my best current description, so I do not have to wait for the design to stop changing.</li>
+<li><b>The simulated stage is a separate question.</b> The Animal Committee is not involved while no animal is. I still need to ask the Faculty Research Ethics Committee whether this stage, and testing the app with my family, needs its own approval.</li>
+</ul>
+
+<h3>What changes in my plan</h3>
+<p>The reply turns ethics into a set of steps with an order, instead of one box to tick at the end.</p>
+<figure class="fig-wide"><ol class="pipe pipe--4">
+<li class="pipe__step"><span class="pipe__n">01 · now</span><b>ask the faculty committee</b><span class="pipe__what">check whether the simulated stage and testing the app with my family need approval</span><span class="pipe__out">an answer before user testing</span></li>
+<li class="pipe__step"><span class="pipe__n">02 · next</span><b>Animal Ethics form on ERGO II</b><span class="pipe__what">use the Animal Committee template and describe the devices as they are now</span><span class="pipe__out">application submitted</span></li>
+<li class="pipe__step"><span class="pipe__n">03 · while waiting</span><b>keep building without the dog</b><span class="pipe__what">simulated data in Wokwi and a Wizard-of-Oz setup in a classroom</span><span class="pipe__out">no animal involved</span></li>
+<li class="pipe__step"><span class="pipe__n">04 · after approval</span><b>passive pilot at home</b><span class="pipe__what">camera and bowls only, no change to routine, and the stop rules from my ethics plan</span><span class="pipe__out">first real data</span></li>
+</ol><figcaption>My ethics steps before any test with my dog.</figcaption></figure>
+
+<h3>Reflection</h3>
+<p>Before this email, I thought of ethics as a form to fill in near the end. The reply showed me that it is part of the project timeline. Approval decides when the first real test can happen, so it has to be planned like any other task.</p>
+<p>It also changed the order of my work. Anything I can learn without the dog, such as whether the sensors and the alert rules work, I should learn first through simulation and the classroom setup. Then the time with my real dog can focus on the questions that only it can answer. Mancini (2017) argues that an animal should be treated as a participant, not just a source of data. Asking for approval before involving my dog is the first practical step towards that.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Mancini, C. (2017) ‘Towards an animal-centred ethics for Animal–Computer Interaction’, <em>International Journal of Human-Computer Studies</em>, 98, pp. 221–233.</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

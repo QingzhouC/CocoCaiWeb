@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 8 Research: How to Prototype a Smart Home for an Older Dog</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 8 Research: How to Prototype a Smart Home for an Older Dog</h1>
+      <p class="post__meta"><span class="t-en">29 nov 2026</span><span class="t-zh">2026 年 11 月 29 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>This week I want to build a physical prototype of my dog system, but I only have a few sensors: a temperature and humidity sensor, a motion sensor, a heart rate sensor and a touch module, all connected to one ESP32-S3. Before building anything, I went to the research to answer one question: how can I prototype a smart home that keeps an eye on an older dog, before I have all the sensors it needs, and what can the sensors I do have really tell me?</p>
+<p>I read six sources in three groups: how to prototype a system that does not fully exist yet, how real sensing homes for older people work, and what my sensors can and cannot measure.</p>
+
+<h3>1. Prototyping a system that does not exist yet</h3>
+<h4>The Wizard of Oz</h4>
+<p>The name comes from J.F. Kelley’s work at IBM in the early 1980s. He was developing a program that understood everyday English, long before computers could really do it. In his studies, people typed requests to what they thought was a computer, while Kelley answered from another room. Their real, unplanned language then shaped the design (Kelley, 1984). Kelley named the method after <em>The Wizard of Oz</em>, where the great wizard turns out to be an ordinary man behind a curtain.</p>
+<p>Dahlbäck, Jönsson and Ahrenberg (1993) explain why this matters. People speak to a machine differently from how they speak to another person, so a system has to be designed from how people behave with that machine, not from assumptions. A wizard lets you observe this behaviour before the technology is finished. One lesson I take from this for my own project is that the wizard needs clear rules. If I act out more than a real sensor could ever detect, the prototype would show a system that cannot exist.</p>
+<h4>What does a prototype prototype?</h4>
+<p>Houde and Hill (1997) argue that the important question is not how finished a prototype looks, but which design question it answers. They describe three kinds of question:</p>
+<ul>
+<li>Role: what the artifact does in someone’s life.</li>
+<li>Look and feel: what it is like to see, hear and touch.</li>
+<li>Implementation: whether the technology can actually work.</li>
+</ul>
+<p>A prototype that brings all three together is an integration prototype. This gave me a way to plan each prototype. My Figma app screens answer look and feel. The physical prototype I am planning should answer role and implementation: what a smart home that keeps an eye on an older dog does for a family, and whether real sensors can feed it live.</p>
+
+<h3>2. Homes that already notice: eldercare research</h3>
+<p>The closest real example of my idea comes from care for older people, not dogs. At TigerPlace, an eldercare facility in Missouri, researchers installed passive sensors in 17 apartments: simple motion sensors, video sensors, and a sensor under the bed that records restlessness, pulse and breathing. In some apartments data collection had already run for over two years (Skubic et al., 2009).</p>
+<p>A later paper explains how alerts were made (Skubic, Guevara and Rantz, 2015). The motion sensors in each room and on objects like the fridge, cabinets and front door log an event for every few seconds of continuous movement. A pneumatic sensor under the mattress records restlessness, pulse and breathing. Each day is compared with that person’s own moving two-week baseline, and an alert is raised when a value moves several standard deviations away from it. These alerts are emailed to clinicians, who rate how clinically relevant each one is.</p>
+<p>The most useful finding for me was about combining signals. Alerts based on one signal at a time were wrong about half the time, and only 39 % of them were rated good. Classifiers that looked at several signals together reached about 86 % accuracy (Skubic, Guevara and Rantz, 2015).</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>TigerPlace (older people)</th><th>PawLife Senior (older dogs)</th></tr></thead><tbody>
+<tr><td>motion sensors in rooms and on the front door</td><td>PIR motion sensor by the front door</td></tr>
+<tr><td>sensor under the mattress for restlessness, pulse and breathing</td><td>Milo’s bed, measuring lying time, weight and later pulse</td></tr>
+<tr><td>each person compared with their own two-week baseline</td><td>each dog compared with its own normal</td></tr>
+<tr><td>several signals combined, far fewer false alarms</td><td>alerts only when signals change together</td></tr>
+<tr><td>alerts go to clinicians</td><td>alerts go to the family, worded for each person</td></tr>
+</tbody></table><figcaption>My comparison of the TigerPlace system with my own design, based on Skubic et al. (2009) and Skubic, Guevara and Rantz (2015).</figcaption></figure>
+
+<h3>3. What my sensors can really see</h3>
+<h4>Motion (PIR)</h4>
+<p>A PIR sensor reacts to changes in infrared heat as a warm body moves past it. TigerPlace used exactly this kind of sensor to measure activity, but on its own it cannot say who moved. In a home with a dog and a family, a PIR by the door will react to both. This matches the TigerPlace result that one signal alone is unreliable.</p>
+<h4>Heart rate</h4>
+<p>My heart rate sensor is optical: it shines light into the skin and measures how much comes back as blood pulses. Brugarolas et al. (2016) tested wearable heart rate sensors on dogs and found that fur is a real barrier, because it reflects most of the light before it reaches the skin. Their optical sensor was tried on only one dog, resting, and the signal got much worse during more intense activity. Their electrical sensors, using pins that push through the fur, worked well while the dogs stood, lay down and walked, but the study had only five dogs. For my prototype, this means a fingertip is a fair stand-in for testing the system, but a collar sensor on a real, furry, moving dog is not a solved problem.</p>
+<h4>Temperature and humidity</h4>
+<p>The DHT11 measures temperature with an error of about ±2 °C and humidity with about ±5 % (DFRobot, no date). Its datasheet also gives a resolution of one whole degree and a minimum gap of about a second between readings. This is good enough to know whether the room is hot, cold or normal, which is the context the system needs so that a hot day is not mistaken for illness. It is not precise enough for anything more.</p>
+
+<h3>What this means for my prototype</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th>what I read</th><th>what I will do</th></tr></thead><tbody>
+<tr><td>a wizard can play the parts that do not exist yet (Kelley, 1984; Dahlbäck, Jönsson and Ahrenberg, 1993)</td><td>build a Wizard-of-Oz prototype: real sensors where I have them, my hand for the rest</td></tr>
+<tr><td>my own rule: the wizard should not do more than a real sensor could</td><td>write down exactly what I play, and never act out more than a real sensor could detect</td></tr>
+<tr><td>each prototype should answer a clear question (Houde and Hill, 1997)</td><td>focus on role and implementation; look and feel is already covered by the Figma screens</td></tr>
+<tr><td>one signal alone gives many false alarms (Skubic, Guevara and Rantz, 2015)</td><td>make the most important rule combine two sensors: door open and movement</td></tr>
+<tr><td>each person is compared with their own baseline</td><td>show the value and its usual range together on the dashboard</td></tr>
+<tr><td>optical heart rate struggles with fur and movement (Brugarolas et al., 2016)</td><td>test the heart rate sensor on a fingertip and say so clearly; plan to measure through the bed later</td></tr>
+<tr><td>the DHT11 is coarse and slow (DFRobot, no date)</td><td>use it only as context for hot and cold alerts</td></tr>
+</tbody></table><figcaption>How each reading shapes the prototype I design in the next post.</figcaption></figure>
+
+<h3>Limits of this research</h3>
+<p>None of these sources is exactly about my project. The Wizard-of-Oz papers are about language software, not sensing homes. TigerPlace studies older people, who can be asked how they feel, while a dog cannot. The dog heart rate study is small and early. Still, together they give me a method, a real precedent and an honest picture of my sensors. The design itself is in the next post: <a href="designing-a-wizard-of-oz-prototype.html">Designing a Wizard-of-Oz Prototype</a>.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Brugarolas, R., Latif, T., Dieffenderfer, J., Walker, K., Sherman, B., Roberts, D. and Bozkurt, A. (2016) ‘Wearable heart rate sensor systems for wireless canine health monitoring’, <em>IEEE Sensors Journal</em>, 16(10), pp. 3454–3464. Available at: <a href="https://doi.org/10.1109/JSEN.2015.2485210" target="_blank" rel="noopener">https://doi.org/10.1109/JSEN.2015.2485210</a> (Accessed: 7 December 2026).</li>
+<li>Dahlbäck, N., Jönsson, A. and Ahrenberg, L. (1993) ‘Wizard of Oz studies: why and how’, <em>Proceedings of the 1st International Conference on Intelligent User Interfaces (IUI ’93)</em>. Orlando, FL: ACM, pp. 193–200. Available at: <a href="https://doi.org/10.1145/169891.169968" target="_blank" rel="noopener">https://doi.org/10.1145/169891.169968</a> (Accessed: 7 December 2026).</li>
+<li>DFRobot (no date) <em>Gravity: DHT11 Temperature &amp; Humidity Sensor (DFR0067)</em>. Available at: <a href="https://wiki.dfrobot.com/dfr0067/" target="_blank" rel="noopener">https://wiki.dfrobot.com/dfr0067/</a> (Accessed: 7 December 2026).</li>
+<li>Houde, S. and Hill, C. (1997) ‘What do prototypes prototype?’, in Helander, M., Landauer, T. and Prabhu, P. (eds.) <em>Handbook of Human-Computer Interaction</em>. 2nd edn. Amsterdam: Elsevier, pp. 367–381. Available at: <a href="https://doi.org/10.1016/B978-044481862-1.50082-0" target="_blank" rel="noopener">https://doi.org/10.1016/B978-044481862-1.50082-0</a> (Accessed: 7 December 2026).</li>
+<li>Kelley, J.F. (1984) ‘An iterative design methodology for user-friendly natural language office information applications’, <em>ACM Transactions on Information Systems</em>, 2(1), pp. 26–41. Available at: <a href="https://doi.org/10.1145/357417.357420" target="_blank" rel="noopener">https://doi.org/10.1145/357417.357420</a> (Accessed: 7 December 2026).</li>
+<li>Skubic, M., Alexander, G., Popescu, M., Rantz, M. and Keller, J. (2009) ‘A smart home application to eldercare: current status and lessons learned’, <em>Technology and Health Care</em>, 17(3), pp. 183–201. Available at: <a href="https://doi.org/10.3233/THC-2009-0551" target="_blank" rel="noopener">https://doi.org/10.3233/THC-2009-0551</a> (Accessed: 7 December 2026).</li>
+<li>Skubic, M., Guevara, R.D. and Rantz, M. (2015) ‘Automated health alerts using in-home sensor data for embedded health assessment’, <em>IEEE Journal of Translational Engineering in Health and Medicine</em>, 3, 2700111. Available at: <a href="https://doi.org/10.1109/JTEHM.2015.2421499" target="_blank" rel="noopener">https://doi.org/10.1109/JTEHM.2015.2421499</a> (Accessed: 7 December 2026).</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

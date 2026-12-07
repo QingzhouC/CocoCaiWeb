@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Prototype 3: Designing an App the Whole Family Can Read</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Prototype 3: Designing an App the Whole Family Can Read</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 10</span><span class="t-zh">开发作品集 · 10</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>The dashboard in <a href="prototype-2-wokwi-and-p5js.html">prototype 2</a> showed what the app needs to say. This third prototype is about how it should look. In Figma I designed the same four screens in four visual styles, compared them, and built a final design from what each one did well. Parts of the three alternatives were generated with AI and then adjusted by me, which made it quick to explore directions I would not have drawn myself.</p>
+
+<h3>Four styles, one set of screens</h3>
+<p>To compare styles fairly, every design shows exactly the same content: Milo, a 12-year-old Labrador, whose resting breathing has been above his usual for three nights. Only the visual style changes, so any difference between the designs comes from colour, type and layout, not from the story.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>screen</th><th>what it does</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">Today</td><td>the daily summary: one alert at the top if something changed, then each signal with its usual range</td></tr>
+<tr><td style="white-space:nowrap">Breathing alert</td><td>the gentle prompt: what changed, for how long, and that this is not a diagnosis</td></tr>
+<tr><td style="white-space:nowrap">Trends</td><td>the last 14 nights against Milo’s usual range, and what Pawlife noticed in plain words</td></tr>
+<tr><td style="white-space:nowrap">Vet report</td><td>the main change and a table of usual against the last 7 days, ready to export for the vet</td></tr>
+</tbody></table><figcaption>The four screens drawn in every design.</figcaption></figure>
+<p>Before judging them, I wrote down what the app has to do for the people in my <a href="target-audience.html">target audience</a>. The same screen is read by a worried adult, a teenager, a child who helps with the water bowl, and a grandparent who may be home with the dog all day.</p>
+<ul>
+<li><b>Readable by every age.</b> Large, clear numbers and enough contrast for older eyes.</li>
+<li><b>Not boring for a child.</b> Some warmth and colour, so a child wants to look.</li>
+<li><b>Trusted by adults.</b> Serious enough that a parent believes the numbers and takes a change seriously.</li>
+<li><b>The alert stands out.</b> On a calm day the screen is quiet; when something changes, the eye goes straight to it.</li>
+<li><b>A home, not a hospital.</b> The app lives in a family’s pocket, so it should feel like part of home life.</li>
+</ul>
+
+<h3>Design 1: Clear Care</h3>
+<figure class="fig-wide"><img src="../assets/posts/fp1/app-design-1-clear-care.webp" alt="Design 1, Clear Care: a palette of six blues from navy to pale blue, and four screens with blue outlined boxes, uppercase labels and blue buttons" loading="lazy" width="1400" height="882"/><figcaption>Design 1, Clear Care. The palette runs through six blues, from navy to the palest blue.</figcaption></figure>
+<p>The first design is built entirely from blue. Every measure sits in its own outlined box, labels are small capitals, and the numbers line up on the right like a statement. It is clear and well organised, and its vet report reads like a proper record.</p>
+<p>The problem is the feeling it gives. A single blue across the whole screen, thin outlined boxes and tabular numbers are the visual language of banking and finance apps, or of a hospital system. It looks efficient and trustworthy, but cold, and nothing in it suggests a family pet. A child would find it dull, and even for adults it turns a dog’s day into an account summary.</p>
+<ul>
+<li><b>The alert does not stand out.</b> The breathing alert is a pale blue box, the same colour family as every other box on the screen. On a screen where everything is blue, nothing is urgent.</li>
+<li><b>Outlines everywhere.</b> Every row has its own border, so the screen is full of lines competing for attention.</li>
+<li><b>The lightest blue is too faint.</b> The light cyan used for Milo’s usual nights in the chart has a contrast of only 1.8 : 1 against white, below the 3 : 1 that chart marks and other graphics need to be seen (W3C, 2026b).</li>
+</ul>
+
+<h3>Design 2: Quiet Editorial</h3>
+<figure class="fig-wide"><img src="../assets/posts/fp1/app-design-2-quiet-editorial.webp" alt="Design 2, Quiet Editorial: a pale grey-green palette with navy, slate, teal and steel blue, and four screens with large serif headings, thin dividing lines and a lot of white space" loading="lazy" width="1400" height="882"/><figcaption>Design 2, Quiet Editorial. Serif headings, thin lines and a muted palette of navy, slate, teal and steel blue.</figcaption></figure>
+<p>The second design feels like a magazine. The headings are set in a refined, high-contrast serif, there is a lot of white space, and information is separated by hairline rules instead of boxes. Even the headline is written like an article: “A day in balance, with one change.” It is the calmest and most elegant of the four.</p>
+<p>That elegance is also its limit. Delicate serif type, soft sage and teal, and a poetic tone are typical of beauty, wellness and lifestyle apps aimed mainly at women. It suits a reader who wants to slow down, but this app is for a whole household, and much of it does not fit.</p>
+<ul>
+<li><b>Hard to read at a glance.</b> The numbers are set in the thin serif, and the labels underneath are small and light grey. The slate text colour is only just above the 4.5 : 1 contrast needed for normal text (W3C, 2026a), and the smallest labels are paler still, which is hard for a grandparent.</li>
+<li><b>Too quiet for an alert.</b> The breathing change is one line of text between two rules, marked only by a small “attention” label. In a design this calm, a real change looks almost the same as a normal day.</li>
+<li><b>Nothing for a child.</b> There is no colour or shape a child would be drawn to.</li>
+</ul>
+
+<h3>Design 3: Playful Pop</h3>
+<figure class="fig-wide"><img src="../assets/posts/fp1/app-design-3-playful-pop.webp" alt="Design 3, Playful Pop: a peach, pink and coral palette, and four screens with rounded cards in yellow, pink and lilac, purple chart bars and coral buttons" loading="lazy" width="1400" height="882"/><figcaption>Design 3, Playful Pop. Peach, pink and coral, with yellow, lilac, purple and green added on the screens.</figcaption></figure>
+<p>The third design is the warmest and most fun. Rounded cards sit on a peach background, the breathing card is bright yellow, the explanation is lilac, the chart bars are purple and coral, and small green dots mark what is normal. A child would enjoy it immediately.</p>
+<p>But it looks like a game for children. With this many bright colours, the app stops feeling like something that reports on a dog’s health, and a parent may not take a real change seriously.</p>
+<ul>
+<li><b>Too many colours, too little meaning.</b> Coral is the colour of the alert, but also of the buttons, the links and the navigation. Purple, yellow and lilac each appear once without a clear job. When every colour is loud, the alert colour no longer means “look here”.</li>
+<li><b>The main colour fails contrast.</b> White text on the coral buttons has a contrast of only 2.8 : 1, and coral text on the peach background 2.6 : 1. Both are below the 4.5 : 1 needed for normal text (W3C, 2026a), so the most important buttons in the app are the hardest to read.</li>
+<li><b>Gaps from AI generation.</b> Some elements were left empty: the device status at the top of Today and the tabs on Trends are blank white pills. They were easy to miss at a glance, and a reminder that AI output needs checking line by line.</li>
+</ul>
+
+<h3>Comparing them side by side</h3>
+<figure class="fig-wide"><img src="../assets/posts/fp1/app-today-compared.webp" alt="The Today screen in all four designs side by side: Design 1 in blue outlines, Design 2 in serif type with thin rules, Design 3 in bright rounded cards, and the final design in warm cream with rust and pale blue status labels" loading="lazy" width="1400" height="760"/><figcaption>The Today screen in the four designs. From left: Clear Care, Quiet Editorial, Playful Pop, and the final design.</figcaption></figure>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>Design 1<br>Clear Care</th><th>Design 2<br>Quiet Editorial</th><th>Design 3<br>Playful Pop</th><th>final design</th></tr></thead><tbody>
+<tr><td>readable by every age</td><td>●</td><td>○</td><td>○</td><td>●</td></tr>
+<tr><td>not boring for a child</td><td></td><td></td><td>●</td><td>○</td></tr>
+<tr><td>trusted by adults</td><td>●</td><td>●</td><td></td><td>●</td></tr>
+<tr><td>the alert stands out</td><td>○</td><td></td><td>○</td><td>●</td></tr>
+<tr><td>calm on a normal day</td><td>○</td><td>●</td><td></td><td>●</td></tr>
+<tr><td>a home, not a hospital</td><td></td><td>○</td><td>●</td><td>●</td></tr>
+<tr><td>text contrast passes</td><td>●</td><td>○</td><td></td><td>●</td></tr>
+</tbody></table><figcaption>How each design meets the needs of the audience. ● meets it, ○ partly, blank does not. My own judgement, from the screens above and the contrast checks.</figcaption></figure>
+<p>Read across the rows, each alternative is strong where the others are weak. Clear Care is the most trustworthy, Quiet Editorial the calmest, Playful Pop the friendliest. None of them works for the whole family on its own.</p>
+
+<h3>The final design</h3>
+<figure class="fig-wide"><img src="../assets/posts/fp1/app-final-design.webp" alt="The final design: a palette of cream, charcoal, pale blue, slate and rust orange, and four screens with warm cream backgrounds, white rounded cards, large numbers, rust and pale blue status labels and a rust button" loading="lazy" width="1400" height="882"/><figcaption>The final design. Warm cream and charcoal, with one accent, rust, for anything that has changed, and pale blue for anything as usual.</figcaption></figure>
+<p>The final design combines the strengths of the three. It has more colour than Clear Care and Quiet Editorial, so a child does not find it boring, but fewer and quieter colours than Playful Pop, so an adult does not find it childish. The type is upright and steady without being stiff, so it feels serious enough for health information while staying friendly.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>taken from</th><th>what I kept</th><th>what I left behind</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">Clear Care</td><td>a clear structure: one number per card, its usual range underneath, and a vet report laid out as a proper table</td><td>the all-blue palette and the outlines around every row</td></tr>
+<tr><td style="white-space:nowrap">Quiet Editorial</td><td>calm space around each card, gentle wording, and a screen that stays quiet on a normal day</td><td>thin serif type, pale small labels, and an alert that is too easy to miss</td></tr>
+<tr><td style="white-space:nowrap">Playful Pop</td><td>warmth: rounded cards, a warm background, Milo’s initial in a coloured circle</td><td>the many bright colours, and an accent colour that fails contrast</td></tr>
+</tbody></table><figcaption>What the final design takes from each alternative, and what it leaves behind.</figcaption></figure>
+<h4>Colour with a job</h4>
+<p>The biggest change is that every colour has one job. The background is a warm cream, closer to paper or a kitchen wall than to a screen, which keeps the app feeling like part of home. Text is a soft charcoal rather than pure black. Then there are only two signal colours:</p>
+<ul>
+<li><b>Rust</b> means “this has changed”: the alert card’s border, the “Above usual” label, the bars above Milo’s usual range on Trends, and the main buttons.</li>
+<li><b>Pale blue</b> means “as usual”: the calm labels under every measure that has not changed, and Milo’s usual range on the chart.</li>
+</ul>
+<p>Because rust appears only where something needs attention, the eye finds the change straight away, which neither Clear Care nor Playful Pop managed. The colours also pass contrast: charcoal on cream is 13.3 : 1, white on the rust button 5.6 : 1, and the slate used for smaller text 5.7 : 1, all above the 4.5 : 1 needed for normal text (W3C, 2026a).</p>
+<h4>Type that is friendly but steady</h4>
+<p>The headings use a rounded, upright sans-serif with large, heavy numbers, so “29 /min” or “640 ml” can be read from across a room. The rounded letterforms keep it friendly for a child; the upright, even weight keeps it serious enough for a parent. Labels such as “Usual 18–22” sit directly under each number in a smaller size, so the comparison with Milo’s normal is part of every reading, which is the core idea of the whole system.</p>
+<h4>Words for everyone</h4>
+<p>The wording follows the same principles as the dashboard in prototype 2. The alert is called a “gentle prompt”, it says what changed and for how long, and it always reminds the reader that “this is a change from Milo’s own normal, not a diagnosis”. The vet report ends with “Pawlife supports observation. It does not diagnose.” The design can be warm, but the words stay honest.</p>
+
+<h3>Reflection</h3>
+<p>Designing four versions of the same screens taught me more than designing one. Each alternative made one quality very clear by pushing it too far: Clear Care showed how much trust comes from structure, Quiet Editorial how much calm comes from space, and Playful Pop how quickly warmth turns into noise. Using AI to generate parts of the alternatives made it possible to compare more directions in the time I had, but every one of them still needed my judgement, and some of their problems, like the empty pills and the low-contrast coral, only showed up when I checked them carefully.</p>
+<p>The prototype is in <a href="https://www.figma.com/design/znHpQNqjyXTn2gRT7EltuF/Pawlife-App-Prototype" target="_blank" rel="noopener">Figma</a>. The next step is to test the final design with my family, using the four viewer roles from prototype 2, and see whether each person can tell at a glance if Milo is having a normal day.</p>
+
+<h3>Bibliography</h3>
+<ul>
+<li>W3C (2026a) <em>Understanding Success Criterion 1.4.3: Contrast (Minimum)</em>. Web Content Accessibility Guidelines 2.1. Available at: <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html</a> (Accessed: 3 December 2026).</li>
+<li>W3C (2026b) <em>Understanding Success Criterion 1.4.11: Non-text Contrast</em>. Web Content Accessibility Guidelines 2.1. Available at: <a href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html" target="_blank" rel="noopener">https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html</a> (Accessed: 3 December 2026).</li>
+</ul>
+
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

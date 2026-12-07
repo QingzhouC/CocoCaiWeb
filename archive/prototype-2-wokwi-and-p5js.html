@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Prototype 2: A Simulated Home in Wokwi and p5.js</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title">Prototype 2: A Simulated Home in Wokwi and p5.js</h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 09</span><span class="t-zh">开发作品集 · 09</span></p>
+      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>In <a href="prototype-1-raspberry-pi-hub-test.html">prototype 1</a> a test with real hardware led me to replace the Raspberry Pi hub with an ESP32. This second prototype builds the rest of the system as a simulation: the sensors and their code in Wokwi, an online electronics simulator, and the owner’s app as a live dashboard in p5.js. This page explains how both were designed, how the code works, and what changed as I tested them.</p>
+
+<h3>Why simulate</h3>
+<ul>
+<li><b>The ethics plan asks for it.</b> In my <a href="an-ethics-plan-for-my-dog-system.html">ethics plan</a> I decided that the software would be built and tested with simulated data first, before anything goes near my dog.</li>
+<li><b>I can test the logic before the parts arrive.</b> Wokwi runs real Arduino code on a simulated ESP32 with simulated sensor parts, so the code I write now is the code the boards will run later.</li>
+<li><b>The hardest question is what the owner sees.</b> A dashboard I can click through tells me more about the alerts than any amount of wiring.</li>
+</ul>
+<p>The two halves talk through MQTT. The simulated ESP32 publishes its readings to a topic, and the dashboard subscribes to the same topic. Because the real boards will publish in exactly the same format, each simulated part can later be swapped for a real one without touching the dashboard.</p>
+<figure class="fig-wide"><ol class="pipe">
+<li class="pipe__step"><span class="pipe__n">01</span><b>read</b><span class="pipe__what">the ESP32 reads every sensor once a second</span><span class="pipe__out">raw numbers</span></li>
+<li class="pipe__step"><span class="pipe__n">02</span><b>events</b><span class="pipe__what">weight changes become drinks, meals, refills and bed visits</span><span class="pipe__out">what happened</span></li>
+<li class="pipe__step"><span class="pipe__n">03</span><b>send</b><span class="pipe__what">one state message a second, and one message per event, over MQTT</span><span class="pipe__out">JSON on a topic</span></li>
+<li class="pipe__step"><span class="pipe__n">04</span><b>decide</b><span class="pipe__what">the rules compare today with the dog’s normal</span><span class="pipe__out">normal, watch, check or urgent</span></li>
+<li class="pipe__step"><span class="pipe__n">05</span><b>show</b><span class="pipe__what">the dashboard draws the home and words the message for whoever is looking</span><span class="pipe__out">one calm screen</span></li>
+</ol><figcaption>How one reading travels through the simulation.</figcaption></figure>
+
+<h3>The Wokwi circuit</h3>
+<p>In the real home each object has its own small ESP32 node. In the simulation one ESP32-S3 plays all of them, which keeps the code in one place while I work out the logic. ESP-NOW between separate boards is something I will test on real hardware; here the board sends straight to the dashboard over Wi-Fi.</p>
+<p>Wokwi does not have every part I need, so some sensors are played by simpler parts. What matters is that each stand-in produces the same kind of signal as the real sensor: a weight, a yes or no, or a number on a scale.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>in the real design</th><th>in Wokwi</th><th>how I use it in the simulation</th></tr></thead><tbody>
+<tr><td>5 kg load cell + HX711, water bowl</td><td>HX711 load cell, 5 kg</td><td>drag the weight slider to fill or empty the bowl</td></tr>
+<tr><td>5 kg load cell + HX711, food bowl</td><td>HX711 load cell, 5 kg</td><td>the same, for food</td></tr>
+<tr><td>4 × 50 kg load cells, bed</td><td>HX711 load cell, 50 kg</td><td>above 5 kg means the dog is in bed</td></tr>
+<tr><td>SHT40 temperature and humidity</td><td>DHT22</td><td>change the room temperature</td></tr>
+<tr><td>MC-38 reed switch, front door</td><td>slide switch</td><td>open and close the door</td></tr>
+<tr><td>LD2410C presence radar ×2</td><td>PIR motion sensor ×2</td><td>click to make movement in the living room or hallway</td></tr>
+<tr><td>collar motion sensor</td><td>MPU6050</td><td>move its sliders to make the collar move</td></tr>
+<tr><td>breathing radar</td><td>potentiometer</td><td>10 to 40 breaths a minute while the dog is in bed</td></tr>
+<tr><td>light, day or night</td><td>photoresistor module</td><td>turn the light down to make it night</td></tr>
+<tr><td>microphone and sound classifier</td><td>two push buttons</td><td>one press is one bark or one cough</td></tr>
+<tr><td>observation button</td><td>push button</td><td>a family member noticed something</td></tr>
+</tbody></table><figcaption>Every sensor in the simulation and the part that stands in for it. Wokwi has no microphone part (Wokwi, n.d.b), so the buttons play the role of the sound classifier’s output.</figcaption></figure>
+<figure class="fig-wide"><svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring of the Wokwi prototype: an ESP32-S3 in the middle, with the three HX711 load cells, the DHT22, the door switch and the MPU6050 collar on the left, and the breathing potentiometer, light sensor, two PIR sensors and three buttons on the right, each joined to its GPIO pin" style="width:100%;height:auto;font-family:Inter,sans-serif"><rect x="300" y="30" width="120" height="460" rx="10" fill="#f1f1f1" stroke="#bbb"/><text x="360.0" y="54" font-size="13" fill="#111" text-anchor="middle" font-weight="600">ESP32-S3</text><text x="360.0" y="72" font-size="11" fill="#888" text-anchor="middle">DevKitC-1</text><text x="360.0" y="460" font-size="11" fill="#888" text-anchor="middle">3V3 and GND</text><text x="360.0" y="476" font-size="11" fill="#888" text-anchor="middle">to every part</text><rect x="40" y="70" width="180" height="56" rx="8" fill="#fff" stroke="#ccc"/><text x="52" y="89" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">water bowl</text><text x="52" y="105" font-size="11" fill="#666" text-anchor="start">HX711 · 5 kg</text><text x="212" y="88" font-size="10.5" fill="#999" text-anchor="end">DT</text><line x1="220" y1="84" x2="300" y2="84" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="88" font-size="10.5" fill="#333" text-anchor="start">GPIO 4</text><text x="212" y="108" font-size="10.5" fill="#999" text-anchor="end">SCK</text><line x1="220" y1="104" x2="300" y2="104" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="108" font-size="10.5" fill="#333" text-anchor="start">GPIO 5</text><rect x="40" y="134" width="180" height="56" rx="8" fill="#fff" stroke="#ccc"/><text x="52" y="153" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">food bowl</text><text x="52" y="169" font-size="11" fill="#666" text-anchor="start">HX711 · 5 kg</text><text x="212" y="152" font-size="10.5" fill="#999" text-anchor="end">DT</text><line x1="220" y1="148" x2="300" y2="148" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="152" font-size="10.5" fill="#333" text-anchor="start">GPIO 6</text><text x="212" y="172" font-size="10.5" fill="#999" text-anchor="end">SCK</text><line x1="220" y1="168" x2="300" y2="168" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="172" font-size="10.5" fill="#333" text-anchor="start">GPIO 7</text><rect x="40" y="198" width="180" height="56" rx="8" fill="#fff" stroke="#ccc"/><text x="52" y="217" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">dog bed</text><text x="52" y="233" font-size="11" fill="#666" text-anchor="start">HX711 · 50 kg</text><text x="212" y="216" font-size="10.5" fill="#999" text-anchor="end">DT</text><line x1="220" y1="212" x2="300" y2="212" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="216" font-size="10.5" fill="#333" text-anchor="start">GPIO 15</text><text x="212" y="236" font-size="10.5" fill="#999" text-anchor="end">SCK</text><line x1="220" y1="232" x2="300" y2="232" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="236" font-size="10.5" fill="#333" text-anchor="start">GPIO 16</text><rect x="40" y="262" width="180" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="52" y="281" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">room climate</text><text x="52" y="297" font-size="11" fill="#666" text-anchor="start">DHT22</text><text x="212" y="288.0" font-size="10.5" fill="#999" text-anchor="end">SDA</text><line x1="220" y1="284.0" x2="300" y2="284.0" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="288.0" font-size="10.5" fill="#333" text-anchor="start">GPIO 17</text><rect x="40" y="314" width="180" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="52" y="333" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">front door</text><text x="52" y="349" font-size="11" fill="#666" text-anchor="start">slide switch</text><text x="212" y="340.0" font-size="10.5" fill="#999" text-anchor="end">2</text><line x1="220" y1="336.0" x2="300" y2="336.0" stroke="#5b8def" stroke-width="1.6"/><text x="306" y="340.0" font-size="10.5" fill="#333" text-anchor="start">GPIO 18</text><rect x="40" y="366" width="180" height="56" rx="8" fill="#fff" stroke="#ccc"/><text x="52" y="385" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">collar</text><text x="52" y="401" font-size="11" fill="#666" text-anchor="start">MPU6050</text><text x="212" y="384" font-size="10.5" fill="#999" text-anchor="end">SDA</text><line x1="220" y1="380" x2="300" y2="380" stroke="#5aa469" stroke-width="1.6"/><text x="306" y="384" font-size="10.5" fill="#333" text-anchor="start">GPIO 8</text><text x="212" y="404" font-size="10.5" fill="#999" text-anchor="end">SCL</text><line x1="220" y1="400" x2="300" y2="400" stroke="#5aa469" stroke-width="1.6"/><text x="306" y="404" font-size="10.5" fill="#333" text-anchor="start">GPIO 9</text><rect x="480" y="70" width="200" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="492" y="89" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">breathing</text><text x="492" y="105" font-size="11" fill="#666" text-anchor="start">potentiometer</text><text x="672" y="96.0" font-size="10.5" fill="#999" text-anchor="end">SIG</text><line x1="420" y1="92.0" x2="480" y2="92.0" stroke="#ee8b5f" stroke-width="1.6"/><text x="414" y="96.0" font-size="10.5" fill="#333" text-anchor="end">GPIO 1</text><rect x="480" y="122" width="200" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="492" y="141" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">day / night</text><text x="492" y="157" font-size="11" fill="#666" text-anchor="start">photoresistor</text><text x="672" y="148.0" font-size="10.5" fill="#999" text-anchor="end">DO</text><line x1="420" y1="144.0" x2="480" y2="144.0" stroke="#5b8def" stroke-width="1.6"/><text x="414" y="148.0" font-size="10.5" fill="#333" text-anchor="end">GPIO 3</text><rect x="480" y="174" width="200" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="492" y="193" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">living room</text><text x="492" y="209" font-size="11" fill="#666" text-anchor="start">PIR sensor</text><text x="672" y="200.0" font-size="10.5" fill="#999" text-anchor="end">OUT</text><line x1="420" y1="196.0" x2="480" y2="196.0" stroke="#5b8def" stroke-width="1.6"/><text x="414" y="200.0" font-size="10.5" fill="#333" text-anchor="end">GPIO 12</text><rect x="480" y="226" width="200" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="492" y="245" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">hallway</text><text x="492" y="261" font-size="11" fill="#666" text-anchor="start">PIR sensor</text><text x="672" y="252.0" font-size="10.5" fill="#999" text-anchor="end">OUT</text><line x1="420" y1="248.0" x2="480" y2="248.0" stroke="#5b8def" stroke-width="1.6"/><text x="414" y="252.0" font-size="10.5" fill="#333" text-anchor="end">GPIO 13</text><rect x="480" y="278" width="200" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="492" y="297" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">bark</text><text x="492" y="313" font-size="11" fill="#666" text-anchor="start">push button</text><text x="672" y="304.0" font-size="10.5" fill="#999" text-anchor="end">1.l</text><line x1="420" y1="300.0" x2="480" y2="300.0" stroke="#5b8def" stroke-width="1.6"/><text x="414" y="304.0" font-size="10.5" fill="#333" text-anchor="end">GPIO 14</text><rect x="480" y="330" width="200" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="492" y="349" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">cough</text><text x="492" y="365" font-size="11" fill="#666" text-anchor="start">push button</text><text x="672" y="356.0" font-size="10.5" fill="#999" text-anchor="end">1.l</text><line x1="420" y1="352.0" x2="480" y2="352.0" stroke="#5b8def" stroke-width="1.6"/><text x="414" y="356.0" font-size="10.5" fill="#333" text-anchor="end">GPIO 21</text><rect x="480" y="382" width="200" height="44" rx="8" fill="#fff" stroke="#ccc"/><text x="492" y="401" font-size="12.5" fill="#111" text-anchor="start" font-weight="600">I noticed something</text><text x="492" y="417" font-size="11" fill="#666" text-anchor="start">push button</text><text x="672" y="408.0" font-size="10.5" fill="#999" text-anchor="end">1.l</text><line x1="420" y1="404.0" x2="480" y2="404.0" stroke="#5b8def" stroke-width="1.6"/><text x="414" y="408.0" font-size="10.5" fill="#333" text-anchor="end">GPIO 47</text><line x1="40" y1="520" x2="62" y2="520" stroke="#5b8def" stroke-width="2"/><text x="70" y="524" font-size="11.5" fill="#333" text-anchor="start">digital signal</text><line x1="250" y1="520" x2="272" y2="520" stroke="#ee8b5f" stroke-width="2"/><text x="280" y="524" font-size="11.5" fill="#333" text-anchor="start">analog signal (ADC1)</text><line x1="460" y1="520" x2="482" y2="520" stroke="#5aa469" stroke-width="2"/><text x="490" y="524" font-size="11.5" fill="#333" text-anchor="start">I2C bus</text></svg><figcaption>How each part is wired to the ESP32-S3 in Wokwi. Every part also shares the board’s 3.3 V and ground.</figcaption></figure>
+
+<h4>How I laid out the circuit</h4>
+<p>A Wokwi circuit is described in a file called <code>diagram.json</code>: a list of parts, each with a position, and a list of connections from one pin to another. I wrote it by hand rather than dragging wires, so that every connection is easy to read and change.</p>
+<ul>
+<li><b>Parts placed like the home.</b> The three load cells sit together on one side, like the bowls and the bed, and the room sensors and buttons sit along the bottom. Every part has a text label, so anyone opening the project can see which sensor is which without reading the code.</li>
+<li><b>Colours that mean something.</b> Power wires are red, ground black, data blue and clock green. When a reading looks wrong, the colours make it quick to follow a wire back to its pin.</li>
+<li><b>The breathing input on GPIO 1.</b> The ESP32 has two sets of analog pins, and the second set is shared with the Wi-Fi radio, so it cannot be read while Wi-Fi is on. The potentiometer therefore goes on GPIO 1, in the first set.</li>
+<li><b>The collar on GPIO 8 and 9.</b> These are the ESP32-S3’s default I2C pins, the two-wire bus the MPU6050 uses.</li>
+<li><b>Switches and buttons need no resistors.</b> The door switch and the three buttons connect a pin to ground. In the code the pin is set to <code>INPUT_PULLUP</code>, so it reads high until the switch closes and pulls it low.</li>
+</ul>
+<p>The load cells needed one small calculation. In Wokwi the raw reading of a 5 kg cell runs from 0 to 2100 and a 50 kg cell from 0 to 21000 (Wokwi, n.d.a). That is 0.42 counts per gram, so setting 0.42 as the scale makes the HX711 library return grams for the bowls, and 420 returns kilograms for the bed.</p>
+
+<h3>How the code works</h3>
+<p>The sketch is one file of about 250 lines. It is organised in four parts, so each question has one place to look.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th>part</th><th>what it does</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">settings and pins</td><td>the Wi-Fi network, the MQTT topics, the temperature limits, and one named constant for every pin</td></tr>
+<tr><td style="white-space:nowrap"><code>setup()</code></td><td>runs once: sets the scale of each load cell, wakes the collar’s motion sensor, sets each pin as an input, then joins Wi-Fi and connects to MQTT</td></tr>
+<tr><td style="white-space:nowrap"><code>loop()</code></td><td>runs forever: checks the buttons on every pass, and once a second reads every sensor, turns readings into events and publishes the state</td></tr>
+<tr><td style="white-space:nowrap">helper functions</td><td><code>trackBowl()</code> for drinks and meals, <code>readMotion()</code> for the collar, <code>pressed()</code> for buttons, <code>publishEvent()</code> for events, and two functions that reconnect if Wi-Fi or MQTT drop</td></tr>
+</tbody></table><figcaption>The four parts of the ESP32 sketch.</figcaption></figure>
+<p>Naming every pin at the top means the rest of the code never mentions a number. When the real boards arrive with different pins, only this block changes.</p>
+<pre><code>const int WATER_DT = 4,  WATER_SCK = 5;    // 5 kg load cell, water bowl
+const int FOOD_DT  = 6,  FOOD_SCK  = 7;    // 5 kg load cell, food bowl
+const int BED_DT   = 15, BED_SCK   = 16;   // 50 kg load cells, bed
+const int DHT_PIN  = 17;                   // room climate (SHT40 in the real build)
+const int DOOR_PIN = 18;                   // reed switch, front door
+const int SDA_PIN  = 8,  SCL_PIN   = 9;    // MPU6050 on the collar
+const int BREATH_PIN = 1;                  // breathing radar, simulated by a potentiometer
+const int DARK_PIN   = 3;                  // light sensor DO: HIGH when it is dark
+const int PIR_LIVING = 12, PIR_HALL = 13;  // presence radars (LD2410C in the real build)
+const int BARK_BTN = 14, COUGH_BTN = 21;   // sound classifier output
+const int NOTE_BTN = 47;                   // observation button</code></pre>
+<p>The main loop has a simple shape. Buttons are checked thousands of times a second, because a press lasts only a moment. Everything else runs once a second, in three steps: read, turn into events, publish.</p>
+<pre><code>void loop() {
+  if (!mqtt.connected()) connectMQTT();
+  mqtt.loop();
+
+  // buttons are checked on every pass, so a short press is never missed
+  if (pressed(BARK_BTN, barkPrev))   { barks++;  publishEvent(&quot;bark&quot;, barks, &quot;count&quot;); }
+  if (pressed(COUGH_BTN, coughPrev)) { coughs++; publishEvent(&quot;cough&quot;, coughs, &quot;count&quot;); }
+  if (pressed(NOTE_BTN, notePrev))   { notes++;  publishEvent(&quot;observation&quot;, notes, &quot;count&quot;); }
+
+  if (millis() - lastTick &lt; 1000) { delay(10); return; }   // everything below runs once a second
+  lastTick = millis();
+
+  // 1 · read every sensor
+  waterG = max(0.0f, water.get_units(1));
+  ...
+  // 2 · turn readings into events
+  trackBowl(waterBowl, waterG, 5, 50, waterTodayMl, drinks, &quot;drink&quot;, &quot;water_refill&quot;, &quot;water_lifted&quot;, &quot;ml&quot;);
+  ...
+  // 3 · publish one state message
+  mqtt.publish(TOPIC_STATE, msg);
+}</code></pre>
+<p>Each second the board publishes one state message with every current value, and a separate event message whenever something happens. The dashboard needs both: the state to draw the home, and the events for the list of what just happened.</p>
+<pre><code>pawlife/coco-demo/state   (once a second)
+{&quot;water_g&quot;:640, &quot;food_g&quot;:180, &quot;bed_kg&quot;:14.6, &quot;in_bed&quot;:true, &quot;temp_c&quot;:23.4,
+ &quot;water_today_ml&quot;:1010, &quot;drinks&quot;:6, &quot;drinking_now_ml&quot;:0, &quot;moving&quot;:false,
+ &quot;breath_bpm&quot;:22, &quot;night_moves&quot;:0, &quot;temp_state&quot;:&quot;ok&quot;, ...}
+
+pawlife/coco-demo/event   (whenever something happens)
+{&quot;type&quot;:&quot;drink&quot;, &quot;value&quot;:108.0, &quot;unit&quot;:&quot;ml&quot;, &quot;ms&quot;:53120}</code></pre>
+
+<h4>Turning readings into events</h4>
+<p>Raw weight is not useful to an owner. The code turns it into events: a drink, a meal, a refill, the dog getting into or out of bed. Playing with the simulation showed that my first rules did not match how the sliders, or a real dog, behave, so three of them changed.</p>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>first version</th><th>what went wrong</th><th>now</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">drinking and eating</td><td>a drop of 5 g or more within one second counted as a drink</td><td>when I filled the bowl and lowered it slowly, most of the small steps were missed, just as a dog lapping slowly would be</td><td>every step down is added to the total, and the drink ends after three seconds without change, so one drink is reported as one event with its full amount</td></tr>
+<tr><td style="white-space:nowrap">collar</td><td>moving meant the reading was far from 1 g, the pull of gravity at rest</td><td>once the sliders had moved it was almost impossible to put them back exactly, so the dog never looked still</td><td>moving means the reading changed since the last one, and the dog counts as still three seconds after it stops changing, whatever angle the collar ends at</td></tr>
+<tr><td style="white-space:nowrap">temperature</td><td>temperature only raised the normal amount of water on warm days</td><td>a dangerously hot or cold room gave no warning at all</td><td>too cold below 10 °C, too hot above 27 °C, and too hot with an empty water bowl is urgent</td></tr>
+</tbody></table><figcaption>Three rules that changed after testing them in the simulation.</figcaption></figure>
+<p><b>The bowls.</b> <code>trackBowl()</code> remembers what the bowl weighed after the last counted change. Each second it decides which of four things happened: a sudden big drop (the bowl was lifted or spilled, so nothing is counted), a smaller drop (drunk or eaten), a rise (a refill), or nothing. A drink stays open while the weight keeps falling and closes after three still seconds. The same function serves both bowls, with a smaller step for food.</p>
+<pre><code>void trackBowl(Bowl &amp;b, float w, float minStep, float refillStep, float &amp;today, int &amp;count,
+               const char* doneType, const char* refillType, const char* liftType, const char* unit) {
+  if (w - b.prev &lt;= -400) {                               // sudden big drop: bowl lifted or spilled
+    publishEvent(liftType, b.prev - w, &quot;g&quot;);
+    b.ref = w; b.session = 0; b.quiet = 0;
+  } else if (b.ref - w &gt;= minStep) {                      // eaten or drunk since the last count
+    float step = b.ref - w;
+    today += step; b.session += step; b.ref = w; b.quiet = 0;
+  } else if (w - b.ref &gt;= refillStep) {                   // filled up
+    if (b.session &gt; 0) { count++; publishEvent(doneType, b.session, unit); b.session = 0; }
+    publishEvent(refillType, w - b.ref, &quot;g&quot;);
+    b.ref = w; b.quiet = 0;
+  } else {
+    if (w &gt; b.ref) b.ref = w;                             // tiny rise: just follow it
+    if (b.session &gt; 0 &amp;&amp; ++b.quiet &gt;= 3) {                // still for 3 readings: the drink / meal is over
+      count++; publishEvent(doneType, b.session, unit); b.session = 0; b.quiet = 0;
+    }
+  }
+  b.prev = w;
+}</code></pre>
+<p><b>The collar.</b> Instead of asking how far the reading is from rest, <code>readMotion()</code> asks how much it changed since the last second. A dog lying still gives the same reading every time, whatever angle its collar ends up at, so the change drops to zero. A short hold of three seconds stops the dog flickering between moving and still.</p>
+<pre><code>// how much the collar&#x27;s reading changed since the last one, in g
+float change = sqrt(sq(x - lastAx) + sq(y - lastAy) + sq(z - lastAz));
+
+// moving while it keeps changing, and for three readings after, then still
+if (motion &gt; 0.05) movingHold = 3; else if (movingHold &gt; 0) movingHold--;
+bool moving = movingHold &gt; 0;</code></pre>
+<p><b>The temperature.</b> The temperature limits come from vet guidance. Dogs are generally comfortable resting between about 7 and 27 °C (Chewy, n.d.), and they can begin to struggle when a room climbs towards 30 °C (American Kennel Club, n.d.). I set the cold limit a little higher, at 10 °C, because older dogs have a slower metabolism and feel the cold more (Hepper, n.d.). The code sends one event when the room crosses a limit and one when it is back to normal, rather than repeating the alarm every second. Heat with an empty water bowl is the one case where I break my own rule of calm alerts: a dog in a hot room with no water cannot wait for the owner to check the app later.</p>
+<pre><code>const char* now = tempC &lt; TOO_COLD_C ? &quot;too_cold&quot; : tempC &gt; TOO_HOT_C ? &quot;too_hot&quot; : &quot;ok&quot;;
+if (strcmp(now, tempState) != 0) publishEvent(strcmp(now, &quot;ok&quot;) == 0 ? &quot;temp_ok&quot; : now, tempC, &quot;C&quot;);
+tempState = now;
+bool hnw = strcmp(now, &quot;too_hot&quot;) == 0 &amp;&amp; waterG &lt; EMPTY_BOWL_G;   // hot and no water
+if (hnw &amp;&amp; !hotNoWater) publishEvent(&quot;hot_no_water&quot;, tempC, &quot;C&quot;);</code></pre>
+<p>One detail mattered here. Until the temperature sensor gives its first reading, the temperature is zero, which would look like a freezing room. The code only judges the temperature once it has a real reading.</p>
+
+<h3>The p5.js dashboard</h3>
+<p>The app in my design will eventually be built in React. For this round I used p5.js, because I can sketch an interface in it quickly and change it while the data is flowing. The dashboard connects to the same MQTT topics over a WebSocket, so it moves the moment I drag a slider in Wokwi. For now the decision rules run inside the dashboard, standing in for the hub ESP32 until they move onto the board.</p>
+<figure class="fig-wide"><img src="../assets/posts/fp1/p5-dashboard.webp" alt="The PawLife Senior dashboard: a floor plan with the dog in its bed and a breathing rate above it, water and food bowls, a yellow watch label saying drinking is above normal, a list of recent events, twelve daily number tiles and a chart of water drunk today against a dashed normal line" loading="lazy" width="1400" height="1100"/><figcaption>The dashboard with sample data. The tooltip shows the water bowl’s live reading and the real hardware it stands for.</figcaption></figure>
+<p>The dashboard has five parts, each answering one question.</p>
+<ul>
+<li><b>The home.</b> Where is the dog, and what is happening? The floor plan follows my room layout. The bowls fill and empty, the dog moves to the room where it was last seen, a ring around it pulses at its breathing rate while it sleeps, and the room darkens at night. Hovering over any sensor shows its reading and the real part it stands for.</li>
+<li><b>Today.</b> Is anything wrong? One label, normal, watch, check or urgent, with a short sentence and the reasons behind it.</li>
+<li><b>What just happened.</b> The last few events, such as “drank 60 ml” or “front door opened”.</li>
+<li><b>Daily numbers.</b> Twelve tiles, one for each signal, with the normal value underneath.</li>
+<li><b>The chart.</b> Clicking any tile charts that signal over time, with its normal drawn as a dashed line, so a drift is visible at a glance.</li>
+</ul>
+<p>Like the ESP32 code, the dashboard is built from small functions, one for each part of the screen. Every frame, <code>draw()</code> calls them in turn: the home, today’s message, the events, the tiles and the chart. Anything clickable records its position as it is drawn, so a click can be matched to the tile or button under the mouse.</p>
+
+<h4>One message, four readers</h4>
+<p>My <a href="target-audience.html">target audience</a> research found that a household is not one user. The main carer needs the detail, a teenager wants to be treated as responsible, a child should never be frightened, and a grandparent needs large text. So the dashboard has a switch at the top for who is looking, and the same situation is worded four ways.</p>
+<figure class="fig-wide"><img src="../assets/posts/fp1/p5-viewer-roles.webp" alt="Four versions of the same alert about a hot room and an empty water bowl: the main carer and grandparent see an urgent message, the teenager sees the alert plus a job to fill the water bowl, and the child sees a friendly request to ask a grown-up for fresh water" loading="lazy" width="1400" height="638"/><figcaption>The same moment, a hot room with an empty water bowl, as the main carer, a teenager, a child and a grandparent see it.</figcaption></figure>
+<figure class="ccfig"><table class="spec"><thead><tr><th>who is looking</th><th>what they see</th><th>from my audience research</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">main carer</td><td>everything: the level, the reasons and the context</td><td>the person who decides whether to call the vet</td></tr>
+<tr><td style="white-space:nowrap">teenager</td><td>safety alerts in full, and their own jobs, such as filling the water bowl; a health change only says that their parents have been told</td><td>treated as responsible, but adults hear bad news first</td></tr>
+<tr><td style="white-space:nowrap">child</td><td>only positive feedback about care, and gentle requests; coughs, fast breathing and night movement never appear</td><td>care, not blame, and nothing frightening</td></tr>
+<tr><td style="white-space:nowrap">grandparent</td><td>one plain sentence in large text, and a reminder of the button by the door</td><td>large text, few screens, an easy way to add what they notice</td></tr>
+</tbody></table><figcaption>How each family member’s view follows the design principles from my audience research.</figcaption></figure>
+<p>In the code this is one function, <code>messageFor()</code>, which takes the decision and rewrites it for the person chosen at the top. The decision itself never changes; only its wording does. Building this made the principles concrete in a way the personas did not. The most difficult case was the teenager and a hot room. Heat is a safety problem, so it should reach them, but the health signals that came with it should not. In the end the teenager gets the alert and a job, and the details stay with the adults.</p>
+
+<h3>Where the prototype stands</h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th>part</th><th>status</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">Wokwi simulation</td><td>working: eleven sensors, events, temperature alerts</td></tr>
+<tr><td style="white-space:nowrap">p5.js dashboard</td><td>working: live floor plan, four viewers, tiles and charts</td></tr>
+<tr><td style="white-space:nowrap">rules</td><td>running in the dashboard for now, as a stand-in for the hub ESP32</td></tr>
+<tr><td style="white-space:nowrap">real hardware</td><td>not built yet</td></tr>
+</tbody></table><figcaption>The state of each part at the end of this round.</figcaption></figure>
+<p>The simulation sends its data through a public test broker, which is fine for made-up readings but not for a real home. The real system will keep its messages private.</p>
+<p>The Wokwi project is at <a href="https://wokwi.com/projects/482346677514919937" target="_blank" rel="noopener">wokwi.com/projects/482346677514919937</a> and the dashboard at <a href="https://editor.p5js.org/QingzhouC/sketches/U6oEk4mbg" target="_blank" rel="noopener">editor.p5js.org/QingzhouC/sketches/U6oEk4mbg</a>. Running both at the same time shows the dashboard update as the sliders move.</p>
+
+<h3>Next steps</h3>
+<ul>
+<li><b>Move the rules onto a hub ESP32.</b> The decisions now live in the dashboard. They belong on the hub, so the app only displays them.</li>
+<li><b>Build the first real sensor.</b> The water bowl, checked against a kitchen scale and a measuring jug, using the same <code>trackBowl()</code> logic.</li>
+<li><b>Test the wording with my family.</b> Show each person their own view of the same moments, and ask which messages they would want and which would worry them.</li>
+</ul>
+
+<h3>Bibliography</h3>
+<ul>
+<li>American Kennel Club (n.d.) <em>How to keep your dog cool in the summer heat</em>. Available at: <a href="https://www.akc.org/expert-advice/sports/keep-dog-cool-summer-heat/" target="_blank" rel="noopener">https://www.akc.org/expert-advice/sports/keep-dog-cool-summer-heat/</a> (Accessed: 3 December 2026).</li>
+<li>Chewy (n.d.) <em>How hot is too hot for dogs?</em>. Available at: <a href="https://www.chewy.com/education/dog/health-and-wellness/how-hot-is-too-hot-for-dogs" target="_blank" rel="noopener">https://www.chewy.com/education/dog/health-and-wellness/how-hot-is-too-hot-for-dogs</a> (Accessed: 3 December 2026).</li>
+<li>Hepper (n.d.) <em>How cold is too cold for dogs in a house?</em>. Available at: <a href="https://articles.hepper.com/how-cold-is-too-cold-for-dogs-in-house/" target="_blank" rel="noopener">https://articles.hepper.com/how-cold-is-too-cold-for-dogs-in-house/</a> (Accessed: 3 December 2026).</li>
+<li>Wokwi (n.d.a) <em>wokwi-hx711 reference</em>. Available at: <a href="https://docs.wokwi.com/parts/wokwi-hx711" target="_blank" rel="noopener">https://docs.wokwi.com/parts/wokwi-hx711</a> (Accessed: 3 December 2026).</li>
+<li>Wokwi (n.d.b) <em>Supported hardware</em>. Available at: <a href="https://docs.wokwi.com/getting-started/supported-hardware" target="_blank" rel="noopener">https://docs.wokwi.com/getting-started/supported-hardware</a> (Accessed: 3 December 2026).</li>
+</ul>
+
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>
