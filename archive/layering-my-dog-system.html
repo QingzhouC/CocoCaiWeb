@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Week 8: Layering My Dog System</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/epr" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
+      <h1 class="post__title">Week 8: Layering My Dog System</h1>
+      <p class="post__meta"><span class="t-en">28 nov 2026</span><span class="t-zh">2026 年 11 月 28 日</span></p>
+      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
+    </div>
+    <article class="prose">
+<p>This post takes the ideas from this week’s guest talk and asks what each one means for my whole-home system for an older dog.</p>
+
+<h3>Four layers, not one dashboard</h3>
+<p>The speaker builds experiences in layers. My system already has the first two: the physical home and the sensor data. The talk made me see that I am missing a third layer, the family’s own observations and stories.</p>
+<figure class="fig-wide"><ol class="pipe pipe--4"><li class="pipe__step"><span class="pipe__n">layer 1</span><b>the home</b><span class="pipe__what">bed, bowls, door and room, used as normal</span><span class="pipe__out">nothing new for the dog</span></li><li class="pipe__step"><span class="pipe__n">layer 2</span><b>the data</b><span class="pipe__what">sensors record rest, drinking, eating and the door</span><span class="pipe__out">numbers</span></li><li class="pipe__step"><span class="pipe__n">layer 3</span><b>the stories</b><span class="pipe__what">family members add notes and photos, such as “Milo limped after the walk”</span><span class="pipe__out">context only people have</span></li><li class="pipe__step"><span class="pipe__n">layer 4</span><b>the diary</b><span class="pipe__what">one short entry a day combines all three</span><span class="pipe__out">something the family wants to read</span></li></ol><figcaption>My system rebuilt as layers.</figcaption></figure>
+
+<h3>A diary, not a report</h3>
+<p>The speaker kept diaries and scrapbooks their whole life. That gave me an idea for the app’s daily summary. Instead of a page of charts, it could read like a short diary entry, written in plain words and mixed with the family’s own notes and photos.</p>
+<figure><div class="dev" style="max-width:520px;margin:0 auto"><div class="dev__top"><b>Milo’s diary · Thursday</b></div><p>Slept through the night and got up once, which is normal for him. Drank a little more than usual, but it was a warm day.</p><p><span class="dev__k">added by Grandma</span>Very happy when the post arrived.</p></div><figcaption>A sketch of what a daily entry could look like. The wording is a first draft.</figcaption></figure>
+<p>A diary also includes good days. The talk’s white and red stories reminded me that my app should not only report problems. If it only speaks when something is wrong, the family will learn to dread it.</p>
+
+<h3>Two clear codes for two kinds of message</h3>
+<p>The speaker used colour to separate positive and challenging stories. My use cases already showed that I need two kinds of alert, calm ones for slow health changes and urgent ones if the dog may have escaped. Following the talk, each will get its own consistent visual code, used the same way on every screen, so a family member knows which kind it is before reading.</p>
+
+<h3>A layer that works without me</h3>
+<p>The speaker wants a virtual layer so they do not have to be at every performance. My whole system has the same goal, because it exists for the hours when the family is out. It also applies to my prototype. The <a href="designing-a-wizard-of-oz-prototype.html">Wizard-of-Oz prototype</a> needs me to play the missing sensors by hand. I plan to record one scripted run, so the demonstration can be shown even when I cannot operate it live.</p>
+
+<h3>Designing with the family, and with care</h3>
+<p>The speaker co-creates with older people and everyone involved. I will test the diary wording with my own family, including the grandparents, rather than writing it alone. Vulnerability matters here too. A message about a possible health problem lands on someone who loves the dog. So every alert should say what changed, what to do next, and that only a vet can say why.</p>
+
+<figure class="ccfig"><table class="spec"><thead><tr><th>from the talk</th><th>change to my project</th></tr></thead><tbody><tr><td>layered experiences</td><td>add a story layer: family notes and photos next to the sensor data</td></tr><tr><td>diaries and scrapbooks</td><td>a daily summary written as a short diary entry</td></tr><tr><td>white and red stories</td><td>show good days too, and give calm and urgent alerts two fixed codes</td></tr><tr><td>a layer that runs without the artist</td><td>a system for when nobody is home, and a recorded prototype demo</td></tr><tr><td>co-creation and vulnerability</td><td>test the wording with the family, and write alerts with care</td></tr></tbody></table><figcaption>What this week’s talk changes in my project.</figcaption></figure>
+
+<h3>Bibliography</h3>
+<ul>
+<li>Week 8 lecture (2026) [Guest talk on art, mental health and layered experiences]. Experimental Practice and Research, 27 November.</li>
+</ul>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>
