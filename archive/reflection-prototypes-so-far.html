@@ -39,86 +39,79 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
-      <h1 class="post__title">Reflection: What Works, What Is Simulated, and What Is Still Open</h1>
+      <h1 class="post__title"><span class="t-en">Reflection: What Works, What Is Simulated, and What Is Still Open</span><span class="t-zh">反思：哪些能用，哪些是模拟的，哪些还没解决</span></h1>
       <p class="post__meta"><span class="t-en">development portfolio · 12</span><span class="t-zh">开发作品集 · 12</span></p>
-      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
     </div>
     <article class="prose">
-<p>After four prototypes, this post looks back at all of them together. It sorts every part of PawLife Senior into four groups: what really works, what is simulated, what is still unsolved, and what the experiments have shown so far. The aim is to be honest about where the project stands before the next round of work.</p>
-
-<h3>The project at a glance</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th>part of the system</th><th>status</th><th>where</th></tr></thead><tbody>
-<tr><td>ESP32-S3 hub reading real sensors</td><td><b>works</b></td><td>prototype 4</td></tr>
-<tr><td>room temperature and humidity</td><td><b>works</b></td><td>prototype 4</td></tr>
-<tr><td>movement at the door</td><td><b>works</b></td><td>prototype 4</td></tr>
-<tr><td>heart rate and beat detection</td><td><b>works</b>, on a fingertip</td><td>prototype 4</td></tr>
-<tr><td>live data to a dashboard, with no Wi-Fi</td><td><b>works</b></td><td>prototype 4</td></tr>
-<tr><td>alert rules: escape, door left open, hot, cold, high heart rate</td><td><b>works</b>, on the laptop</td><td>prototype 4</td></tr>
-<tr><td>front door sensor</td><td>simulated: a touch module</td><td>prototype 4</td></tr>
-<tr><td>water bowl, food bowl and bed weight</td><td>simulated: Wokwi load cells and paper props</td><td>prototypes 2 and 4</td></tr>
-<tr><td>breathing and sound</td><td>simulated: stand-ins in Wokwi</td><td>prototype 2</td></tr>
-<tr><td>four viewer roles with their own wording</td><td>simulated: works in the p5.js dashboard, not tested with people</td><td>prototype 2</td></tr>
-<tr><td>phone app</td><td>designed in Figma, not built</td><td>prototype 3</td></tr>
-<tr><td>Raspberry Pi hub</td><td>tested, then removed</td><td>prototype 1</td></tr>
-<tr><td>wireless links between objects (ESP-NOW)</td><td>not yet tested</td><td>next step</td></tr>
-<tr><td>learning each dog’s own normal from real data</td><td>not yet tested</td><td>next step</td></tr>
-</tbody></table><figcaption>Every part of the system and how far it has got.</figcaption></figure>
-
-<h3>What really works</h3>
-<p>The parts below run on real hardware or real code and do what they are meant to do.</p>
+<p><span class="t-en">After four prototypes, this post looks back at all of them together. It sorts every part of PawLife Senior into four groups: what really works, what is simulated, what is still unsolved, and what the experiments have shown so far. The aim is to be honest about where the project stands before the next round of work.</span><span class="t-zh">做完四个原型之后，这篇文章把它们放在一起回顾。它把 PawLife Senior 的每个部分分成四组：真正能用的、模拟的、还没解决的，以及实验到目前为止说明了什么。目的是在下一轮工作之前，诚实地看清项目所处的位置。</span></p>
+<h3><span class="t-en">The project at a glance</span><span class="t-zh">项目一览</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">part of the system</span><span class="t-zh">系统的部分</span></th><th><span class="t-en">status</span><span class="t-zh">状态</span></th><th><span class="t-en">where</span><span class="t-zh">在哪里</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">ESP32-S3 hub reading real sensors</span><span class="t-zh">读取真实传感器的 ESP32-S3 中枢</span></td><td><span class="t-en"><b>works</b></span><span class="t-zh"><b>能用</b></span></td><td><span class="t-en">prototype 4</span><span class="t-zh">原型 4</span></td></tr>
+<tr><td><span class="t-en">room temperature and humidity</span><span class="t-zh">室温和湿度</span></td><td><span class="t-en"><b>works</b></span><span class="t-zh"><b>能用</b></span></td><td><span class="t-en">prototype 4</span><span class="t-zh">原型 4</span></td></tr>
+<tr><td><span class="t-en">movement at the door</span><span class="t-zh">门口的动作</span></td><td><span class="t-en"><b>works</b></span><span class="t-zh"><b>能用</b></span></td><td><span class="t-en">prototype 4</span><span class="t-zh">原型 4</span></td></tr>
+<tr><td><span class="t-en">heart rate and beat detection</span><span class="t-zh">心率和心跳检测</span></td><td><span class="t-en"><b>works</b>, on a fingertip</span><span class="t-zh"><b>能用</b>，在指尖上</span></td><td><span class="t-en">prototype 4</span><span class="t-zh">原型 4</span></td></tr>
+<tr><td><span class="t-en">live data to a dashboard, with no Wi-Fi</span><span class="t-zh">实时数据传到仪表盘，不需要 Wi-Fi</span></td><td><span class="t-en"><b>works</b></span><span class="t-zh"><b>能用</b></span></td><td><span class="t-en">prototype 4</span><span class="t-zh">原型 4</span></td></tr>
+<tr><td><span class="t-en">alert rules: escape, door left open, hot, cold, high heart rate</span><span class="t-zh">提醒规则：走失、门没关、太热、太冷、心率过高</span></td><td><span class="t-en"><b>works</b>, on the laptop</span><span class="t-zh"><b>能用</b>，在笔记本电脑上</span></td><td><span class="t-en">prototype 4</span><span class="t-zh">原型 4</span></td></tr>
+<tr><td><span class="t-en">front door sensor</span><span class="t-zh">前门传感器</span></td><td><span class="t-en">simulated: a touch module</span><span class="t-zh">模拟：一个触摸模块</span></td><td><span class="t-en">prototype 4</span><span class="t-zh">原型 4</span></td></tr>
+<tr><td><span class="t-en">water bowl, food bowl and bed weight</span><span class="t-zh">水碗、食碗和狗窝的重量</span></td><td><span class="t-en">simulated: Wokwi load cells and paper props</span><span class="t-zh">模拟：Wokwi 里的称重传感器和纸做的道具</span></td><td><span class="t-en">prototypes 2 and 4</span><span class="t-zh">原型 2 和 4</span></td></tr>
+<tr><td><span class="t-en">breathing and sound</span><span class="t-zh">呼吸和声音</span></td><td><span class="t-en">simulated: stand-ins in Wokwi</span><span class="t-zh">模拟：Wokwi 里的替代控件</span></td><td><span class="t-en">prototype 2</span><span class="t-zh">原型 2</span></td></tr>
+<tr><td><span class="t-en">four viewer roles with their own wording</span><span class="t-zh">四种查看角色，各有各的措辞</span></td><td><span class="t-en">simulated: works in the p5.js dashboard, not tested with people</span><span class="t-zh">模拟：在 p5.js 仪表盘里能用，还没和真人测试</span></td><td><span class="t-en">prototype 2</span><span class="t-zh">原型 2</span></td></tr>
+<tr><td><span class="t-en">phone app</span><span class="t-zh">手机应用</span></td><td><span class="t-en">designed in Figma, not built</span><span class="t-zh">在 Figma 里设计好了，还没开发</span></td><td><span class="t-en">prototype 3</span><span class="t-zh">原型 3</span></td></tr>
+<tr><td><span class="t-en">Raspberry Pi hub</span><span class="t-zh">树莓派中枢</span></td><td><span class="t-en">tested, then removed</span><span class="t-zh">测试过，然后去掉了</span></td><td><span class="t-en">prototype 1</span><span class="t-zh">原型 1</span></td></tr>
+<tr><td><span class="t-en">wireless links between objects (ESP-NOW)</span><span class="t-zh">物件之间的无线连接（ESP-NOW）</span></td><td><span class="t-en">not yet tested</span><span class="t-zh">还没测试</span></td><td><span class="t-en">next step</span><span class="t-zh">下一步</span></td></tr>
+<tr><td><span class="t-en">learning each dog’s own normal from real data</span><span class="t-zh">从真实数据中学习每只狗自己的正常状态</span></td><td><span class="t-en">not yet tested</span><span class="t-zh">还没测试</span></td><td><span class="t-en">next step</span><span class="t-zh">下一步</span></td></tr>
+</tbody></table><figcaption><span class="t-en">Every part of the system and how far it has got.</span><span class="t-zh">系统的每个部分，以及它进展到了哪一步。</span></figcaption></figure>
+<h3><span class="t-en">What really works</span><span class="t-zh">真正能用的</span></h3>
+<p><span class="t-en">The parts below run on real hardware or real code and do what they are meant to do.</span><span class="t-zh">下面这些部分运行在真实的硬件或真实的代码上，并且做到了它们该做的事。</span></p>
 <ul>
-<li><b>A real hub with real sensors.</b> In <a href="prototype-4-wizard-of-oz-hardware.html">prototype 4</a>, one ESP32-S3 reads four sensors: a DHT11 for room temperature and humidity, a PIR for movement at the door, a heart rate sensor, and a touch module. The hub works out beats per minute from the pulse waveform itself, so the dashboard gets a finished number, not only raw data.</li>
-<li><b>A live data link with no Wi-Fi.</b> The hub sends one line of data 50 times a second over USB, and the dashboard reads it in Chrome. It needs no network, no login and no message broker, and it works in any room.</li>
-<li><b>A live dashboard.</b> The p5.js dashboard shows each reading as it arrives: a home map with data moving along the wires, the heart waveform, the temperature over time, a timeline of the door and motion, and a log of events.</li>
-<li><b>Working rules.</b> Five rules react to the real sensors. The most important one combines two signals: when the door is open and the PIR detects movement, the dashboard warns that Milo may have gone out. The others cover a door left open, a hot or cold room, and a high resting heart rate.</li>
-<li><b>Rules tested in simulation.</b> The logic in <a href="prototype-2-wokwi-and-p5js.html">prototype 2</a> also runs as real code. It adds up slow drinking step by step, decides the collar is still by how much it changes, raises an urgent alert for heat with an empty water bowl, and rewrites each alert for four people in the family.</li>
-<li><b>A tested visual language.</b> The final app design from <a href="prototype-3-app-visual-design.html">prototype 3</a> passes the contrast checks it was designed for. Every colour has one job: rust means something has changed, pale blue means as usual.</li>
+<li><span class="t-en"><b>A real hub with real sensors.</b> In <a href="prototype-4-wizard-of-oz-hardware.html">prototype 4</a>, one ESP32-S3 reads four sensors: a DHT11 for room temperature and humidity, a PIR for movement at the door, a heart rate sensor, and a touch module. The hub works out beats per minute from the pulse waveform itself, so the dashboard gets a finished number, not only raw data.</span><span class="t-zh"><b>一个连着真实传感器的真实中枢。</b>在<a href="prototype-4-wizard-of-oz-hardware.html">原型 4</a>里，一块 ESP32-S3 读取四个传感器：测室温和湿度的 DHT11、测门口动作的 PIR、一个心率传感器，以及一个触摸模块。中枢直接从脉搏波形算出每分钟心跳数，所以仪表盘拿到的是一个算好的数字，而不只是原始数据。</span></li>
+<li><span class="t-en"><b>A live data link with no Wi-Fi.</b> The hub sends one line of data 50 times a second over USB, and the dashboard reads it in Chrome. It needs no network, no login and no message broker, and it works in any room.</span><span class="t-zh"><b>不需要 Wi-Fi 的实时数据连接。</b>中枢通过 USB 每秒发送 50 行数据，仪表盘在 Chrome 里读取。它不需要网络、不需要登录、也不需要消息代理，在任何房间都能用。</span></li>
+<li><span class="t-en"><b>A live dashboard.</b> The p5.js dashboard shows each reading as it arrives: a home map with data moving along the wires, the heart waveform, the temperature over time, a timeline of the door and motion, and a log of events.</span><span class="t-zh"><b>实时仪表盘。</b>p5.js 仪表盘在每个读数到达时就显示出来：一张数据沿着导线流动的家的地图、心率波形、随时间变化的温度、门和动作的时间线，以及一份事件日志。</span></li>
+<li><span class="t-en"><b>Working rules.</b> Five rules react to the real sensors. The most important one combines two signals: when the door is open and the PIR detects movement, the dashboard warns that Milo may have gone out. The others cover a door left open, a hot or cold room, and a high resting heart rate.</span><span class="t-zh"><b>能用的规则。</b>五条规则对真实传感器做出反应。最重要的一条结合了两个信号：当门开着、并且 PIR 检测到动作时，仪表盘会警告 Milo 可能出去了。其他几条覆盖门没关、房间太热或太冷，以及静息心率过高。</span></li>
+<li><span class="t-en"><b>Rules tested in simulation.</b> The logic in <a href="prototype-2-wokwi-and-p5js.html">prototype 2</a> also runs as real code. It adds up slow drinking step by step, decides the collar is still by how much it changes, raises an urgent alert for heat with an empty water bowl, and rewrites each alert for four people in the family.</span><span class="t-zh"><b>在模拟中测试过的规则。</b><a href="prototype-2-wokwi-and-p5js.html">原型 2</a>里的逻辑也作为真实代码在运行。它一步步累加缓慢增加的饮水量，根据变化幅度判断项圈是否静止，在天气热而水碗空着时发出紧急提醒，并为家里的四个人分别改写每条提醒。</span></li>
+<li><span class="t-en"><b>A tested visual language.</b> The final app design from <a href="prototype-3-app-visual-design.html">prototype 3</a> passes the contrast checks it was designed for. Every colour has one job: rust means something has changed, pale blue means as usual.</span><span class="t-zh"><b>一套经过测试的视觉语言。</b><a href="prototype-3-app-visual-design.html">原型 3</a>中最终的应用设计通过了它原本要满足的对比度检查。每种颜色只有一个作用：铁锈色表示有东西变了，浅蓝色表示一切如常。</span></li>
 </ul>
-
-<h3>What is simulated</h3>
-<p>Some parts of the experience can already be seen, but they are acted out, drawn or generated instead of measured.</p>
+<h3><span class="t-en">What is simulated</span><span class="t-zh">模拟的部分</span></h3>
+<p><span class="t-en">Some parts of the experience can already be seen, but they are acted out, drawn or generated instead of measured.</span><span class="t-zh">体验中的一些部分已经可以看到了，但它们是被扮演、画出来或生成的，而不是被测量的。</span></p>
 <ul>
-<li><b>The bowls and the bed.</b> These are the most important objects in the design, and none of them has a real load cell yet. In Wokwi their weight is set by sliders; in the room they are paper.</li>
-<li><b>The front door.</b> In the room it is a touch module: one tap opens the door, another closes it. It works the same way in the dashboard as a real door switch would, but someone has to play it.</li>
-<li><b>Milo himself.</b> The heart rate comes from my fingertip, not from a dog, and Milo is a toy moved by hand. The PIR reacts to the warmth of my hand, not to him.</li>
-<li><b>Breathing and sound.</b> These exist only as stand-in controls in the Wokwi simulation.</li>
-<li><b>The phone.</b> The family’s phone is played by a laptop. The real app exists only as screens in Figma.</li>
-<li><b>The family.</b> The four viewer roles, main carer, teenager, child and grandparent, are written and working in the dashboard, but so far only I have read them.</li>
+<li><span class="t-en"><b>The bowls and the bed.</b> These are the most important objects in the design, and none of them has a real load cell yet. In Wokwi their weight is set by sliders; in the room they are paper.</span><span class="t-zh"><b>碗和狗窝。</b>它们是设计中最重要的物件，却都还没有真正的称重传感器。在 Wokwi 里它们的重量由滑块设定；在房间里它们是纸做的。</span></li>
+<li><span class="t-en"><b>The front door.</b> In the room it is a touch module: one tap opens the door, another closes it. It works the same way in the dashboard as a real door switch would, but someone has to play it.</span><span class="t-zh"><b>前门。</b>在房间里它是一个触摸模块：点一下门开，再点一下门关。它在仪表盘里的表现和真正的门开关一样，但需要有人来扮演。</span></li>
+<li><span class="t-en"><b>Milo himself.</b> The heart rate comes from my fingertip, not from a dog, and Milo is a toy moved by hand. The PIR reacts to the warmth of my hand, not to him.</span><span class="t-zh"><b>Milo 本身。</b>心率来自我的指尖，而不是一只狗，Milo 是一只用手移动的玩具。PIR 感应的是我手的温度，而不是它。</span></li>
+<li><span class="t-en"><b>Breathing and sound.</b> These exist only as stand-in controls in the Wokwi simulation.</span><span class="t-zh"><b>呼吸和声音。</b>它们只作为替代控件存在于 Wokwi 模拟中。</span></li>
+<li><span class="t-en"><b>The phone.</b> The family’s phone is played by a laptop. The real app exists only as screens in Figma.</span><span class="t-zh"><b>手机。</b>家人的手机由一台笔记本电脑扮演。真正的应用只存在于 Figma 的界面里。</span></li>
+<li><span class="t-en"><b>The family.</b> The four viewer roles, main carer, teenager, child and grandparent, are written and working in the dashboard, but so far only I have read them.</span><span class="t-zh"><b>家人。</b>四种查看角色，主要照顾者、青少年、孩子和祖父母，已经写好并在仪表盘里能用，但到目前为止只有我读过。</span></li>
 </ul>
-
-<h3>What is still unsolved</h3>
+<h3><span class="t-en">What is still unsolved</span><span class="t-zh">还没解决的</span></h3>
 <ul>
-<li><b>Getting data to the phone.</b> Without a Raspberry Pi, the plan is for the ESP32 hub to send short summaries to the family’s phones. At home on the same Wi-Fi this is simple. Away from home, the message has to pass through an online relay, which sits uneasily with my aim of keeping the data at home. I have not yet decided how much can leave the house, and I still cannot use Wi-Fi in my accommodation.</li>
-<li><b>Wireless objects.</b> In the final design, each object talks to the hub over ESP-NOW instead of a cable. I have not tested this between two real boards yet, and I have not worked out how each object would be powered.</li>
-<li><b>Real weight measurements.</b> The load cells for the bowls and the bed still need to be built and checked against a kitchen scale. Water spilling, a bowl being moved and the dog leaning on it could all look like drinking.</li>
-<li><b>Telling Milo from a person.</b> The escape rule cannot tell whether the movement at the door is the dog or a family member going out. It needs a second signal, such as the bed being empty or the collar no longer being near the hub.</li>
-<li><b>Heart rate on a real dog.</b> The sensor needs still, firm contact. On a moving dog covered in fur it may not work at all, which is one more reason to measure through the bed instead.</li>
-<li><b>Each dog’s own normal.</b> This is the centre of the whole idea: comparing a dog with itself over weeks. Every test so far has lasted minutes, so this has not been tested with real data yet.</li>
-<li><b>Rules on the hub.</b> The rules currently run in the dashboard on the laptop. In the final system they need to run on the hub itself, so the home keeps noticing even when no screen is open.</li>
-<li><b>Testing with people and a dog.</b> I have not yet tested the four viewer roles with my family, or anything with a real dog. Both depend on ethics approval first.</li>
+<li><span class="t-en"><b>Getting data to the phone.</b> Without a Raspberry Pi, the plan is for the ESP32 hub to send short summaries to the family’s phones. At home on the same Wi-Fi this is simple. Away from home, the message has to pass through an online relay, which sits uneasily with my aim of keeping the data at home. I have not yet decided how much can leave the house, and I still cannot use Wi-Fi in my accommodation.</span><span class="t-zh"><b>把数据送到手机上。</b>没有树莓派之后，计划是让 ESP32 中枢把简短的摘要发到家人的手机上。在家里连同一个 Wi-Fi 时这很简单。但离开家时，消息必须经过一个在线中转，这和我把数据留在家里的目标有些冲突。我还没决定有多少数据可以离开家，而且我的住处现在还用不了 Wi-Fi。</span></li>
+<li><span class="t-en"><b>Wireless objects.</b> In the final design, each object talks to the hub over ESP-NOW instead of a cable. I have not tested this between two real boards yet, and I have not worked out how each object would be powered.</span><span class="t-zh"><b>无线物件。</b>在最终设计里，每个物件通过 ESP-NOW 而不是线缆和中枢通信。我还没在两块真实的板子之间测试过，也还没想好每个物件怎样供电。</span></li>
+<li><span class="t-en"><b>Real weight measurements.</b> The load cells for the bowls and the bed still need to be built and checked against a kitchen scale. Water spilling, a bowl being moved and the dog leaning on it could all look like drinking.</span><span class="t-zh"><b>真实的重量测量。</b>碗和狗窝的称重传感器还需要做出来，并用厨房秤校验。水洒出来、碗被挪动，以及狗靠在碗上，都可能看起来像在喝水。</span></li>
+<li><span class="t-en"><b>Telling Milo from a person.</b> The escape rule cannot tell whether the movement at the door is the dog or a family member going out. It needs a second signal, such as the bed being empty or the collar no longer being near the hub.</span><span class="t-zh"><b>分辨 Milo 和人。</b>走失规则没法判断门口的动作是狗还是家人出门。它需要第二个信号，比如狗窝是空的，或者项圈已经不在中枢附近。</span></li>
+<li><span class="t-en"><b>Heart rate on a real dog.</b> The sensor needs still, firm contact. On a moving dog covered in fur it may not work at all, which is one more reason to measure through the bed instead.</span><span class="t-zh"><b>在真实的狗身上测心率。</b>传感器需要静止、紧密的接触。在一只会动、浑身是毛的狗身上，它可能完全不起作用，这又是一个改用狗窝来测量的理由。</span></li>
+<li><span class="t-en"><b>Each dog’s own normal.</b> This is the centre of the whole idea: comparing a dog with itself over weeks. Every test so far has lasted minutes, so this has not been tested with real data yet.</span><span class="t-zh"><b>每只狗自己的正常状态。</b>这是整个想法的核心：把一只狗和它自己几周来的状态比较。到目前为止每次测试都只有几分钟，所以这一点还没用真实数据测试过。</span></li>
+<li><span class="t-en"><b>Rules on the hub.</b> The rules currently run in the dashboard on the laptop. In the final system they need to run on the hub itself, so the home keeps noticing even when no screen is open.</span><span class="t-zh"><b>规则在中枢上运行。</b>规则现在在笔记本电脑上的仪表盘里运行。在最终的系统里，它们需要在中枢本身上运行，这样即使没开任何屏幕，家也能继续察觉变化。</span></li>
+<li><span class="t-en"><b>Testing with people and a dog.</b> I have not yet tested the four viewer roles with my family, or anything with a real dog. Both depend on ethics approval first.</span><span class="t-zh"><b>和人、和狗一起测试。</b>我还没和家人测试过四种查看角色，也还没用真实的狗测试过任何东西。两者都要先获得伦理批准。</span></li>
 </ul>
-
-<h3>What the experiments have shown</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th>finding</th><th>what showed it</th></tr></thead><tbody>
-<tr><td>A simpler structure is stronger. The hub only needs to collect readings and pass them on, so one ESP32 can replace a whole computer.</td><td>prototype 1: the Raspberry Pi added setup and network problems without adding anything the system needed</td></tr>
-<tr><td>Rules that look right on paper fail with realistic behaviour.</td><td>prototype 2: slow drinking slipped under the first threshold, the collar never looked still, and a dangerously hot room gave no warning</td></tr>
-<tr><td>The same alert needs different words for different people.</td><td>prototype 2: one alert, four voices, from full detail for the main carer to large, plain words for a grandparent</td></tr>
-<tr><td>Colour only works as a signal if it has one job.</td><td>prototype 3: alerts disappeared in the all-blue and all-bright designs, and stood out once rust was used only for change</td></tr>
-<tr><td>A wired USB link is the most reliable way to prototype without a network.</td><td>prototype 4: about 50 readings a second, with no network, login or broker</td></tr>
-<tr><td>A single sensor is ambiguous. Signals mean something only when they are read together.</td><td>prototype 4: the PIR reacts to any warm body, so “door open and movement” is a warning, not proof that Milo has left</td></tr>
-<tr><td>Sensing through objects is more practical than sensing on the dog.</td><td>prototype 4: the heart sensor lost the pulse whenever my finger moved</td></tr>
-</tbody></table><figcaption>What each prototype showed. These come from my own testing, not from a study with users or dogs.</figcaption></figure>
-<p>Read together, these results support the proposition behind the project. A home that notices does not need more sensors on the dog or more computers in the house. It needs a few signals from everyday objects, read together, and messages that each person in the family can understand. What the experiments have not shown yet is whether this works over weeks, with a real dog and a real family. That is the question the next prototypes have to answer.</p>
-
-<h3>Reflection</h3>
-<p>Looking at everything together, the part I am most sure of is the experience: how an alert should be worded, how it should look, and when it should appear. The part I am least sure of is the measurement, because the objects that matter most, the bowls and the bed, are still paper. Each prototype has also made the system simpler, not more complicated. The Raspberry Pi went, Wi-Fi was replaced by a cable for now, and the rules became clearer. My next steps follow from the unsolved list: a real load cell under the water bowl, ESP-NOW between two boards, the rules moved onto the hub, and, once ethics approval comes through, testing the four voices with my family.</p>
-
-    </article>
+<h3><span class="t-en">What the experiments have shown</span><span class="t-zh">实验说明了什么</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">finding</span><span class="t-zh">发现</span></th><th><span class="t-en">what showed it</span><span class="t-zh">是什么说明了这一点</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">A simpler structure is stronger. The hub only needs to collect readings and pass them on, so one ESP32 can replace a whole computer.</span><span class="t-zh">更简单的结构更强大。中枢只需要收集读数并转发出去，所以一块 ESP32 就能代替一整台电脑。</span></td><td><span class="t-en">prototype 1: the Raspberry Pi added setup and network problems without adding anything the system needed</span><span class="t-zh">原型 1：树莓派增加了设置和网络上的麻烦，却没有带来系统需要的任何东西</span></td></tr>
+<tr><td><span class="t-en">Rules that look right on paper fail with realistic behaviour.</span><span class="t-zh">纸面上看起来对的规则，遇到真实的行为就会失效。</span></td><td><span class="t-en">prototype 2: slow drinking slipped under the first threshold, the collar never looked still, and a dangerously hot room gave no warning</span><span class="t-zh">原型 2：缓慢增加的饮水量溜过了第一个阈值，项圈看起来从来没静止过，而一个热得危险的房间没有触发任何警告</span></td></tr>
+<tr><td><span class="t-en">The same alert needs different words for different people.</span><span class="t-zh">同一条提醒，对不同的人需要不同的措辞。</span></td><td><span class="t-en">prototype 2: one alert, four voices, from full detail for the main carer to large, plain words for a grandparent</span><span class="t-zh">原型 2：一条提醒，四种声音，从给主要照顾者的完整细节，到给祖父母的大字、平实的话</span></td></tr>
+<tr><td><span class="t-en">Colour only works as a signal if it has one job.</span><span class="t-zh">颜色只有在只承担一个作用时，才能作为信号。</span></td><td><span class="t-en">prototype 3: alerts disappeared in the all-blue and all-bright designs, and stood out once rust was used only for change</span><span class="t-zh">原型 3：在全蓝和全亮的设计里提醒都消失了，而当铁锈色只用来表示变化时，提醒就很突出</span></td></tr>
+<tr><td><span class="t-en">A wired USB link is the most reliable way to prototype without a network.</span><span class="t-zh">在没有网络的情况下，有线 USB 连接是做原型最可靠的方式。</span></td><td><span class="t-en">prototype 4: about 50 readings a second, with no network, login or broker</span><span class="t-zh">原型 4：每秒约 50 个读数，不需要网络、登录或代理</span></td></tr>
+<tr><td><span class="t-en">A single sensor is ambiguous. Signals mean something only when they are read together.</span><span class="t-zh">单个传感器是有歧义的。信号只有放在一起解读才有意义。</span></td><td><span class="t-en">prototype 4: the PIR reacts to any warm body, so “door open and movement” is a warning, not proof that Milo has left</span><span class="t-zh">原型 4：PIR 对任何温暖的身体都有反应，所以 “门开着且有动作” 只是一个警告，而不是 Milo 已经出门的证据</span></td></tr>
+<tr><td><span class="t-en">Sensing through objects is more practical than sensing on the dog.</span><span class="t-zh">通过物件感知，比在狗身上感知更实际。</span></td><td><span class="t-en">prototype 4: the heart sensor lost the pulse whenever my finger moved</span><span class="t-zh">原型 4：只要我的手指一动，心率传感器就会丢失脉搏</span></td></tr>
+</tbody></table><figcaption><span class="t-en">What each prototype showed. These come from my own testing, not from a study with users or dogs.</span><span class="t-zh">每个原型说明了什么。这些来自我自己的测试，而不是和用户或狗一起做的研究。</span></figcaption></figure>
+<p><span class="t-en">Read together, these results support the proposition behind the project. A home that notices does not need more sensors on the dog or more computers in the house. It needs a few signals from everyday objects, read together, and messages that each person in the family can understand. What the experiments have not shown yet is whether this works over weeks, with a real dog and a real family. That is the question the next prototypes have to answer.</span><span class="t-zh">放在一起看，这些结果支持了项目背后的主张。一个会察觉变化的家，不需要在狗身上装更多传感器，也不需要在家里放更多电脑。它需要的是来自日常物件的几个信号、放在一起解读，以及家里每个人都能理解的消息。实验还没有说明的是，这一切能否在几周的时间里、和一只真实的狗、一个真实的家庭一起运作。这是接下来的原型必须回答的问题。</span></p>
+<h3><span class="t-en">Reflection</span><span class="t-zh">反思</span></h3>
+<p><span class="t-en">Looking at everything together, the part I am most sure of is the experience: how an alert should be worded, how it should look, and when it should appear. The part I am least sure of is the measurement, because the objects that matter most, the bowls and the bed, are still paper. Each prototype has also made the system simpler, not more complicated. The Raspberry Pi went, Wi-Fi was replaced by a cable for now, and the rules became clearer. My next steps follow from the unsolved list: a real load cell under the water bowl, ESP-NOW between two boards, the rules moved onto the hub, and, once ethics approval comes through, testing the four voices with my family.</span><span class="t-zh">把所有东西放在一起看，我最有把握的部分是体验：一条提醒应该怎样措辞、怎样呈现，以及什么时候出现。我最没把握的部分是测量，因为最重要的物件，碗和狗窝，现在还是纸做的。每一个原型也都让系统变得更简单，而不是更复杂。树莓派去掉了，Wi-Fi 暂时被一根线取代，规则也变得更清楚了。我的下一步来自那份没解决的清单：在水碗下装一个真正的称重传感器，在两块板子之间测试 ESP-NOW，把规则搬到中枢上，以及在获得伦理批准后，和家人一起测试那四种声音。</span></p>
+</article>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

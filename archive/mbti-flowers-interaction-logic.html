@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Interaction Logic: Four Gestures, Four Feelings</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/play"><span class="t-en">year 2 · interactivity &amp; play</span><span class="t-zh">二年级 · 交互与游戏</span></a></p>
+      <h1 class="post__title"><span class="t-en">Interaction Logic: Four Gestures, Four Feelings</span><span class="t-zh">交互逻辑：四种手势，四种情绪</span></h1>
+      <p class="post__meta"><span class="t-en">interactivity &amp; play portfolio · 04</span><span class="t-zh">交互与游戏作品集 · 04</span></p>
+    </div>
+    <article class="prose">
+<p><span class="t-en">The interaction turns how someone moves a handheld sensor into one of four emotions. The sensor keeps reading its accelerometer and gyroscope, so the system knows how the device is held and how fast it moves.</span><span class="t-zh">这个交互把人移动手持传感器的方式转换成四种情绪之一。传感器持续读取加速度计和陀螺仪的数据，所以系统知道设备是怎样被拿着的、移动得有多快。</span></p>
+<figure><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-items:start"><img alt="Sketch: lift the controller up and wave it, flowers open" height="565" loading="lazy" src="../assets/posts/play/sketch-joy.webp" style="width:100%;height:auto;border-radius:8px" width="799"/><img alt="Sketch: sit down and point the controller down, flowers wither" height="565" loading="lazy" src="../assets/posts/play/sketch-sadness.webp" style="width:100%;height:auto;border-radius:8px" width="799"/><img alt="Sketch: shake the controller, flowers tense up" height="565" loading="lazy" src="../assets/posts/play/sketch-anxiety.webp" style="width:100%;height:auto;border-radius:8px" width="799"/><img alt="Sketch: no movement, flowers return to buds" height="565" loading="lazy" src="../assets/posts/play/sketch-calm.webp" style="width:100%;height:auto;border-radius:8px" width="799"/></div><figcaption><span class="t-en">Early sketches of each gesture and how every flower would respond: joy, sadness, anxiety and calm.</span><span class="t-zh">早期草图：每种手势，以及每朵花会怎样回应：喜悦、悲伤、焦虑和平静。</span></figcaption></figure>
+<h3><span class="t-en">Gesture to emotion</span><span class="t-zh">从手势到情绪</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">emotion</span><span class="t-zh">情绪</span></th><th><span class="t-en">gesture</span><span class="t-zh">手势</span></th><th><span class="t-en">sensor condition</span><span class="t-zh">传感器条件</span></th><th><span class="t-en">meaning</span><span class="t-zh">含义</span></th></tr></thead><tbody><tr><td><span class="t-en">joy</span><span class="t-zh">喜悦</span></td><td><span class="t-en">lift the sensor upwards</span><span class="t-zh">把传感器向上举</span></td><td><span class="t-en">z-axis acceleration below −0.3</span><span class="t-zh">z 轴加速度低于 −0.3</span></td><td><span class="t-en">openness, uplift, positive energy</span><span class="t-zh">开放、振奋、积极的能量</span></td></tr><tr><td><span class="t-en">sadness</span><span class="t-zh">悲伤</span></td><td><span class="t-en">lower the hand and point down</span><span class="t-zh">放低手，指向下方</span></td><td><span class="t-en">z-axis acceleration above 0.3</span><span class="t-zh">z 轴加速度高于 0.3</span></td><td><span class="t-en">heaviness, low energy</span><span class="t-zh">沉重、低能量</span></td></tr><tr><td><span class="t-en">calm</span><span class="t-zh">平静</span></td><td><span class="t-en">hold the sensor still</span><span class="t-zh">把传感器拿稳不动</span></td><td><span class="t-en">x between 0.2 and 0.3, z close to 0</span><span class="t-zh">x 在 0.2 到 0.3 之间，z 接近 0</span></td><td><span class="t-en">stillness, slow movement</span><span class="t-zh">静止、缓慢的动作</span></td></tr><tr><td><span class="t-en">anxiety</span><span class="t-zh">焦虑</span></td><td><span class="t-en">shake the sensor fast</span><span class="t-zh">快速摇晃传感器</span></td><td><span class="t-en">gyroscope speed above 120</span><span class="t-zh">陀螺仪速度高于 120</span></td><td><span class="t-en">panic, stress, overload</span><span class="t-zh">慌乱、压力、负荷过重</span></td></tr></tbody></table><figcaption><span class="t-en">The four rules the code checks.</span><span class="t-zh">代码检查的四条规则。</span></figcaption></figure>
+<p><span class="t-en">The states are checked in order. Anxiety comes first, because fast shaking should override everything. If there is no shaking, the code checks orientation for sadness or joy. If there is no strong movement at all, it falls back to calm. The code is in our project repository (<a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Motion%20Sensor%20Code/FlowerData.ino?ref_type=heads">FlowerData.ino</a>).</span><span class="t-zh">这些状态是按顺序检查的。焦虑排在最前面，因为快速摇晃应该压过其他一切。如果没有摇晃，代码会根据朝向判断是悲伤还是喜悦。如果完全没有明显的动作，就回到平静。代码在我们的项目仓库里（<a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Motion%20Sensor%20Code/FlowerData.ino?ref_type=heads">FlowerData.ino</a>）。</span></p>
+<h3><span class="t-en">How each flower feels</span><span class="t-zh">每朵花的感受</span></h3>
+<figure><img alt="Four bright flowers in full bloom: flytrap, sunflower, hydrangea, hibiscus" height="565" loading="lazy" src="../assets/posts/play/state-joy.webp" width="799"/><figcaption><span class="t-en">Joy.</span><span class="t-zh">喜悦。</span></figcaption></figure>
+<p><span class="t-en"><b>Joy.</b> All four flowers open, each in its own way. The flytrap’s traps open wide, curious rather than defensive. The sunflower stands upright and bright. The hydrangea shows a softer happiness in balanced purple-blue clusters. The hibiscus blooms dramatically in vivid colour.</span><span class="t-zh"><b>喜悦。</b>四朵花都会绽放，各有各的样子。捕蝇草的捕虫夹张得很开，是好奇而不是防御。向日葵挺直身子，明亮耀眼。绣球花在均衡的紫蓝色花团里表现出一种更柔和的快乐。木槿则以鲜艳的颜色热烈地盛开。</span></p>
+<figure><img alt="Four withered brown flowers" height="565" loading="lazy" src="../assets/posts/play/state-sadness.webp" width="799"/><figcaption><span class="t-en">Sadness.</span><span class="t-zh">悲伤。</span></figcaption></figure>
+<p><span class="t-en"><b>Sadness.</b> Everything withers and fades. The flytrap turns dry, hollow and brown. The sunflower declines the most, with burnt, curling petals and drooping leaves. The hydrangea keeps a trace of its colour, fragile and melancholic. The hibiscus hangs exhausted, its colour drained.</span><span class="t-zh"><b>悲伤。</b>一切都在枯萎、褪色。捕蝇草变得干枯、空洞、发褐。向日葵衰败得最厉害，花瓣焦黄卷曲，叶子耷拉下来。绣球花还留着一点颜色，脆弱又忧郁。木槿疲惫地垂着，颜色都褪尽了。</span></p>
+<figure><img alt="Four tense flowers: closed flytrap, drooping sunflower, pink hydrangea, curled hibiscus" height="565" loading="lazy" src="../assets/posts/play/state-anxiety.webp" width="799"/><figcaption><span class="t-en">Anxiety.</span><span class="t-zh">焦虑。</span></figcaption></figure>
+<p><span class="t-en"><b>Anxiety.</b> The flowers stay alive but tense and defensive. The flytrap snaps shut. The sunflower’s head drops and its petals turn sharp and chaotic. The hydrangea shifts into an unnatural pink and squeezes together. The hibiscus trembles with tightly curled edges.</span><span class="t-zh"><b>焦虑。</b>花还活着，但紧绷而防备。捕蝇草猛地合上。向日葵的花盘垂下，花瓣变得尖锐又杂乱。绣球花变成一种不自然的粉色，挤成一团。木槿颤抖着，边缘紧紧卷起。</span></p>
+<figure><img alt="Four flowers as closed green and pink buds" height="565" loading="lazy" src="../assets/posts/play/state-calm.webp" width="799"/><figcaption><span class="t-en">Calm.</span><span class="t-zh">平静。</span></figcaption></figure>
+<p><span class="t-en"><b>Calm.</b> All four return to buds, a quiet state of preparation. The flytrap closes softly, the sunflower becomes an upright green bud, the hydrangea shrinks into pale green clusters and the hibiscus folds into a smooth pink-orange bud.</span><span class="t-zh"><b>平静。</b>四朵花都回到花苞，一种安静的准备状态。捕蝇草轻轻合拢，向日葵变成一个直立的绿色花苞，绣球花缩成浅绿色的小花团，木槿收拢成一个光滑的粉橙色花苞。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
+<ul>
+<li><i>Interactive MBTI flowers</i> (2026) [Source code and video documentation]. GitLab, University of Southampton. Available at: https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers (Accessed: 25 May 2026).</li>
+</ul>
+</article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

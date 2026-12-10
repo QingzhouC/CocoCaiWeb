@@ -39,45 +39,44 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/pme"><span class="t-en">year 1 · pervasive media exploration</span><span class="t-zh">一年级 · 泛在媒体探索</span></a></p>
-      <h1 class="post__title">Smart Materials</h1>
+      <h1 class="post__title"><span class="t-en">Smart Materials</span><span class="t-zh">智能材料</span></h1>
       <p class="post__meta"><span class="t-en">5 may 2025</span><span class="t-zh">2025 年 5 月 5 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h3>Topic</h3>
-<p>Expanding the Four-Leaf Clover Circuit with Arduino Interactivity</p>
+<h3><span class="t-en">Topic</span><span class="t-zh">主题</span></h3>
+<p><span class="t-en">Expanding the Four-Leaf Clover Circuit with Arduino Interactivity</span><span class="t-zh">用 Arduino 交互扩展四叶草电路</span></p>
 <figure class="gallery">
 <figure><img alt="" height="576" loading="lazy" src="../assets/archive/2025/05/IMG_8152-min-1-1024x576.jpg" width="1024"/></figure>
 <figure><img alt="" height="576" loading="lazy" src="../assets/archive/2025/05/IMG_8153-min-1-1024x576.jpg" width="1024"/></figure>
 </figure>
-<h3>What I learned</h3>
-<p>This week, we built on the workshop led by Sara on smart materials. In class, our group created a four-leaf clover pattern using copper tape, shaped by cutting out four heart pieces and assembling them together along with a long stem. We attached this to a thermochromic fabric, which changes color when heated. The circuit included a resistor at the center of the clover, soldered to copper tape using wires, and when powered, the resistor heated up, transferring heat to the copper tape and revealing the clover pattern.</p>
+<h3><span class="t-en">What I learned</span><span class="t-zh">我学到了什么</span></h3>
+<p><span class="t-en">This week, we built on the workshop led by Sara on smart materials. In class, our group created a four-leaf clover pattern using copper tape, shaped by cutting out four heart pieces and assembling them together along with a long stem. We attached this to a thermochromic fabric, which changes color when heated. The circuit included a resistor at the center of the clover, soldered to copper tape using wires, and when powered, the resistor heated up, transferring heat to the copper tape and revealing the clover pattern.</span><span class="t-zh">这周我们在 Sara 带领的智能材料工作坊的基础上继续做。课上我们小组用铜箔胶带做了一个四叶草图案：剪出四片心形，再加上一根长长的茎拼在一起。我们把它贴在一块热致变色布上，这种布受热会变色。电路在四叶草中心放了一个电阻，用导线焊在铜箔胶带上，通电后电阻发热，把热量传到铜箔胶带上，四叶草的图案就显现出来了。</span></p>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/211_1746460542.mp4"></video></figure>
-<p>To expand this, I wanted to integrat an Arduino UNO and programmed a simple interactive feature. I connected a temperature sensor (NTC thermistor) to monitor the surrounding temperature. In my code, I will set a condition: the resistor only heats up when the temperature is below 20°C. This makes the four-leaf clover appear only in cooler environments, adding an element of environmental interactivity. I will also added an LED indicator: when the system is actively heating, the LED turns on to show that the circuit is live.</p>
-<p>For the temperature sensing, I designed an interactive system that adds environmental responsiveness to the circuit. I will connect a 10K NTC thermistor to the Arduino as a temperature sensor. The idea was to make the heating circuit activate only when the surrounding temperature is below 20°C, adding a layer of context-aware behavior. I also going to integrat an LED indicator that lights up whenever the resistor is heating, giving clear feedback about the system’s status. I will also going to add a relay, if the current of the heater is relatively high, it is best to supply power to the heating circuit with an independent power source, and Arduino only controls the relay signal. This is because the heating resistor cannot be directly powered by Arduino, otherwise, it will be burned out, the relay is used to solve this problem.</p>
-<h3>Wiring Connections</h3>
-<h3>Thermistor Section</h3>
+<p><span class="t-en">To expand this, I wanted to integrat an Arduino UNO and programmed a simple interactive feature. I connected a temperature sensor (NTC thermistor) to monitor the surrounding temperature. In my code, I will set a condition: the resistor only heats up when the temperature is below 20°C. This makes the four-leaf clover appear only in cooler environments, adding an element of environmental interactivity. I will also added an LED indicator: when the system is actively heating, the LED turns on to show that the circuit is live.</span><span class="t-zh">为了扩展这个作品，我想接入一块 Arduino UNO，编写一个简单的互动功能。我接了一个温度传感器（NTC 热敏电阻）来监测周围的温度。在代码里，我会设置一个条件：只有当温度低于 20°C 时，电阻才会加热。这样四叶草只会在比较凉的环境中出现，增加了一层和环境的互动。我还会加一个 LED 指示灯：系统在加热时 LED 亮起，表示电路正在工作。</span></p>
+<p><span class="t-en">For the temperature sensing, I designed an interactive system that adds environmental responsiveness to the circuit. I will connect a 10K NTC thermistor to the Arduino as a temperature sensor. The idea was to make the heating circuit activate only when the surrounding temperature is below 20°C, adding a layer of context-aware behavior. I also going to integrat an LED indicator that lights up whenever the resistor is heating, giving clear feedback about the system’s status. I will also going to add a relay, if the current of the heater is relatively high, it is best to supply power to the heating circuit with an independent power source, and Arduino only controls the relay signal. This is because the heating resistor cannot be directly powered by Arduino, otherwise, it will be burned out, the relay is used to solve this problem.</span><span class="t-zh">在温度感应方面，我设计了一个给电路加上环境响应能力的互动系统。我会把一个 10K NTC 热敏电阻接到 Arduino 上作为温度传感器。思路是让加热电路只在周围温度低于 20°C 时启动，加上一层能感知情境的行为。我还打算加一个 LED 指示灯，只要电阻在加热就会亮起，清楚地反馈系统的状态。我还打算加一个继电器：如果加热器的电流比较大，最好用独立电源给加热电路供电，Arduino 只控制继电器信号。这是因为加热电阻不能直接由 Arduino 供电，否则会把它烧坏，继电器就是用来解决这个问题的。</span></p>
+<h3><span class="t-en">Wiring Connections</span><span class="t-zh">接线</span></h3>
+<h3><span class="t-en">Thermistor Section</span><span class="t-zh">热敏电阻部分</span></h3>
 <ul>
-<li>Connect one end of the thermistor to 5V.</li>
-<li>Connect the other end to A0 (analog input) and to a 10K resistor.</li>
-<li>Connect the other end of the 10K resistor to GND. </li>
+<li><span class="t-en">Connect one end of the thermistor to 5V.</span><span class="t-zh">热敏电阻的一端接 5V。</span></li>
+<li><span class="t-en">Connect the other end to A0 (analog input) and to a 10K resistor.</span><span class="t-zh">另一端接 A0（模拟输入）和一个 10K 电阻。</span></li>
+<li><span class="t-en">Connect the other end of the 10K resistor to GND.</span><span class="t-zh">10K 电阻的另一端接 GND。</span></li>
 </ul>
-<h3>LED Indicator</h3>
+<h3><span class="t-en">LED Indicator</span><span class="t-zh">LED 指示灯</span></h3>
 <ul>
-<li>Connect the long leg of the LED to Arduino’s D3 (through a 220Ω resistor).</li>
-<li>Connect the short leg of the LED to GND.</li>
+<li><span class="t-en">Connect the long leg of the LED to Arduino’s D3 (through a 220Ω resistor).</span><span class="t-zh">LED 的长脚接 Arduino 的 D3（串一个 220Ω 电阻）。</span></li>
+<li><span class="t-en">Connect the short leg of the LED to GND.</span><span class="t-zh">LED 的短脚接 GND。</span></li>
 </ul>
-<h3>Relay Module</h3>
+<h3><span class="t-en">Relay Module</span><span class="t-zh">继电器模块</span></h3>
 <ul>
-<li>Connect the IN pin to Arduino’s D7.</li>
-<li>Connect VCC and GND to Arduino’s 5V and GND.</li>
+<li><span class="t-en">Connect the IN pin to Arduino’s D7.</span><span class="t-zh">IN 引脚接 Arduino 的 D7。</span></li>
+<li><span class="t-en">Connect VCC and GND to Arduino’s 5V and GND.</span><span class="t-zh">VCC 和 GND 接 Arduino 的 5V 和 GND。</span></li>
 </ul>
-<h3>On the relay’s output side</h3>
+<h3><span class="t-en">On the relay’s output side</span><span class="t-zh">继电器的输出端</span></h3>
 <ul>
-<li>Connect the Normally Open (NO) terminal to the positive side of the external heating element circuit.</li>
-<li>Connect the Common (COM) terminal to the positive side of the external power supply. </li>
+<li><span class="t-en">Connect the Normally Open (NO) terminal to the positive side of the external heating element circuit.</span><span class="t-zh">常开（NO）端接外部加热元件电路的正极。</span></li>
+<li><span class="t-en">Connect the Common (COM) terminal to the positive side of the external power supply.</span><span class="t-zh">公共（COM）端接外部电源的正极。</span></li>
 </ul>
-<h3>Arduino code ：</h3>
+<h3><span class="t-en">Arduino code ：</span><span class="t-zh">Arduino 代码：</span></h3>
 <pre><code>const int tempPin = A0;//thermistor connected to A0
 const int ledPin = 3; // LED connected D3
 const int relayPin = 7; // relay connected to D7
@@ -114,17 +113,18 @@ void loop() {
   
   delay(500); // update every 0.5 seconds
 }</code></pre>
-<h3>Critical reflection</h3>
-<p>Through this task, I learned how to combine basic physical circuits with microcontroller-based interactivity. I found it interesting how a simple resistive heating circuit can be made more dynamic and responsive by adding just a few components and writing a bit of code. The main challenge I faced was ensuring that the Arduino could safely control the heating element, because the resistor’s power draw is higher than what an Arduino pin can handle directly, I needed to add a relay module to safely switch the power to the resistor. This introduced me to the concept of interfacing high-power circuits with low-power microcontrollers.</p>
-<h3>Next steps</h3>
-<p>Next, I want to improve the interactivity by making the system touch-responsive, utilizing a capacitive touch sensor to ensure that the clover shows only when someone touches the fabric. I would also like to explore with PWM control to gradually modify the heating strength, allowing the pattern to fade in and out more smoothly.</p>
+<h3><span class="t-en">Critical reflection</span><span class="t-zh">批判性反思</span></h3>
+<p><span class="t-en">Through this task, I learned how to combine basic physical circuits with microcontroller-based interactivity. I found it interesting how a simple resistive heating circuit can be made more dynamic and responsive by adding just a few components and writing a bit of code. The main challenge I faced was ensuring that the Arduino could safely control the heating element, because the resistor’s power draw is higher than what an Arduino pin can handle directly, I needed to add a relay module to safely switch the power to the resistor. This introduced me to the concept of interfacing high-power circuits with low-power microcontrollers.</span><span class="t-zh">通过这个任务，我学会了怎样把基础的物理电路和基于微控制器的交互结合起来。我觉得很有意思的是，一个简单的电阻加热电路，只需要加几个元件、写一点代码，就能变得更动态、更有回应。我遇到的主要挑战是确保 Arduino 能安全地控制加热元件，因为电阻的功耗比 Arduino 引脚能直接承受的要高，所以我需要加一个继电器模块来安全地切换电阻的电源。这让我接触到了用低功率微控制器控制高功率电路的概念。</span></p>
+<h3><span class="t-en">Next steps</span><span class="t-zh">下一步</span></h3>
+<p><span class="t-en">Next, I want to improve the interactivity by making the system touch-responsive, utilizing a capacitive touch sensor to ensure that the clover shows only when someone touches the fabric. I would also like to explore with PWM control to gradually modify the heating strength, allowing the pattern to fade in and out more smoothly.</span><span class="t-zh">接下来，我想让系统能响应触摸，用一个电容式触摸传感器，让四叶草只在有人触摸布料时才出现，以此提升互动性。我也想试试 PWM 控制，逐渐调节加热强度，让图案更平滑地浮现和消失。</span></p>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="sasha-luccionis-youtube-video-sasha-article.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Sasha Luccioni’s Youtube video &amp; Sasha’ article</span></a><a class="post-nav__item post-nav__item--next" href="raspberry-pi-and-temperature-sensor.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Raspberry pi and Temperature sensor</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="sasha-luccionis-youtube-video-sasha-article.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Sasha Luccioni’s Youtube video &amp; Sasha’ article</span><span class="t-zh">Sasha Luccioni 的 YouTube 视频和文章</span></span></a><a class="post-nav__item post-nav__item--next" href="raspberry-pi-and-temperature-sensor.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Raspberry pi and Temperature sensor</span><span class="t-zh">树莓派与温度传感器</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

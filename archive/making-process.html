@@ -39,173 +39,173 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/atm/vrar"><span class="t-en">year 1 · algorithmic thinking &amp; methods · vr and ar winchester cathedral</span><span class="t-zh">一年级 · 算法思维与方法 · 温彻斯特大教堂 VR / AR 项目</span></a></p>
-      <h1 class="post__title">Making process</h1>
+      <h1 class="post__title"><span class="t-en">Making process</span><span class="t-zh">制作过程</span></h1>
       <p class="post__meta"><span class="t-en">7 may 2025</span><span class="t-zh">2025 年 5 月 7 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h3>Overview</h3>
-<p>This document outlines the technical and creative processes involved in developing the Winchester Cathedral AR prototype, covering the production of four key modules: 3D modeling, AR interaction, sound integration, and interface testing.</p>
-<h3>Stained Glass Window Fragmentation Interactive Module</h3>
+<h3><span class="t-en">Overview</span><span class="t-zh">概述</span></h3>
+<p><span class="t-en">This document outlines the technical and creative processes involved in developing the Winchester Cathedral AR prototype, covering the production of four key modules: 3D modeling, AR interaction, sound integration, and interface testing.</span><span class="t-zh">这份文档概述了开发温彻斯特大教堂 AR 原型所涉及的技术和创作过程，涵盖四个关键模块的制作：3D 建模、AR 交互、声音整合和界面测试。</span></p>
+<h3><span class="t-en">Stained Glass Window Fragmentation Interactive Module</span><span class="t-zh">彩色玻璃窗碎裂互动模块</span></h3>
 <ul>
-<li>Hand-drew fragmentation animation sketches of the stained glass window in Procreate.</li>
-<li>Iteratively built multiple window model versions in Unity.</li>
-<li>The final model achieves realistic scale, structural three-dimensionality, and color reproduction, matching the actual proportions of the West Window.</li>
+<li><span class="t-en">Hand-drew fragmentation animation sketches of the stained glass window in Procreate.</span><span class="t-zh">在 Procreate 里手绘了彩色玻璃窗碎裂的动画草图。</span></li>
+<li><span class="t-en">Iteratively built multiple window model versions in Unity.</span><span class="t-zh">在 Unity 里反复迭代，做了好几个版本的窗户模型。</span></li>
+<li><span class="t-en">The final model achieves realistic scale, structural three-dimensionality, and color reproduction, matching the actual proportions of the West Window.</span><span class="t-zh">最终的模型在比例、立体结构和色彩还原上都很逼真，和西窗的实际比例一致。</span></li>
 </ul>
-<h3>Stage 1: Initial Modeling</h3>
+<h3><span class="t-en">Stage 1: Initial Modeling</span><span class="t-zh">第一阶段：初始建模</span></h3>
 <ul>
-<li>Image Description: The first window model had a solid-color structure with 2D painted textures, lacking visual depth.</li>
+<li><span class="t-en">Image Description: The first window model had a solid-color structure with 2D painted textures, lacking visual depth.</span><span class="t-zh">图片说明：第一个窗户模型是纯色结构，贴着 2D 绘制的纹理，缺乏视觉深度。</span></li>
 </ul>
 <figure><img alt="" height="580" loading="lazy" src="../assets/archive/2025/05/image-65.png" width="268"/></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/246_1748369993.mp4"></video></figure>
 <ul>
-<li>Issues: Flat window frames without three-dimensionality; overall size too small to accurately cover the real-world window area.</li>
-<li>Reflection: Feasible as a proof of concept, but requiring further modeling optimization.</li>
+<li><span class="t-en">Issues: Flat window frames without three-dimensionality; overall size too small to accurately cover the real-world window area.</span><span class="t-zh">问题：窗框扁平，没有立体感；整体尺寸太小，没法准确覆盖真实窗户的区域。</span></li>
+<li><span class="t-en">Reflection: Feasible as a proof of concept, but requiring further modeling optimization.</span><span class="t-zh">反思：作为概念验证是可行的，但需要进一步优化建模。</span></li>
 </ul>
-<h3>Stage 2: Fragmentation Texture Testing</h3>
+<h3><span class="t-en">Stage 2: Fragmentation Texture Testing</span><span class="t-zh">第二阶段：碎裂纹理测试</span></h3>
 <ul>
-<li>Image Description: Replaced materials with cracked glass textures, visually depicting shattered (but not detached) glass while retaining the frame.</li>
+<li><span class="t-en">Image Description: Replaced materials with cracked glass textures, visually depicting shattered (but not detached) glass while retaining the frame.</span><span class="t-zh">图片说明：把材质换成了带裂纹的玻璃纹理，在保留窗框的同时，视觉上呈现出玻璃碎裂（但没有脱落）的样子。</span></li>
 </ul>
 <figure><img alt="" height="580" loading="lazy" src="../assets/archive/2025/05/image-66.png" width="268"/></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/249_1748369993.mp4"></video></figure>
 <ul>
-<li>Implementation: Achieved visual fragmentation by changing transparent texture maps.</li>
-<li>Significance: Served as a visual transition test between “before and after fragmentation,” initially meeting expectations.</li>
+<li><span class="t-en">Implementation: Achieved visual fragmentation by changing transparent texture maps.</span><span class="t-zh">实现方式：通过更换透明纹理贴图实现视觉上的碎裂。</span></li>
+<li><span class="t-en">Significance: Served as a visual transition test between “before and after fragmentation,” initially meeting expectations.</span><span class="t-zh">意义：作为 “碎裂前后” 之间的视觉过渡测试，初步达到了预期。</span></li>
 </ul>
-<h3>Stage 3: Structural Upgrade and Size Adjustment</h3>
+<h3><span class="t-en">Stage 3: Structural Upgrade and Size Adjustment</span><span class="t-zh">第三阶段：结构升级与尺寸调整</span></h3>
 <ul>
-<li>Image Description:</li>
+<li><span class="t-en">Image Description:</span><span class="t-zh">图片说明：</span></li>
 </ul>
-<p>◦The improved window features obvious thickness and frame structure, closer to real Gothic window shapes.</p>
+<p><span class="t-en">◦The improved window features obvious thickness and frame structure, closer to real Gothic window shapes.</span><span class="t-zh">◦改进后的窗户有明显的厚度和窗框结构，更接近真实的哥特式窗户造型。</span></p>
 <figure><img alt="" height="944" loading="lazy" src="../assets/archive/2025/05/Picture-3.png" width="436"/></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/252_1748370030.mp4"></video></figure>
-<p>◦After adjusting the aspect ratio, the size matches the West Window’s actual dimensions in the cathedral.</p>
+<p><span class="t-en">◦After adjusting the aspect ratio, the size matches the West Window’s actual dimensions in the cathedral.</span><span class="t-zh">◦调整长宽比后，尺寸和大教堂西窗的实际尺寸一致。</span></p>
 <figure><img alt="" height="580" loading="lazy" src="../assets/archive/2025/05/image-68.png" width="268"/></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/253_1748370699-1.mp4"></video></figure>
 <ul>
-<li>Improvements:</li>
+<li><span class="t-en">Improvements:</span><span class="t-zh">改进：</span></li>
 </ul>
-<p>◦ Increased edge structure thickness.</p>
-<p>◦ Enhanced material reflection and texture clarity.</p>
-<p>◦ Fine-tuned window size for on-site space adaptation.</p>
-<h3>Stage 4: Final Model Calibration + Visual Overlay</h3>
+<p><span class="t-en">◦ Increased edge structure thickness.</span><span class="t-zh">◦ 增加了边缘结构的厚度。</span></p>
+<p><span class="t-en">◦ Enhanced material reflection and texture clarity.</span><span class="t-zh">◦ 增强了材质的反射和纹理清晰度。</span></p>
+<p><span class="t-en">◦ Fine-tuned window size for on-site space adaptation.</span><span class="t-zh">◦ 微调了窗户尺寸，以适应现场空间。</span></p>
+<h3><span class="t-en">Stage 4: Final Model Calibration + Visual Overlay</span><span class="t-zh">第四阶段：最终模型校准 + 视觉叠加</span></h3>
 <ul>
-<li>Image Description: After optimizing model size and visual angles, the AR window fully covers the actual West Window, ensuring accurate projection.</li>
+<li><span class="t-en">Image Description: After optimizing model size and visual angles, the AR window fully covers the actual West Window, ensuring accurate projection.</span><span class="t-zh">图片说明：优化模型尺寸和视角之后，AR 窗户完全覆盖了真实的西窗，确保投射准确。</span></li>
 </ul>
 <figure><img alt="" height="580" loading="lazy" src="../assets/archive/2025/05/image-69.png" width="268"/></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/251_1748370011-3.mp4"></video></figure>
 <ul>
-<li>Visual Effect: Clear painted details and complete frames enhance the sense of reality.</li>
+<li><span class="t-en">Visual Effect: Clear painted details and complete frames enhance the sense of reality.</span><span class="t-zh">视觉效果：清晰的彩绘细节和完整的窗框增强了真实感。</span></li>
 </ul>
-<p>⸻ 💣 Stage 5: Fragmentation Animation Implementation (Figure 5)</p>
+<p><span class="t-en">⸻ 💣 Stage 5: Fragmentation Animation Implementation (Figure 5)</span><span class="t-zh">⸻ 💣 第五阶段：碎裂动画实现（图 5）</span></p>
 <ul>
-<li>Image Description: Window shards fly outward, creating an explosive visual impact.</li>
+<li><span class="t-en">Image Description: Window shards fly outward, creating an explosive visual impact.</span><span class="t-zh">图片说明：窗户碎片向外飞散，营造出爆炸般的视觉冲击。</span></li>
 </ul>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2025/05/image-70-472x1024.png" width="472"/></figure>
-<p>Technical Implementation:</p>
+<p><span class="t-en">Technical Implementation:</span><span class="t-zh">技术实现：</span></p>
 <ul>
-<li>Simulated shard flight animation (without physical rigid bodies).</li>
+<li><span class="t-en">Simulated shard flight animation (without physical rigid bodies).</span><span class="t-zh">模拟碎片飞散的动画（没有使用物理刚体）。</span></li>
 </ul>
 <ul>
-<li>Emotional Effect: The symbolic shattering moment expresses the disintegration of architectural memory, enhancing user emotional immersion.</li>
+<li><span class="t-en">Emotional Effect: The symbolic shattering moment expresses the disintegration of architectural memory, enhancing user emotional immersion.</span><span class="t-zh">情感效果：这个象征性的破碎时刻表达了建筑记忆的瓦解，增强了用户的情感沉浸。</span></li>
 </ul>
-<h3>Detailed Production Module: Jane Austen Digital Portrait AR Interaction</h3>
-<p>This module aims to present Jane Austen’s virtual image through AR, combining voice narration and quote interaction. It enables audiences to not only see her memorial but also hear her voice, establishing a more emotionally warm connection between literature and history.</p>
-<h3>Design Concept</h3>
+<h3><span class="t-en">Detailed Production Module: Jane Austen Digital Portrait AR Interaction</span><span class="t-zh">详细制作模块：简·奥斯汀数字肖像 AR 互动</span></h3>
+<p><span class="t-en">This module aims to present Jane Austen’s virtual image through AR, combining voice narration and quote interaction. It enables audiences to not only see her memorial but also hear her voice, establishing a more emotionally warm connection between literature and history.</span><span class="t-zh">这个模块希望通过 AR 呈现简·奥斯汀的虚拟形象，结合语音讲述和语录互动。它让观众不仅能看到她的纪念碑，还能听到她的声音，在文学和历史之间建立一种更有情感温度的联系。</span></p>
+<h3><span class="t-en">Design Concept</span><span class="t-zh">设计概念</span></h3>
 <ul>
-<li>Shape Jane Austen as a Digital Presence;</li>
-<li>The AR module triggers when audiences approach the memorial on-site;</li>
-<li>Simulate character dialogue to play content, enhancing participation and immersion.</li>
+<li><span class="t-en">Shape Jane Austen as a Digital Presence;</span><span class="t-zh">把简·奥斯汀塑造成一个数字化的存在；</span></li>
+<li><span class="t-en">The AR module triggers when audiences approach the memorial on-site;</span><span class="t-zh">观众在现场走近纪念碑时触发 AR 模块；</span></li>
+<li><span class="t-en">Simulate character dialogue to play content, enhancing participation and immersion.</span><span class="t-zh">模拟人物对话来播放内容，增强参与感和沉浸感。</span></li>
 </ul>
-<p>Production Stages and Image Descriptions</p>
-<h3>Stage 1: Conceptual Scene Design</h3>
+<p><span class="t-en">Production Stages and Image Descriptions</span><span class="t-zh">制作阶段与图片说明</span></p>
+<h3><span class="t-en">Stage 1: Conceptual Scene Design</span><span class="t-zh">第一阶段：概念场景设计</span></h3>
 <figure><img alt="" height="576" loading="lazy" src="../assets/archive/2025/05/IMG_3520-1024x576.jpg" width="1024"/></figure>
 <ul>
-<li>Image Description: Static photo manipulation simulates AR effect—Jane Austen’s portrait overlays the real memorial background on the phone screen.</li>
-<li>Objective: Clarify final visual goals and spatial integration methods.</li>
-<li>Reflection: Static composition helps pre-consider proportions, poses, and lighting fusion in advance.</li>
+<li><span class="t-en">Image Description: Static photo manipulation simulates AR effect—Jane Austen’s portrait overlays the real memorial background on the phone screen.</span><span class="t-zh">图片说明：用静态照片合成模拟 AR 效果，在手机屏幕上把简·奥斯汀的肖像叠加在真实的纪念碑背景上。</span></li>
+<li><span class="t-en">Objective: Clarify final visual goals and spatial integration methods.</span><span class="t-zh">目标：明确最终的视觉目标和空间融合方式。</span></li>
+<li><span class="t-en">Reflection: Static composition helps pre-consider proportions, poses, and lighting fusion in advance.</span><span class="t-zh">反思：静态构图有助于提前考虑比例、姿势和光线的融合。</span></li>
 </ul>
-<h3>Stage 2: Implementation of Voice Quote Interaction</h3>
+<h3><span class="t-en">Stage 2: Implementation of Voice Quote Interaction</span><span class="t-zh">第二阶段：实现语音语录互动</span></h3>
 <figure><img alt="" height="154" loading="lazy" src="../assets/archive/2025/05/image-72.png" width="260"/></figure>
 <ul>
-<li>Interaction Logic:</li>
+<li><span class="t-en">Interaction Logic:</span><span class="t-zh">交互逻辑：</span></li>
 </ul>
-<p>◦ Quote buttons appear on the screen for tapping.</p>
-<p>◦ Each tap triggers Jane Austen to recite a selected quote.</p>
-<p>◦ Quotes do not repeat, ensuring users hear new content each time.</p>
-<p>◦ Example quote: “There is no charm equal to tenderness of heart.”</p>
+<p><span class="t-en">◦ Quote buttons appear on the screen for tapping.</span><span class="t-zh">◦ 屏幕上出现可以点击的语录按钮。</span></p>
+<p><span class="t-en">◦ Each tap triggers Jane Austen to recite a selected quote.</span><span class="t-zh">◦ 每点一次，简·奥斯汀就朗读一句挑选好的语录。</span></p>
+<p><span class="t-en">◦ Quotes do not repeat, ensuring users hear new content each time.</span><span class="t-zh">◦ 语录不会重复，确保用户每次都能听到新的内容。</span></p>
+<p><span class="t-en">◦ Example quote: “There is no charm equal to tenderness of heart.”</span><span class="t-zh">◦ 语录示例：“There is no charm equal to tenderness of heart.”（没有什么魅力比得上一颗温柔的心。）</span></p>
 <ul>
-<li>Script Function: Uses a logic list to play quotes in order or randomly, removing each quote from the pool after playback.</li>
+<li><span class="t-en">Script Function: Uses a logic list to play quotes in order or randomly, removing each quote from the pool after playback.</span><span class="t-zh">脚本功能：用一个逻辑列表按顺序或随机播放语录，每句播放后就从语录池中移除。</span></li>
 </ul>
-<h3>Stage 3: Sound Processing</h3>
+<h3><span class="t-en">Stage 3: Sound Processing</span><span class="t-zh">第三阶段：声音处理</span></h3>
 <ul>
-<li>Dubbing Style: Adopts a gentle female tone with British pronunciation, aligning with the aesthetic of 19th-century British literature and the character’s temperament.</li>
-<li>Sound Rhythm: Steady and unhurried intonation helps create a calm, elegant immersive atmosphere.</li>
-<li>Technical Implementation: Generates AI dubbing via TTSMaker website, featuring natural intonation and high speech recognition.</li>
-<li>Post-processing: Performs simple editing on the generated audio to ensure it matches interaction rhythms, preventing user waiting or accidental touches.</li>
+<li><span class="t-en">Dubbing Style: Adopts a gentle female tone with British pronunciation, aligning with the aesthetic of 19th-century British literature and the character’s temperament.</span><span class="t-zh">配音风格：采用温柔的英式发音女声，契合 19 世纪英国文学的美感和人物气质。</span></li>
+<li><span class="t-en">Sound Rhythm: Steady and unhurried intonation helps create a calm, elegant immersive atmosphere.</span><span class="t-zh">声音节奏：平稳、不急不缓的语调有助于营造平静、优雅的沉浸氛围。</span></li>
+<li><span class="t-en">Technical Implementation: Generates AI dubbing via TTSMaker website, featuring natural intonation and high speech recognition.</span><span class="t-zh">技术实现：通过 TTSMaker 网站生成 AI 配音，语调自然，语音辨识度高。</span></li>
+<li><span class="t-en">Post-processing: Performs simple editing on the generated audio to ensure it matches interaction rhythms, preventing user waiting or accidental touches.</span><span class="t-zh">后期处理：对生成的音频做了简单剪辑，确保它和交互节奏匹配，避免用户等待或误触。</span></li>
 </ul>
-<h3>Technical Testing Status</h3>
+<h3><span class="t-en">Technical Testing Status</span><span class="t-zh">技术测试状态</span></h3>
 <figure class="gallery">
 <figure><img alt="" height="452" loading="lazy" src="../assets/archive/2025/05/image-73.png" width="614"/></figure>
 <figure><img alt="" height="542" loading="lazy" src="../assets/archive/2025/05/image-74.png" width="250"/></figure>
 </figure>
 <ul>
-<li>Issue: During iOS device testing, the camera failed to activate (speculated to be due to permission settings or ARKit initialization problems).</li>
-<li>Status: Although real-time AR display wasn’t completed, all voice logic and interactive functions were successfully implemented in Unity.</li>
+<li><span class="t-en">Issue: During iOS device testing, the camera failed to activate (speculated to be due to permission settings or ARKit initialization problems).</span><span class="t-zh">问题：在 iOS 设备上测试时，摄像头无法启动（推测是权限设置或 ARKit 初始化的问题）。</span></li>
+<li><span class="t-en">Status: Although real-time AR display wasn’t completed, all voice logic and interactive functions were successfully implemented in Unity.</span><span class="t-zh">状态：虽然没能完成实时 AR 显示，但所有语音逻辑和互动功能都已在 Unity 中成功实现。</span></li>
 </ul>
-<h3>Attempting Gothic Window Tracery Modeling in Blender</h3>
-<p>Before turning to downloadable 3D models, I tried modeling Gothic stained glass window frames in Blender, referencing a tutorial video on traceries (window ornament structure) modeling. The goal was to deeply understand the structural complexity of medieval stained glass and assess the feasibility of creating custom models for this project.</p>
-<p>Following the tutorial, I used Bezier curves to draw typical Gothic pointed arches and rose window patterns, attempting to add thickness and three-dimensional structure with Curve Modifiers combined with custom cross-sectional objects.</p>
+<h3><span class="t-en">Attempting Gothic Window Tracery Modeling in Blender</span><span class="t-zh">尝试在 Blender 中制作哥特式窗花格模型</span></h3>
+<p><span class="t-en">Before turning to downloadable 3D models, I tried modeling Gothic stained glass window frames in Blender, referencing a tutorial video on traceries (window ornament structure) modeling. The goal was to deeply understand the structural complexity of medieval stained glass and assess the feasibility of creating custom models for this project.</span><span class="t-zh">在转向使用可下载的 3D 模型之前，我参考一个关于窗花格（窗户装饰结构）建模的教程视频，尝试在 Blender 里制作哥特式彩色玻璃窗的窗框。目的是深入理解中世纪彩色玻璃的结构复杂性，并评估为这个项目制作定制模型的可行性。</span></p>
+<p><span class="t-en">Following the tutorial, I used Bezier curves to draw typical Gothic pointed arches and rose window patterns, attempting to add thickness and three-dimensional structure with Curve Modifiers combined with custom cross-sectional objects.</span><span class="t-zh">跟着教程，我用贝塞尔曲线画出典型的哥特式尖拱和玫瑰窗图案，并尝试用曲线修改器配合自定义的截面物体，给它们加上厚度和立体结构。</span></p>
 <figure><img alt="" height="468" loading="lazy" src="../assets/archive/2025/05/image-75.png" width="904"/></figure>
-<p>Due to time constraints and the challenge of fully drawing and extruding all structures, I paused this part in the middle stage (as shown in the image). Although the model wasn’t completed, this process enhanced my understanding of the relationship between structure and patterns in historical traceries, prompting me to prioritize geometric accuracy and artistic authenticity in subsequent material selection.</p>
+<p><span class="t-en">Due to time constraints and the challenge of fully drawing and extruding all structures, I paused this part in the middle stage (as shown in the image). Although the model wasn’t completed, this process enhanced my understanding of the relationship between structure and patterns in historical traceries, prompting me to prioritize geometric accuracy and artistic authenticity in subsequent material selection.</span><span class="t-zh">由于时间限制，加上要把所有结构完整地画出来并挤出很有挑战，我在中期暂停了这一部分（如图所示）。虽然模型没有完成，但这个过程加深了我对历史窗花格中结构和图案之间关系的理解，促使我在之后选择素材时优先考虑几何准确性和艺术真实性。</span></p>
 <figure><img alt="" height="468" loading="lazy" src="../assets/archive/2025/05/image-76.png" width="904"/></figure>
-<h3>3D Assets and Sources</h3>
-<p>All the core 3D models used in this AR prototype were sourced from Sketchfab, a platform offering downloadable, royalty-free assets suitable for prototyping and educational projects. This approach allowed for rapid iteration and focused experimentation without the need for time-consuming modeling from scratch.</p>
+<h3><span class="t-en">3D Assets and Sources</span><span class="t-zh">3D 素材及来源</span></h3>
+<p><span class="t-en">All the core 3D models used in this AR prototype were sourced from Sketchfab, a platform offering downloadable, royalty-free assets suitable for prototyping and educational projects. This approach allowed for rapid iteration and focused experimentation without the need for time-consuming modeling from scratch.</span><span class="t-zh">这个 AR 原型中使用的所有核心 3D 模型都来自 Sketchfab，这个平台提供可下载、免版税、适合原型和教育项目的素材。这种方式让我能快速迭代、专注实验，而不必花大量时间从零开始建模。</span></p>
 <ul>
-<li><strong>Jane Austen Sculpture</strong>: Model: <em>18th Century Lady Sculpture</em> <a href="https://sketchfab.com/3d-models/18th-century-lady-sculpture-ee1a38494f614aea8014e81a42cb32ea" rel="noopener" target="_blank">Sketchfab Link</a> This classical sculpture was chosen to represent Jane Austen’s digital presence in the AR experience. Its elegant posture and period-appropriate attire align with the literary and historical atmosphere of the installation.</li>
-<li><strong>Gothic Window with Painted Glass</strong>: Model: <em>Gothic Window with Painted Glass</em> <a href="https://sketchfab.com/3d-models/gothic-window-with-painted-glass-51398c3ba1344bd1a860682645fd2f6b" rel="noopener" target="_blank">Sketchfab Link</a> Used as the initial intact version of the West Window in the cathedral scene, this model provides the necessary stained glass texture and architectural framing for the dramatic shattering effect.</li>
-<li><strong>Broken Glass</strong>: Model: <em>Shatter Glass</em> <a href="https://sketchfab.com/3d-models/broken-glass-d85f9be8fd3e4a10a8dd2886dac074c5" rel="noopener" target="_blank">Sketchfab Link</a> This model represents the fractured state of the stained glass after the simulated breaking moment. It was used to convey a sense of fragility, memory, and loss, contributing to the emotional tone of the experience.</li>
+<li><span class="t-en"><strong>Jane Austen Sculpture</strong>: Model: <em>18th Century Lady Sculpture</em> <a href="https://sketchfab.com/3d-models/18th-century-lady-sculpture-ee1a38494f614aea8014e81a42cb32ea" rel="noopener" target="_blank">Sketchfab Link</a> This classical sculpture was chosen to represent Jane Austen’s digital presence in the AR experience. Its elegant posture and period-appropriate attire align with the literary and historical atmosphere of the installation.</span><span class="t-zh"><strong>简·奥斯汀雕像</strong>：模型：<em>18th Century Lady Sculpture</em> <a href="https://sketchfab.com/3d-models/18th-century-lady-sculpture-ee1a38494f614aea8014e81a42cb32ea" rel="noopener" target="_blank">Sketchfab 链接</a> 选择这尊古典雕像来代表 AR 体验中简·奥斯汀的数字形象。它优雅的姿态和符合时代的服饰，和装置的文学与历史氛围相契合。</span></li>
+<li><span class="t-en"><strong>Gothic Window with Painted Glass</strong>: Model: <em>Gothic Window with Painted Glass</em> <a href="https://sketchfab.com/3d-models/gothic-window-with-painted-glass-51398c3ba1344bd1a860682645fd2f6b" rel="noopener" target="_blank">Sketchfab Link</a> Used as the initial intact version of the West Window in the cathedral scene, this model provides the necessary stained glass texture and architectural framing for the dramatic shattering effect.</span><span class="t-zh"><strong>带彩绘玻璃的哥特式窗户</strong>：模型：<em>Gothic Window with Painted Glass</em> <a href="https://sketchfab.com/3d-models/gothic-window-with-painted-glass-51398c3ba1344bd1a860682645fd2f6b" rel="noopener" target="_blank">Sketchfab 链接</a> 用作大教堂场景中西窗最初完好的版本，这个模型为戏剧性的碎裂效果提供了必需的彩色玻璃纹理和建筑窗框。</span></li>
+<li><span class="t-en"><strong>Broken Glass</strong>: Model: <em>Shatter Glass</em> <a href="https://sketchfab.com/3d-models/broken-glass-d85f9be8fd3e4a10a8dd2886dac074c5" rel="noopener" target="_blank">Sketchfab Link</a> This model represents the fractured state of the stained glass after the simulated breaking moment. It was used to convey a sense of fragility, memory, and loss, contributing to the emotional tone of the experience.</span><span class="t-zh"><strong>碎玻璃</strong>：模型：<em>Shatter Glass</em> <a href="https://sketchfab.com/3d-models/broken-glass-d85f9be8fd3e4a10a8dd2886dac074c5" rel="noopener" target="_blank">Sketchfab 链接</a> 这个模型代表彩色玻璃在模拟破碎时刻之后的碎裂状态。它用来传达一种脆弱、记忆和失落的感觉，为体验的情感基调增色。</span></li>
 </ul>
-<p>By using these models, the project was able to quickly test and visualize key interactive ideas while maintaining a balance between realism and efficiency.</p>
-<h3>Using Procreate for Interactive Prototype Development</h3>
-<p>To quickly visualize and test key interactive elements in my AR project, I created simple animated prototypes with Procreate. This low-tech yet intuitive approach helped me preview and optimize interaction logic before transitioning to formal development in Unity.</p>
-<h3>Sound Sculpture</h3>
-<p>To guide users to interact with the Sound Sculpture in the basement, I designed a subtle yet noticeable click prompt animation in Procreate.</p>
+<p><span class="t-en">By using these models, the project was able to quickly test and visualize key interactive ideas while maintaining a balance between realism and efficiency.</span><span class="t-zh">借助这些模型，项目能够快速测试和可视化关键的互动想法，同时在真实感和效率之间保持平衡。</span></p>
+<h3><span class="t-en">Using Procreate for Interactive Prototype Development</span><span class="t-zh">用 Procreate 开发互动原型</span></h3>
+<p><span class="t-en">To quickly visualize and test key interactive elements in my AR project, I created simple animated prototypes with Procreate. This low-tech yet intuitive approach helped me preview and optimize interaction logic before transitioning to formal development in Unity.</span><span class="t-zh">为了快速可视化和测试 AR 项目中的关键互动元素，我用 Procreate 做了一些简单的动画原型。这种低技术但直观的方法，让我在转入 Unity 正式开发之前就能预览和优化交互逻辑。</span></p>
+<h3><span class="t-en">Sound Sculpture</span><span class="t-zh">声音雕塑</span></h3>
+<p><span class="t-en">To guide users to interact with the Sound Sculpture in the basement, I designed a subtle yet noticeable click prompt animation in Procreate.</span><span class="t-zh">为了引导用户和地下室的声音雕塑互动，我在 Procreate 里设计了一个低调但又能被注意到的点击提示动画。</span></p>
 <figure><img alt="" height="576" loading="lazy" src="../assets/archive/2025/05/IMG_3521-1024x576.jpg" width="1024"/></figure>
 <ul>
-<li>A red pulsing circle appears at the sculpture’s chest</li>
-<li>The animation loops gently to convey click here without disrupting the solemn basement atmosphere.</li>
-<li>This prototype primarily simulates the click-triggered logic and response that will be implemented in Unity.</li>
+<li><span class="t-en">A red pulsing circle appears at the sculpture’s chest</span><span class="t-zh">雕塑胸口出现一个跳动的红色圆圈</span></li>
+<li><span class="t-en">The animation loops gently to convey click here without disrupting the solemn basement atmosphere.</span><span class="t-zh">动画轻柔地循环播放，传达 “点这里” 的意思，同时不破坏地下室庄严的氛围。</span></li>
+<li><span class="t-en">This prototype primarily simulates the click-triggered logic and response that will be implemented in Unity.</span><span class="t-zh">这个原型主要模拟将在 Unity 中实现的点击触发逻辑和响应。</span></li>
 </ul>
-<p><strong>Interaction Expectation:<br/></strong>Clicking triggers deep choral singing, creating a multi-sensory immersive experience.</p>
-<h3>Navigation Guidance Arrows</h3>
-<p>For the AR navigation system, I drew arrow and endpoint prompt animations in Procreate for path guidance.</p>
+<p><span class="t-en"><strong>Interaction Expectation:<br/></strong>Clicking triggers deep choral singing, creating a multi-sensory immersive experience.</span><span class="t-zh"><strong>交互预期：<br/></strong>点击后触发低沉的合唱声，营造多感官的沉浸体验。</span></p>
+<h3><span class="t-en">Navigation Guidance Arrows</span><span class="t-zh">导航引导箭头</span></h3>
+<p><span class="t-en">For the AR navigation system, I drew arrow and endpoint prompt animations in Procreate for path guidance.</span><span class="t-zh">为了 AR 导航系统，我在 Procreate 里画了用于路径引导的箭头和终点提示动画。</span></p>
 <figure><img alt="" height="576" loading="lazy" src="../assets/archive/2025/05/IMG_3522-1024x576.jpg" width="1024"/></figure>
 <ul>
-<li>A set of blue dynamic arrows flash sequentially along the ground, simulating the direction to guide users’ walking path.</li>
-<li>When reaching the target area (e.g., Jane Austen’s memorial or the West Window), a green pulsing arrow appears to prompt “You have arrived.”</li>
-<li>These animations were composited into real-site photos to preview the visual effects in future AR implementation.</li>
+<li><span class="t-en">A set of blue dynamic arrows flash sequentially along the ground, simulating the direction to guide users’ walking path.</span><span class="t-zh">一组蓝色的动态箭头沿着地面依次闪烁，模拟方向，引导用户的行走路线。</span></li>
+<li><span class="t-en">When reaching the target area (e.g., Jane Austen’s memorial or the West Window), a green pulsing arrow appears to prompt “You have arrived.”</span><span class="t-zh">到达目标区域时（比如简·奥斯汀的纪念碑或西窗），会出现一个跳动的绿色箭头，提示 “你已到达”。</span></li>
+<li><span class="t-en">These animations were composited into real-site photos to preview the visual effects in future AR implementation.</span><span class="t-zh">这些动画被合成到现场照片里，预览将来 AR 实现时的视觉效果。</span></li>
 </ul>
-<p>Follow-up Development Plan:<br/>These guidance effects will integrate with Vuforia Area Targets technology, anchoring in the cathedral’s actual space to achieve precise and persistent AR tour paths.</p>
-<h3>App Icon Design Explanation</h3>
-<p>The Winchester Cathedral AR app icon fuses historical elegance with modern digital aesthetics, establishing a calm and profound visual tone for the entire project.</p>
+<p><span class="t-en">Follow-up Development Plan:<br/>These guidance effects will integrate with Vuforia Area Targets technology, anchoring in the cathedral’s actual space to achieve precise and persistent AR tour paths.</span><span class="t-zh">后续开发计划：<br/>这些引导效果将和 Vuforia Area Targets 技术结合，锚定在大教堂的真实空间里，实现精确、持久的 AR 导览路线。</span></p>
+<h3><span class="t-en">App Icon Design Explanation</span><span class="t-zh">应用图标设计说明</span></h3>
+<p><span class="t-en">The Winchester Cathedral AR app icon fuses historical elegance with modern digital aesthetics, establishing a calm and profound visual tone for the entire project.</span><span class="t-zh">温彻斯特大教堂 AR 应用的图标融合了历史的优雅和现代的数字美学，为整个项目奠定了一种沉静而深邃的视觉基调。</span></p>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2025/05/未命名作品-1024x1024.jpg" width="1024"/></figure>
 <ul>
-<li>Visual Foundation:<br/>The background features an etching-style architectural illustration of Winchester Cathedral sourced from MutualArt. This hand-drawn image exudes historical ambiance, reflecting the project’s focus on digital preservation of cultural heritage.</li>
-<li>Typography Design:<br/>The “WINCHESTER CATHEDRAL” text at the icon’s center uses a high-contrast serif font with loose letter spacing, emulating the elegant aesthetic of cathedral stone inscriptions or 19th-century antique book covers. The typeface balances authority with literary charm.</li>
-<li>AR Logo:<br/>The “AR” symbol in the upper-left corner was hand-drawn in Procreate, maintaining system icon recognizability while retaining subtle brush strokes reinforcing the project’s concept of integrating technology with artisanal touch.</li>
-<li>Overall Atmosphere:<br/>The black-and-white monochrome palette evokes a sense of historical weight, resembling a sketchbook drawing. The contrast between the silhouette of a withered tree and Gothic tracery details metaphorizes the overlay of past and present a visual analogy for the AR narrative in this project.</li>
+<li><span class="t-en">Visual Foundation:<br/>The background features an etching-style architectural illustration of Winchester Cathedral sourced from MutualArt. This hand-drawn image exudes historical ambiance, reflecting the project’s focus on digital preservation of cultural heritage.</span><span class="t-zh">视觉基础：<br/>背景是一幅来自 MutualArt 的蚀刻风格温彻斯特大教堂建筑插画。这幅手绘图像散发着历史氛围，体现了项目对文化遗产数字保存的关注。</span></li>
+<li><span class="t-en">Typography Design:<br/>The “WINCHESTER CATHEDRAL” text at the icon’s center uses a high-contrast serif font with loose letter spacing, emulating the elegant aesthetic of cathedral stone inscriptions or 19th-century antique book covers. The typeface balances authority with literary charm.</span><span class="t-zh">字体设计：<br/>图标中央的 “WINCHESTER CATHEDRAL” 字样使用高对比度的衬线字体，字距宽松，模仿大教堂石刻铭文或 19 世纪古籍封面的优雅美感。这种字体兼具权威感和文学气质。</span></li>
+<li><span class="t-en">AR Logo:<br/>The “AR” symbol in the upper-left corner was hand-drawn in Procreate, maintaining system icon recognizability while retaining subtle brush strokes reinforcing the project’s concept of integrating technology with artisanal touch.</span><span class="t-zh">AR 标志：<br/>左上角的 “AR” 符号是在 Procreate 里手绘的，既保持了系统图标的辨识度，又保留了细微的笔触，强化了项目把技术和手工质感结合起来的理念。</span></li>
+<li><span class="t-en">Overall Atmosphere:<br/>The black-and-white monochrome palette evokes a sense of historical weight, resembling a sketchbook drawing. The contrast between the silhouette of a withered tree and Gothic tracery details metaphorizes the overlay of past and present a visual analogy for the AR narrative in this project.</span><span class="t-zh">整体氛围：<br/>黑白单色的配色唤起一种历史的厚重感，像速写本上的一幅素描。枯树的剪影和哥特式窗花格细节之间的对比，隐喻着过去和现在的叠加，是这个项目中 AR 叙事的一种视觉类比。</span></li>
 </ul>
-<p>This icon not only ensures clear visual recognition at small sizes but also serves as a condensed symbol, conveying the project’s core concepts of memory, space, and enhanced storytelling.</p>
-<h3>List of Tools Used</h3>
-<figure><table><thead><tr><th><strong>Tool</strong></th><th><strong>Purpose</strong></th></tr></thead><tbody><tr><td>Unity</td><td>Main development platform (AR Foundation + ARKit)</td></tr><tr><td>Procreate</td><td>Hand-drawn animations and visual effects</td></tr><tr><td>Blender</td><td>3D modeling of window frame and sculpture</td></tr><tr><td>Audacity</td><td>Sound editing and layering</td></tr><tr><td>iPhone + ARKit</td><td>Device testing and screen capture</td></tr><tr><td>Vuforia (Planned)</td><td>Area Targets and spatial mapping</td></tr></tbody></table></figure>
+<p><span class="t-en">This icon not only ensures clear visual recognition at small sizes but also serves as a condensed symbol, conveying the project’s core concepts of memory, space, and enhanced storytelling.</span><span class="t-zh">这个图标不仅保证了在小尺寸下也能清楚辨认，也是一个凝练的符号，传达出项目关于记忆、空间和增强叙事的核心理念。</span></p>
+<h3><span class="t-en">List of Tools Used</span><span class="t-zh">使用的工具清单</span></h3>
+<figure><table><thead><tr><th><span class="t-en"><strong>Tool</strong></span><span class="t-zh"><strong>工具</strong></span></th><th><span class="t-en"><strong>Purpose</strong></span><span class="t-zh"><strong>用途</strong></span></th></tr></thead><tbody><tr><td><span class="t-en">Unity</span><span class="t-zh">Unity</span></td><td><span class="t-en">Main development platform (AR Foundation + ARKit)</span><span class="t-zh">主要开发平台（AR Foundation + ARKit）</span></td></tr><tr><td><span class="t-en">Procreate</span><span class="t-zh">Procreate</span></td><td><span class="t-en">Hand-drawn animations and visual effects</span><span class="t-zh">手绘动画和视觉效果</span></td></tr><tr><td><span class="t-en">Blender</span><span class="t-zh">Blender</span></td><td><span class="t-en">3D modeling of window frame and sculpture</span><span class="t-zh">窗框和雕塑的 3D 建模</span></td></tr><tr><td><span class="t-en">Audacity</span><span class="t-zh">Audacity</span></td><td><span class="t-en">Sound editing and layering</span><span class="t-zh">声音剪辑和叠加</span></td></tr><tr><td><span class="t-en">iPhone + ARKit</span><span class="t-zh">iPhone + ARKit</span></td><td><span class="t-en">Device testing and screen capture</span><span class="t-zh">设备测试和录屏</span></td></tr><tr><td><span class="t-en">Vuforia (Planned)</span><span class="t-zh">Vuforia（计划中）</span></td><td><span class="t-en">Area Targets and spatial mapping</span><span class="t-zh">Area Targets 和空间映射</span></td></tr></tbody></table></figure>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="lesson-review-learning-journal.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Lesson review &amp; learning journal</span></a><a class="post-nav__item post-nav__item--next" href="coding-with-ai.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Coding with AI</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="lesson-review-learning-journal.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Lesson review &amp; learning journal</span><span class="t-zh">课程回顾与学习日志</span></span></a><a class="post-nav__item post-nav__item--next" href="coding-with-ai.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Coding with AI</span><span class="t-zh">用 AI 写代码</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

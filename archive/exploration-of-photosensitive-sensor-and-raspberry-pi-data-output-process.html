@@ -39,52 +39,52 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/atm/lj"><span class="t-en">year 1 · algorithmic thinking &amp; methods · learning journals</span><span class="t-zh">一年级 · 算法思维与方法 · 学习日志</span></a></p>
-      <h1 class="post__title">Exploration of Photosensitive Sensor and Raspberry Pi Data Output Process</h1>
+      <h1 class="post__title"><span class="t-en">Exploration of Photosensitive Sensor and Raspberry Pi Data Output Process</span><span class="t-zh">探索光敏传感器与树莓派的数据输出流程</span></h1>
       <p class="post__meta"><span class="t-en">13 may 2025</span><span class="t-zh">2025 年 5 月 13 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>In this phase of exploration, our goal is to connect a photosensitive sensor to read ambient light intensity in real time and output precise numerical data on a Raspberry Pi, which will be used to control the interaction logic in our project.</p>
+<p><span class="t-en">In this phase of exploration, our goal is to connect a photosensitive sensor to read ambient light intensity in real time and output precise numerical data on a Raspberry Pi, which will be used to control the interaction logic in our project.</span><span class="t-zh">这一阶段探索的目标，是接上一个光敏传感器实时读取环境光强，并在树莓派上输出精确的数值，用来控制我们项目里的交互逻辑。</span></p>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/236_1748224889.mp4"></video></figure>
-<h3>Initial Attempts and Issues</h3>
-<p>Initially, we directly connected the sensor to the Raspberry Pi’s GPIO interface, but quickly identified a critical problem: the Grove Light Sensor is an analog output device, while the Raspberry Pi’s GPIO pins do not support analog input. As a result, we could only use simple digital logic to judge states like “bright” or “dark,” failing to capture continuous light intensity values. This non-standard and imprecise judgment method couldn’t meet our requirements for interactive control.</p>
-<h3>Solution Approach 1: Introducing STM32 as an ADC Module</h3>
-<p>To address the analog signal reading issue, we attempted to introduce the STM32F030F4P6 chip as an external ADC (Analog-to-Digital Converter), converting the photosensitive sensor’s analog signals to digital signals and sending them to the Raspberry Pi via serial communication.</p>
+<h3><span class="t-en">Initial Attempts and Issues</span><span class="t-zh">最初的尝试和遇到的问题</span></h3>
+<p><span class="t-en">Initially, we directly connected the sensor to the Raspberry Pi’s GPIO interface, but quickly identified a critical problem: the Grove Light Sensor is an analog output device, while the Raspberry Pi’s GPIO pins do not support analog input. As a result, we could only use simple digital logic to judge states like “bright” or “dark,” failing to capture continuous light intensity values. This non-standard and imprecise judgment method couldn’t meet our requirements for interactive control.</span><span class="t-zh">一开始，我们把传感器直接接到树莓派的 GPIO 接口上，但很快发现了一个关键问题：Grove 光线传感器是模拟输出设备，而树莓派的 GPIO 引脚不支持模拟输入。结果我们只能用简单的数字逻辑判断 “亮” 或 “暗” 这样的状态，拿不到连续的光强数值。这种不规范、不精确的判断方式满足不了我们对交互控制的要求。</span></p>
+<h3><span class="t-en">Solution Approach 1: Introducing STM32 as an ADC Module</span><span class="t-zh">解决方案一：引入 STM32 作为 ADC 模块</span></h3>
+<p><span class="t-en">To address the analog signal reading issue, we attempted to introduce the STM32F030F4P6 chip as an external ADC (Analog-to-Digital Converter), converting the photosensitive sensor’s analog signals to digital signals and sending them to the Raspberry Pi via serial communication.</span><span class="t-zh">为了解决读取模拟信号的问题，我们尝试引入 STM32F030F4P6 芯片作为外置 ADC（模数转换器），把光敏传感器的模拟信号转换成数字信号，再通过串口通信发给树莓派。</span></p>
 <figure><img alt="" height="358" loading="lazy" src="../assets/archive/2025/05/image-58.png" width="864"/></figure>
-<p>Although the STM32 offers the required ADC functionality, our practice revealed:</p>
+<p><span class="t-en">Although the STM32 offers the required ADC functionality, our practice revealed:</span><span class="t-zh">STM32 虽然具备所需的 ADC 功能，但实践下来我们发现：</span></p>
 <ul>
-<li>The chip requires specialized programming tools for firmware flashing.</li>
-<li>Writing compatible firmware programs exceeded our current knowledge scope.</li>
-<li>The overall debugging process was complex, prone to unstable communication issues.</li>
+<li><span class="t-en">The chip requires specialized programming tools for firmware flashing.</span><span class="t-zh">这块芯片需要专门的编程工具来烧录固件。</span></li>
+<li><span class="t-en">Writing compatible firmware programs exceeded our current knowledge scope.</span><span class="t-zh">编写兼容的固件程序超出了我们目前的知识范围。</span></li>
+<li><span class="t-en">The overall debugging process was complex, prone to unstable communication issues.</span><span class="t-zh">整个调试过程很复杂，容易出现通信不稳定的问题。</span></li>
 </ul>
-<p>After evaluation, we decided to abandon this approach.</p>
-<h3>Solution Approach 2: Using Arduino + Grove Base Shield</h3>
+<p><span class="t-en">After evaluation, we decided to abandon this approach.</span><span class="t-zh">评估之后，我们决定放弃这个方案。</span></p>
+<h3><span class="t-en">Solution Approach 2: Using Arduino + Grove Base Shield</span><span class="t-zh">解决方案二：使用 Arduino + Grove Base Shield</span></h3>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/237_1748224889.mp4"></video></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/235_1748224889.mp4"></video></figure>
-<p>We shifted to a more reliable approach:</p>
+<p><span class="t-en">We shifted to a more reliable approach:</span><span class="t-zh">我们改用了一个更可靠的方案：</span></p>
 <ul>
-<li>Employed Arduino as an intermediary hardware, connecting the photosensitive sensor to its analog input pins.</li>
-<li>Wrote simple code in Arduino to read analog values in real time.</li>
-<li>Used the Grove Base Shield v2.1 for convenient sensor connection.</li>
-<li>Finally, linked Arduino to Raspberry Pi via USB serial port, and read precise light intensity data on Pi through serial communication.</li>
+<li><span class="t-en">Employed Arduino as an intermediary hardware, connecting the photosensitive sensor to its analog input pins.</span><span class="t-zh">用 Arduino 作为中间硬件，把光敏传感器接到它的模拟输入引脚上。</span></li>
+<li><span class="t-en">Wrote simple code in Arduino to read analog values in real time.</span><span class="t-zh">在 Arduino 里写了简单的代码，实时读取模拟值。</span></li>
+<li><span class="t-en">Used the Grove Base Shield v2.1 for convenient sensor connection.</span><span class="t-zh">用 Grove Base Shield v2.1 方便地连接传感器。</span></li>
+<li><span class="t-en">Finally, linked Arduino to Raspberry Pi via USB serial port, and read precise light intensity data on Pi through serial communication.</span><span class="t-zh">最后通过 USB 串口把 Arduino 和树莓派连起来，在树莓派上通过串口通信读取精确的光强数据。</span></li>
 </ul>
 <figure><img alt="" height="379" loading="lazy" src="../assets/archive/2025/05/image-59-1024x379.png" width="1024"/></figure>
-<p>This solution avoids the technical barrier of STM32 programming while ensuring continuous and accurate sensor data.</p>
+<p><span class="t-en">This solution avoids the technical barrier of STM32 programming while ensuring continuous and accurate sensor data.</span><span class="t-zh">这个方案绕开了 STM32 编程的技术门槛，同时保证了传感器数据的连续和准确。</span></p>
 <figure><img alt="" height="302" loading="lazy" src="../assets/archive/2025/05/image-60.png" width="540"/></figure>
-<h3>What I gained</h3>
+<h3><span class="t-en">What I gained</span><span class="t-zh">我的收获</span></h3>
 <ul>
-<li>Further understood the functional differences between Raspberry Pi and Arduino: Pi excels in computing and logical processing, while Arduino is suitable for analog signal reading and real-time control.</li>
-<li>Mastered the method of data transmission between the two via serial communication.</li>
-<li>Learned to evaluate multiple technical solutions and make trade-offs based on practical capabilities and project requirements.</li>
-<li>Realized that hardware system integration is not just about circuit connection, but also requires rational module division and data flow design.</li>
+<li><span class="t-en">Further understood the functional differences between Raspberry Pi and Arduino: Pi excels in computing and logical processing, while Arduino is suitable for analog signal reading and real-time control.</span><span class="t-zh">进一步理解了树莓派和 Arduino 的功能差异：树莓派擅长计算和逻辑处理，Arduino 适合读取模拟信号和实时控制。</span></li>
+<li><span class="t-en">Mastered the method of data transmission between the two via serial communication.</span><span class="t-zh">掌握了两者之间通过串口通信传输数据的方法。</span></li>
+<li><span class="t-en">Learned to evaluate multiple technical solutions and make trade-offs based on practical capabilities and project requirements.</span><span class="t-zh">学会了评估多种技术方案，并根据实际能力和项目需求做取舍。</span></li>
+<li><span class="t-en">Realized that hardware system integration is not just about circuit connection, but also requires rational module division and data flow design.</span><span class="t-zh">意识到硬件系统集成不只是连电路，还需要合理地划分模块、设计数据流。</span></li>
 </ul>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="reconstructing-the-past-with-ar.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Reconstructing the Past with AR</span></a><a class="post-nav__item post-nav__item--next" href="coding-with-copilot-generative-collaborative-creation-of-an-emoji-mini-game.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Coding with Copilot: Generative Collaborative Creation of an Emoji Mini-Game</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="reconstructing-the-past-with-ar.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Reconstructing the Past with AR</span><span class="t-zh">用 AR 重建过去</span></span></a><a class="post-nav__item post-nav__item--next" href="coding-with-copilot-generative-collaborative-creation-of-an-emoji-mini-game.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Coding with Copilot: Generative Collaborative Creation of an Emoji Mini-Game</span><span class="t-zh">和 Copilot 一起写代码：生成式协作创作一个表情小游戏</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

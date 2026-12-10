@@ -39,32 +39,32 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/cc2"><span class="t-en">year 2 · creative computing ii: applied programming</span><span class="t-zh">二年级 · 创意计算 II：应用编程</span></a></p>
-      <h1 class="post__title">Week 4 reflection</h1>
+      <h1 class="post__title"><span class="t-en">Week 4 reflection</span><span class="t-zh">第 4 周反思</span></h1>
       <p class="post__meta"><span class="t-en">10 jan 2026</span><span class="t-zh">2026 年 1 月 10 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h3>Memory Management and Hardware Abstraction</h3>
+<h3><span class="t-en">Memory Management and Hardware Abstraction</span><span class="t-zh">内存管理与硬件抽象</span></h3>
 <ol>
-<li>Project Overview and Technical Evolution In Week 4, the focus shifted from basic hardware connectivity to the management of memory and data structures in C++. I refactored an LED sequence for the XIAO ESP32-S3, moving away from manual pin declarations toward a pointer-based architecture. This involved three distinct steps of hardware and software iteration.</li>
-<li>Technical Implementation Steps</li>
+<li><span class="t-en">Project Overview and Technical Evolution In Week 4, the focus shifted from basic hardware connectivity to the management of memory and data structures in C++. I refactored an LED sequence for the XIAO ESP32-S3, moving away from manual pin declarations toward a pointer-based architecture. This involved three distinct steps of hardware and software iteration.</span><span class="t-zh">项目概况与技术演进：第 4 周的重点从基础的硬件连接转向了 C++ 里的内存和数据结构管理。我为 XIAO ESP32-S3 重构了一段 LED 序列代码，不再手动逐个声明引脚，而是改用基于指针的结构。整个过程分成三个独立的软硬件迭代步骤。</span></li>
+<li><span class="t-en">Technical Implementation Steps</span><span class="t-zh">技术实现步骤</span></li>
 </ol>
-<p>Step 1: Hardware Expansion I modified the circuit by adding a Yellow LED connected to pin D5 with a 1000 ohm resistor. This required updating the JSON diagram with a new LED component and resistor, and creating new connections to the ground junction. This physical expansion set the stage for more complex code management.</p>
-<p>Step 2: Setup Refactoring with Pointers I refactored the setup function by creating two arrays: one for the LED pins (D2, D3, D4, D5) and one for their corresponding colour names. Instead of calling pinMode multiple times, I used a pointer to iterate through the pins array. By using pointer arithmetic, I was able to set each pin as an output in a single loop, which makes the code much cleaner and easier to scale.</p>
-<p>Step 3: Loop Refactoring and Pointer Arithmetic The final step involved refactoring the loop function to remove manual digitalWrite calls for each LED. I used a pointer and a for loop to iterate through all four LEDs. Within the loop, the program prints the color name and uses pointer arithmetic (such as *(pinPtr + i)) to turn the corresponding LED on and off with a 500ms delay.</p>
+<p><span class="t-en">Step 1: Hardware Expansion I modified the circuit by adding a Yellow LED connected to pin D5 with a 1000 ohm resistor. This required updating the JSON diagram with a new LED component and resistor, and creating new connections to the ground junction. This physical expansion set the stage for more complex code management.</span><span class="t-zh">第一步：扩展硬件。我修改了电路，加了一颗黄色 LED，接在 D5 引脚上，串一个 1000 欧的电阻。这需要在 JSON 电路图里加上新的 LED 和电阻元件，并新建到接地节点的连线。这次实体上的扩展，为后面更复杂的代码管理打下了基础。</span></p>
+<p><span class="t-en">Step 2: Setup Refactoring with Pointers I refactored the setup function by creating two arrays: one for the LED pins (D2, D3, D4, D5) and one for their corresponding colour names. Instead of calling pinMode multiple times, I used a pointer to iterate through the pins array. By using pointer arithmetic, I was able to set each pin as an output in a single loop, which makes the code much cleaner and easier to scale.</span><span class="t-zh">第二步：用指针重构 setup。我在 setup 函数里建了两个数组：一个存 LED 引脚（D2、D3、D4、D5），一个存对应的颜色名称。我不再多次调用 pinMode，而是用一个指针遍历引脚数组。借助指针运算，一个循环就能把每个引脚设为输出，代码干净得多，也更容易扩展。</span></p>
+<p><span class="t-en">Step 3: Loop Refactoring and Pointer Arithmetic The final step involved refactoring the loop function to remove manual digitalWrite calls for each LED. I used a pointer and a for loop to iterate through all four LEDs. Within the loop, the program prints the color name and uses pointer arithmetic (such as *(pinPtr + i)) to turn the corresponding LED on and off with a 500ms delay.</span><span class="t-zh">第三步：重构 loop 并使用指针运算。最后一步是重构 loop 函数，去掉对每颗 LED 单独调用的 digitalWrite。我用一个指针加 for 循环遍历全部四颗 LED。在循环里，程序会打印颜色名称，并用指针运算（比如 *(pinPtr + i)）以 500ms 的间隔点亮、熄灭对应的 LED。</span></p>
 <ol>
-<li>Key Learning: Scalability and Abstraction This project demonstrated how pointers allow for hardware abstraction. By separating the physical pin data from the execution logic, the system becomes much more flexible. If more LEDs are added in the future, the core logic in the setup and loop functions will not need to be changed; only the initial arrays need to be updated. This approach marks a transition toward more professional embedded systems programming.</li>
+<li><span class="t-en">Key Learning: Scalability and Abstraction This project demonstrated how pointers allow for hardware abstraction. By separating the physical pin data from the execution logic, the system becomes much more flexible. If more LEDs are added in the future, the core logic in the setup and loop functions will not need to be changed; only the initial arrays need to be updated. This approach marks a transition toward more professional embedded systems programming.</span><span class="t-zh">主要收获：可扩展性与抽象。这个项目展示了指针怎样实现硬件抽象。把实体引脚数据和执行逻辑分开之后，系统变得灵活得多。以后再加 LED，setup 和 loop 里的核心逻辑都不用改，只需要更新最开始的数组。这种做法标志着我开始转向更专业的嵌入式系统编程。</span></li>
 </ol>
 <figure><img alt="" height="739" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-10-at-16.25.14-1024x739.png" width="1024"/></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2026/01/Screen-Recording-2026-01-10-at-16.24.23.mov"></video></figure>
-<p><strong>Wokwi Simulation:</strong> <a href="https://wokwi.com/projects/452749957254217729" rel="noopener" target="_blank">https://wokwi.com/projects/452749957254217729</a></p>
+<p><span class="t-en"><strong>Wokwi Simulation:</strong> <a href="https://wokwi.com/projects/452749957254217729" rel="noopener" target="_blank">https://wokwi.com/projects/452749957254217729</a></span><span class="t-zh"><strong>Wokwi 仿真：</strong><a href="https://wokwi.com/projects/452749957254217729" rel="noopener" target="_blank">https://wokwi.com/projects/452749957254217729</a></span></p>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="week-3-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Week 3 reflection</span></a><a class="post-nav__item post-nav__item--next" href="week-5-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Week 5 reflection</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="week-3-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Week 3 reflection</span><span class="t-zh">第 3 周反思</span></span></a><a class="post-nav__item post-nav__item--next" href="week-5-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Week 5 reflection</span><span class="t-zh">第 5 周反思</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

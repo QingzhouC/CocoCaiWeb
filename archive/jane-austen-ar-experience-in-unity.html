@@ -39,56 +39,56 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/atm/lj"><span class="t-en">year 1 · algorithmic thinking &amp; methods · learning journals</span><span class="t-zh">一年级 · 算法思维与方法 · 学习日志</span></a></p>
-      <h1 class="post__title">Jane Austen AR Experience in Unity</h1>
+      <h1 class="post__title"><span class="t-en">Jane Austen AR Experience in Unity</span><span class="t-zh">在 Unity 中制作简·奥斯汀 AR 体验</span></h1>
       <p class="post__meta"><span class="t-en">25 apr 2025</span><span class="t-zh">2025 年 4 月 25 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>At this stage, I started developing an iOS augmented reality experience based on Unity and AR Foundation, themed around the writer Jane Austen. As part of my Winchester Cathedral AR project, this initiative aims to enable audiences to meet historical figures in AR, thereby fostering a stronger emotional connection.</p>
-<h3>Functional Objectives</h3>
-<p>The core features I aim to implement include:</p>
+<p><span class="t-en">At this stage, I started developing an iOS augmented reality experience based on Unity and AR Foundation, themed around the writer Jane Austen. As part of my Winchester Cathedral AR project, this initiative aims to enable audiences to meet historical figures in AR, thereby fostering a stronger emotional connection.</span><span class="t-zh">在这个阶段，我开始基于 Unity 和 AR Foundation 开发一个以作家简·奥斯汀为主题的 iOS 增强现实体验。作为我温彻斯特大教堂 AR 项目的一部分，它的目标是让观众在 AR 里 “遇见” 历史人物，从而建立更强的情感联系。</span></p>
+<h3><span class="t-en">Functional Objectives</span><span class="t-zh">功能目标</span></h3>
+<p><span class="t-en">The core features I aim to implement include:</span><span class="t-zh">我想实现的核心功能包括：</span></p>
 <ol>
-<li>Auto-playing an introductory voiceover upon launch;</li>
-<li>Sequentially playing Jane Austen’s representative quotes when her model is clicked;</li>
-<li>Ensuring the 3D model appears stably in front of users in AR environments, enabling voice interaction.</li>
+<li><span class="t-en">Auto-playing an introductory voiceover upon launch;</span><span class="t-zh">启动时自动播放一段介绍旁白；</span></li>
+<li><span class="t-en">Sequentially playing Jane Austen’s representative quotes when her model is clicked;</span><span class="t-zh">点击简·奥斯汀的模型时，依次播放她的代表性语录；</span></li>
+<li><span class="t-en">Ensuring the 3D model appears stably in front of users in AR environments, enabling voice interaction.</span><span class="t-zh">确保 3D 模型在 AR 环境中稳定地出现在用户面前，实现语音互动。</span></li>
 </ol>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/05/234_1748223927.mp4"></video></figure>
-<h3>Technical Implementation</h3>
+<h3><span class="t-en">Technical Implementation</span><span class="t-zh">技术实现</span></h3>
 <ul>
-<li>Used Unity 2022 and AR Foundation plugin, configured with ARKit to set up the AR scene;</li>
-<li>Added AR Session and AR Session Origin to the XR Origin, ensuring the main camera is enabled;</li>
-<li>Imported Jane Austen’s 3D model into the scene, attached Animator and Audio Source components;</li>
-<li>Wrote C# scripts to control the welcome voiceover at startup and trigger quote playback via click events;</li>
-<li>Fine-tuned the model’s position, scaling, and anchoring logic for consistent performance across devices.</li>
+<li><span class="t-en">Used Unity 2022 and AR Foundation plugin, configured with ARKit to set up the AR scene;</span><span class="t-zh">用 Unity 2022 和 AR Foundation 插件，配合 ARKit 搭建 AR 场景；</span></li>
+<li><span class="t-en">Added AR Session and AR Session Origin to the XR Origin, ensuring the main camera is enabled;</span><span class="t-zh">在 XR Origin 中加入 AR Session 和 AR Session Origin，确保主摄像机已启用；</span></li>
+<li><span class="t-en">Imported Jane Austen’s 3D model into the scene, attached Animator and Audio Source components;</span><span class="t-zh">把简·奥斯汀的 3D 模型导入场景，挂上 Animator 和 Audio Source 组件；</span></li>
+<li><span class="t-en">Wrote C# scripts to control the welcome voiceover at startup and trigger quote playback via click events;</span><span class="t-zh">编写 C# 脚本，控制启动时的欢迎旁白，并通过点击事件触发语录播放；</span></li>
+<li><span class="t-en">Fine-tuned the model’s position, scaling, and anchoring logic for consistent performance across devices.</span><span class="t-zh">微调模型的位置、缩放和锚定逻辑，让它在不同设备上表现一致。</span></li>
 </ul>
-<h3>Issues and Debugging</h3>
-<p>During development, I encountered two key problems:</p>
+<h3><span class="t-en">Issues and Debugging</span><span class="t-zh">问题与调试</span></h3>
+<p><span class="t-en">During development, I encountered two key problems:</span><span class="t-zh">开发过程中，我遇到了两个关键问题：</span></p>
 <ol>
-<li>Camera Failure to Open</li>
+<li><span class="t-en">Camera Failure to Open</span><span class="t-zh">摄像头无法打开</span></li>
 </ol>
 <ul>
-<li>Problem：ARKit initially failed to enable camera access properly. Although I’d correctly filled in the Camera Usage Description in Player Settings &gt; iOS &gt; Other Settings, the camera couldn’t activate on iOS devices, causing the AR view to remain black. Initial suspicions included unrecognized permissions, uninitialized AR Session, or plugin version compatibility issues.</li>
+<li><span class="t-en">Problem：ARKit initially failed to enable camera access properly. Although I’d correctly filled in the Camera Usage Description in Player Settings &gt; iOS &gt; Other Settings, the camera couldn’t activate on iOS devices, causing the AR view to remain black. Initial suspicions included unrecognized permissions, uninitialized AR Session, or plugin version compatibility issues.</span><span class="t-zh">问题：一开始 ARKit 没能正常获得摄像头权限。虽然我已经在 Player Settings &gt; iOS &gt; Other Settings 里正确填写了 Camera Usage Description，但摄像头在 iOS 设备上就是启动不了，AR 画面一直是黑的。我最初怀疑的原因包括权限没被识别、AR Session 没有初始化，或者插件版本不兼容。</span></li>
 </ul>
-<p>2. Audio Not Playing</p>
+<p><span class="t-en">2. Audio Not Playing</span><span class="t-zh">2. 音频不播放</span></p>
 <ol></ol>
 <ul>
-<li>Problem：The Audio Source component in Unity failed to load audio assets correctly, and the model’s playback logic wasn’t activated.</li>
-<li>Solutions：<br/>◦ Confirmed audio files were properly imported into Project Assets and paths were correctly referenced in Audio Source.<br/>◦ Added delay mechanisms (using Invoke() or Coroutine) to the script to ensure audio triggered after scene initialization.<br/>◦ Debugged with Debug.Log() to track script flow, confirming click events and audio callbacks bound correctly. Now the model plays welcome voiceover on startup and quotes sequentially on click, with smooth audio and script operation.</li>
+<li><span class="t-en">Problem：The Audio Source component in Unity failed to load audio assets correctly, and the model’s playback logic wasn’t activated.</span><span class="t-zh">问题：Unity 里的 Audio Source 组件没能正确加载音频资源，模型的播放逻辑也没有被触发。</span></li>
+<li><span class="t-en">Solutions：<br/>◦ Confirmed audio files were properly imported into Project Assets and paths were correctly referenced in Audio Source.<br/>◦ Added delay mechanisms (using Invoke() or Coroutine) to the script to ensure audio triggered after scene initialization.<br/>◦ Debugged with Debug.Log() to track script flow, confirming click events and audio callbacks bound correctly. Now the model plays welcome voiceover on startup and quotes sequentially on click, with smooth audio and script operation.</span><span class="t-zh">解决方法：<br/>◦ 确认音频文件已经正确导入 Project Assets，并且在 Audio Source 里正确引用了路径。<br/>◦ 在脚本里加入延迟机制（用 Invoke() 或协程），确保音频在场景初始化之后才触发。<br/>◦ 用 Debug.Log() 跟踪脚本流程，确认点击事件和音频回调绑定正确。现在模型在启动时会播放欢迎旁白，点击时会依次播放语录，音频和脚本运行都很顺畅。</span></li>
 </ul>
 <figure><img alt="" height="494" loading="lazy" src="../assets/archive/2025/05/image-57.png" width="856"/></figure>
-<h3>What I gained</h3>
+<h3><span class="t-en">What I gained</span><span class="t-zh">我的收获</span></h3>
 <ul>
-<li>Got familiar with the basic construction process of AR Foundation and the permission configuration of ARKit.</li>
-<li>Learned to control the voice interaction behavior of 3D models through scripts in Unity.</li>
-<li>Understood that the key to realizing emotional narrative in augmented reality environments lies in the design of detailed interactions and trigger logic. For example, characters introduce themselves first, then converse with users helps create a sense of presence.</li>
+<li><span class="t-en">Got familiar with the basic construction process of AR Foundation and the permission configuration of ARKit.</span><span class="t-zh">熟悉了 AR Foundation 的基本搭建流程和 ARKit 的权限配置。</span></li>
+<li><span class="t-en">Learned to control the voice interaction behavior of 3D models through scripts in Unity.</span><span class="t-zh">学会了在 Unity 里通过脚本控制 3D 模型的语音交互行为。</span></li>
+<li><span class="t-en">Understood that the key to realizing emotional narrative in augmented reality environments lies in the design of detailed interactions and trigger logic. For example, characters introduce themselves first, then converse with users helps create a sense of presence.</span><span class="t-zh">明白了在增强现实环境中实现情感叙事的关键，在于细致的交互和触发逻辑设计。比如让角色先自我介绍，再和用户对话，有助于营造在场感。</span></li>
 </ul>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="week-11-reading.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Week 11 Reading</span></a><a class="post-nav__item post-nav__item--next" href="prototype-design.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Prototype Design</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="week-11-reading.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Week 11 Reading</span><span class="t-zh">第 11 周阅读</span></span></a><a class="post-nav__item post-nav__item--next" href="prototype-design.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Prototype Design</span><span class="t-zh">原型设计</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

@@ -39,50 +39,50 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/atm/lj"><span class="t-en">year 1 · algorithmic thinking &amp; methods · learning journals</span><span class="t-zh">一年级 · 算法思维与方法 · 学习日志</span></a></p>
-      <h1 class="post__title">Exploring Serial Communication Between Arduino and Processing for Temperature-Controlled Visuals</h1>
+      <h1 class="post__title"><span class="t-en">Exploring Serial Communication Between Arduino and Processing for Temperature-Controlled Visuals</span><span class="t-zh">探索 Arduino 与 Processing 的串口通信，用温度控制画面</span></h1>
       <p class="post__meta"><span class="t-en">21 may 2025</span><span class="t-zh">2025 年 5 月 21 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>This week, my focus is on establishing serial communication between Arduino and Processing to create a jellyfish animation that responds in real time to temperature. The goal is to make the jellyfish’s visual behavior such as swimming speed and colour react to real-time data detected by a DS18B20 digital temperature sensor.</p>
+<p><span class="t-en">This week, my focus is on establishing serial communication between Arduino and Processing to create a jellyfish animation that responds in real time to temperature. The goal is to make the jellyfish’s visual behavior such as swimming speed and colour react to real-time data detected by a DS18B20 digital temperature sensor.</span><span class="t-zh">这周我的重点是建立 Arduino 和 Processing 之间的串口通信，做一个会实时回应温度的水母动画。目标是让水母的游动速度和颜色这些视觉表现，对 DS18B20 数字温度传感器测到的实时数据做出反应。</span></p>
 <figure><img alt="" height="240" loading="lazy" src="../assets/archive/2025/05/image-24.png" width="366"/></figure>
-<p>I connected the DS18B20 temperature sensor to digital pin D2 of an Arduino UNO, and in accordance with the OneWire protocol, a 4.7kΩ pull-up resistor was connected in series on the data line. The sensor is powered by the Arduino’s 5V and GND pins, with the connection wires arranged on a breadboard, as shown in below.</p>
+<p><span class="t-en">I connected the DS18B20 temperature sensor to digital pin D2 of an Arduino UNO, and in accordance with the OneWire protocol, a 4.7kΩ pull-up resistor was connected in series on the data line. The sensor is powered by the Arduino’s 5V and GND pins, with the connection wires arranged on a breadboard, as shown in below.</span><span class="t-zh">我把 DS18B20 温度传感器接到 Arduino UNO 的数字引脚 D2 上，并按照 OneWire 协议在数据线上接了一个 4.7kΩ 的上拉电阻。传感器由 Arduino 的 5V 和 GND 引脚供电，连线都排在面包板上，如下图所示。</span></p>
 <figure><img alt="" height="300" loading="lazy" src="../assets/archive/2025/05/image-26.png" width="534"/></figure>
-<p>In Processing, I wrote a program to achieve the following functions:</p>
+<p><span class="t-en">In Processing, I wrote a program to achieve the following functions:</span><span class="t-zh">在 Processing 里，我写了一个程序来实现下面这些功能：</span></p>
 <ul>
-<li>Monitor serial data sent by Arduino</li>
-<li>Map temperature values to control:</li>
-<li>The up-down floating speed of the jellyfish</li>
-<li>The jellyfish’s colour (graduating from cool blue to high-temperature red)</li>
-<li>A real-time temperature bar displayed on the left</li>
+<li><span class="t-en">Monitor serial data sent by Arduino</span><span class="t-zh">监听 Arduino 发来的串口数据</span></li>
+<li><span class="t-en">Map temperature values to control:</span><span class="t-zh">把温度值映射到以下控制上：</span></li>
+<li><span class="t-en">The up-down floating speed of the jellyfish</span><span class="t-zh">水母上下浮动的速度</span></li>
+<li><span class="t-en">The jellyfish’s colour (graduating from cool blue to high-temperature red)</span><span class="t-zh">水母的颜色（从冷蓝色渐变到高温的红色）</span></li>
+<li><span class="t-en">A real-time temperature bar displayed on the left</span><span class="t-zh">左侧显示一条实时温度条</span></li>
 </ul>
-<p>But I encountered a key issue: Processing isn’t responding at all. To troubleshoot, I’ve done the following debugging:</p>
+<p><span class="t-en">But I encountered a key issue: Processing isn’t responding at all. To troubleshoot, I’ve done the following debugging:</span><span class="t-zh">但我遇到了一个关键问题：Processing 完全没有反应。为了排查，我做了下面这些调试：</span></p>
 <ul>
-<li>Used Serial.list() to check the current serial port list and confirm the correct port is selected</li>
-<li>Closed Arduino’s serial monitor to prevent port occupation</li>
-<li>Temporarily replaced Arduino’s output with simple strings like “Hello” to ensure Processing can receive basic data at least</li>
+<li><span class="t-en">Used Serial.list() to check the current serial port list and confirm the correct port is selected</span><span class="t-zh">用 Serial.list() 查看当前的串口列表，确认选对了端口</span></li>
+<li><span class="t-en">Closed Arduino’s serial monitor to prevent port occupation</span><span class="t-zh">关闭 Arduino 的串口监视器，避免端口被占用</span></li>
+<li><span class="t-en">Temporarily replaced Arduino’s output with simple strings like “Hello” to ensure Processing can receive basic data at least</span><span class="t-zh">暂时把 Arduino 的输出换成 “Hello” 这样的简单字符串，先确保 Processing 至少能收到基础数据</span></li>
 </ul>
-<p>This picture shows the expansion board structure I used for powering external components, which helps maintain stable connections and tidy wiring.</p>
+<p><span class="t-en">This picture shows the expansion board structure I used for powering external components, which helps maintain stable connections and tidy wiring.</span><span class="t-zh">这张图是我用来给外部元件供电的扩展板结构，它有助于保持连接稳定、走线整齐。</span></p>
 <figure><img alt="" height="458" loading="lazy" src="../assets/archive/2025/05/image-27.png" width="584"/></figure>
-<h3>What I Learned</h3>
+<h3><span class="t-en">What I Learned</span><span class="t-zh">我学到了什么</span></h3>
 <ul>
-<li>The serial port cannot be occupied by two programs simultaneously: The Arduino serial monitor and Processing cannot be opened at the same time, otherwise communication will fail.</li>
-<li>The serial port number is not fixed: The port number should be reconfirmed via Serial.list() each time the computer is restarted.</li>
-<li>It’s a good habit to debug with dummy data first: Printing fixed strings (like “Hello”) from the Arduino side can quickly identify whether the problem lies in the serial communication layer rather than the sensor.</li>
-<li>Visualizing abstract data (e.g., temperature → animation behavior) is an intuitive and interesting way of data interaction.</li>
+<li><span class="t-en">The serial port cannot be occupied by two programs simultaneously: The Arduino serial monitor and Processing cannot be opened at the same time, otherwise communication will fail.</span><span class="t-zh">串口不能同时被两个程序占用：Arduino 的串口监视器和 Processing 不能同时打开，否则通信会失败。</span></li>
+<li><span class="t-en">The serial port number is not fixed: The port number should be reconfirmed via Serial.list() each time the computer is restarted.</span><span class="t-zh">串口号不是固定的：每次重启电脑后，都应该用 Serial.list() 重新确认端口号。</span></li>
+<li><span class="t-en">It’s a good habit to debug with dummy data first: Printing fixed strings (like “Hello”) from the Arduino side can quickly identify whether the problem lies in the serial communication layer rather than the sensor.</span><span class="t-zh">先用假数据调试是个好习惯：从 Arduino 端打印固定的字符串（比如 “Hello”），可以很快判断问题是出在串口通信这一层，而不是传感器。</span></li>
+<li><span class="t-en">Visualizing abstract data (e.g., temperature → animation behavior) is an intuitive and interesting way of data interaction.</span><span class="t-zh">把抽象的数据可视化（比如温度 → 动画行为）是一种直观又有趣的数据交互方式。</span></li>
 </ul>
-<h3>Further development</h3>
+<h3><span class="t-en">Further development</span><span class="t-zh">后续开发</span></h3>
 <ul>
-<li>Experiment with adding multiple jellyfish or floating bubbles to enhance overall immersion.</li>
-<li>Explore mapping temperature data to the acoustic dimension, e.g., controlling pitch or intensity so users can perceive temperature changes audibly.</li>
+<li><span class="t-en">Experiment with adding multiple jellyfish or floating bubbles to enhance overall immersion.</span><span class="t-zh">尝试加入多只水母或漂浮的气泡，增强整体的沉浸感。</span></li>
+<li><span class="t-en">Explore mapping temperature data to the acoustic dimension, e.g., controlling pitch or intensity so users can perceive temperature changes audibly.</span><span class="t-zh">探索把温度数据映射到声音上，比如控制音高或强度，让用户能 “听到” 温度的变化。</span></li>
 </ul>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="final-reflection-winchester-cathedral-ar-project.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Final Reflection: Winchester Cathedral AR Project</span></a><a class="post-nav__item post-nav__item--next" href="interactive-installation-at-tate-modern.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Interactive Installation at Tate Modern</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="final-reflection-winchester-cathedral-ar-project.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Final Reflection: Winchester Cathedral AR Project</span><span class="t-zh">最终反思：温彻斯特大教堂 AR 项目</span></span></a><a class="post-nav__item post-nav__item--next" href="interactive-installation-at-tate-modern.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Interactive Installation at Tate Modern</span><span class="t-zh">泰特现代美术馆的互动装置</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

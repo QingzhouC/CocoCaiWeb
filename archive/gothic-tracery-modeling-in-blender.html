@@ -39,38 +39,38 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/atm/lj"><span class="t-en">year 1 · algorithmic thinking &amp; methods · learning journals</span><span class="t-zh">一年级 · 算法思维与方法 · 学习日志</span></a></p>
-      <h1 class="post__title">Gothic Tracery Modeling in Blender</h1>
+      <h1 class="post__title"><span class="t-en">Gothic Tracery Modeling in Blender</span><span class="t-zh">在 Blender 中制作哥特式窗花格模型</span></h1>
       <p class="post__meta"><span class="t-en">1 mar 2025</span><span class="t-zh">2025 年 3 月 1 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>This week, I followed the tutorial Gothic Tracery Tutorial – Part 1 (Modeling) to learn how to create Gothic window tracery in Blender. Although I haven’t completed the entire modeling process, I’ve finished importing the background image, using curve modeling, and applying some curve modifiers. This process has greatly helped me understand Blender’s curve modeling approach.</p>
+<p><span class="t-en">This week, I followed the tutorial Gothic Tracery Tutorial – Part 1 (Modeling) to learn how to create Gothic window tracery in Blender. Although I haven’t completed the entire modeling process, I’ve finished importing the background image, using curve modeling, and applying some curve modifiers. This process has greatly helped me understand Blender’s curve modeling approach.</span><span class="t-zh">这周我跟着 Gothic Tracery Tutorial – Part 1 (Modeling) 这个教程，学习在 Blender 里制作哥特式窗花格。虽然还没完成整个建模过程，但我已经完成了导入背景图、用曲线建模，以及应用一些曲线修改器。这个过程对我理解 Blender 的曲线建模方式很有帮助。</span></p>
 <figure>
 <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" src="https://www.youtube.com/embed/vXAYt2h_Tto?start=1&amp;feature=oembed"></iframe>
 </figure>
-<h3>Stage 1: Importing Images and Setting References</h3>
-<p>In Blender 2.8, I imported a line drawing of Gothic window tracery as a modeling reference and placed it in the front orthographic view. This seemingly simple operation helped me gain a clearer understanding of how to integrate 2D images with 3D modeling.</p>
+<h3><span class="t-en">Stage 1: Importing Images and Setting References</span><span class="t-zh">第一阶段：导入图片并设置参考</span></h3>
+<p><span class="t-en">In Blender 2.8, I imported a line drawing of Gothic window tracery as a modeling reference and placed it in the front orthographic view. This seemingly simple operation helped me gain a clearer understanding of how to integrate 2D images with 3D modeling.</span><span class="t-zh">在 Blender 2.8 里，我导入了一张哥特式窗花格的线稿作为建模参考，并把它放在正交前视图中。这个看似简单的操作，让我更清楚地理解了怎样把 2D 图像和 3D 建模结合起来。</span></p>
 <figure><img alt="" height="725" loading="lazy" src="../assets/archive/2025/05/tracery_design-1-1024x725.jpg" width="1024"/></figure>
-<h3>Stage 2: Drawing Bezier Curves</h3>
-<p>Using the Bezier curve tool, I traced the outline of the tracery along the image contours. By entering Edit Mode, I adjusted the position and tangent direction of each vertex, and set the curve to 2D to facilitate applying the Curve Modifier later. This part familiarized me with organic curve modeling without using polygons.</p>
+<h3><span class="t-en">Stage 2: Drawing Bezier Curves</span><span class="t-zh">第二阶段：绘制贝塞尔曲线</span></h3>
+<p><span class="t-en">Using the Bezier curve tool, I traced the outline of the tracery along the image contours. By entering Edit Mode, I adjusted the position and tangent direction of each vertex, and set the curve to 2D to facilitate applying the Curve Modifier later. This part familiarized me with organic curve modeling without using polygons.</span><span class="t-zh">我用贝塞尔曲线工具沿着图片的轮廓描出窗花格的外形。进入编辑模式后，我调整了每个顶点的位置和切线方向，并把曲线设为 2D，方便之后应用曲线修改器。这一部分让我熟悉了不用多边形、而用曲线做有机形态的建模方法。</span></p>
 <figure><img alt="" height="472" loading="lazy" src="../assets/archive/2025/05/image-55.png" width="904"/></figure>
-<p>An important lesson learned: the Resolution Preview U parameter of Bezier curves significantly affects subsequent deformation effects. Setting it to a higher value (e.g., 50) enhances detail precision, but it’s crucial to balance this against performance impacts.</p>
-<h3>Stage 3: Applying Curve Modifiers</h3>
-<p>After completing the initial cross-section modeling, I attempted to combine it with Bezier curves, using the Curve Modifier to make the window frame bend along the curve. Although this step was complex, by adjusting the Deformation Axis to the Y-axis, I successfully fitted the model to the contour of the Gothic arch.</p>
+<p><span class="t-en">An important lesson learned: the Resolution Preview U parameter of Bezier curves significantly affects subsequent deformation effects. Setting it to a higher value (e.g., 50) enhances detail precision, but it’s crucial to balance this against performance impacts.</span><span class="t-zh">一个重要的收获是：贝塞尔曲线的 Resolution Preview U 参数会明显影响后面的变形效果。把它设得高一些（比如 50）能提高细节精度，但一定要和性能上的影响做好平衡。</span></p>
+<h3><span class="t-en">Stage 3: Applying Curve Modifiers</span><span class="t-zh">第三阶段：应用曲线修改器</span></h3>
+<p><span class="t-en">After completing the initial cross-section modeling, I attempted to combine it with Bezier curves, using the Curve Modifier to make the window frame bend along the curve. Although this step was complex, by adjusting the Deformation Axis to the Y-axis, I successfully fitted the model to the contour of the Gothic arch.</span><span class="t-zh">完成最初的截面建模后，我尝试把它和贝塞尔曲线结合起来，用曲线修改器让窗框沿着曲线弯曲。这一步虽然复杂，但把变形轴调成 Y 轴后，我成功让模型贴合了哥特式尖拱的轮廓。</span></p>
 <figure><img alt="" height="472" loading="lazy" src="../assets/archive/2025/05/image-56.png" width="904"/></figure>
-<h3>What I gained</h3>
+<h3><span class="t-en">What I gained</span><span class="t-zh">我的收获</span></h3>
 <ul>
-<li>Have deeply mastered the editing techniques of Bezier curves, especially how to control the shape and connection of curves.</li>
-<li>Understood the difference between Object Mode and Edit Mode and their roles in the modeling process.</li>
-<li>Learned to use the Curve Modifier to deform linear objects into complex structures through paths, a function I had never tried before.</li>
+<li><span class="t-en">Have deeply mastered the editing techniques of Bezier curves, especially how to control the shape and connection of curves.</span><span class="t-zh">深入掌握了贝塞尔曲线的编辑技巧，尤其是怎样控制曲线的形状和连接。</span></li>
+<li><span class="t-en">Understood the difference between Object Mode and Edit Mode and their roles in the modeling process.</span><span class="t-zh">理解了物体模式和编辑模式的区别，以及它们在建模过程中的作用。</span></li>
+<li><span class="t-en">Learned to use the Curve Modifier to deform linear objects into complex structures through paths, a function I had never tried before.</span><span class="t-zh">学会了用曲线修改器让线性物体沿路径变形成复杂结构，这是我以前从来没试过的功能。</span></li>
 </ul>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="human-computer-interaction-for-digitally-mediated-environments-workshop.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Human Computer Interaction for Digitally Mediated Environments Workshop</span></a><a class="post-nav__item post-nav__item--next" href="analysis-of-the-ar-baby-shark-cultivation-experience.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Analysis of the AR Baby Shark Cultivation Experience</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="human-computer-interaction-for-digitally-mediated-environments-workshop.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Human Computer Interaction for Digitally Mediated Environments Workshop</span><span class="t-zh">数字媒介环境中的人机交互工作坊</span></span></a><a class="post-nav__item post-nav__item--next" href="analysis-of-the-ar-baby-shark-cultivation-experience.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Analysis of the AR Baby Shark Cultivation Experience</span><span class="t-zh">分析 AR 鲨鱼宝宝养成体验</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

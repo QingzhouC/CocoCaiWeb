@@ -39,37 +39,37 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/cc2"><span class="t-en">year 2 · creative computing ii: applied programming</span><span class="t-zh">二年级 · 创意计算 II：应用编程</span></a></p>
-      <h1 class="post__title">Week 3 reflection</h1>
+      <h1 class="post__title"><span class="t-en">Week 3 reflection</span><span class="t-zh">第 3 周反思</span></h1>
       <p class="post__meta"><span class="t-en">10 jan 2026</span><span class="t-zh">2026 年 1 月 10 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h3>Multi-Sensor Integration &amp; System Logic</h3>
-<p>In Week 3, I moved beyond single-purpose devices to build a Multi-Sensor Integrated System. Using an ESP32, I combined a DHT22 (Temperature/Humidity), an HC-SR04 (Ultrasonic Distance Sensor), an OLED Display, and LEDs. The goal was to create a cohesive system where different hardware components influence one another’s behaviour in real-time.</p>
-<h3><strong>Technical Challenges &amp; Solutions</strong></h3>
-<p>The primary challenge this week was managing timing and concurrency. Unlike simple LED blinking, sensors like the HC-SR04 and DHT22 require specific timing intervals.</p>
+<h3><span class="t-en">Multi-Sensor Integration &amp; System Logic</span><span class="t-zh">多传感器集成与系统逻辑</span></h3>
+<p><span class="t-en">In Week 3, I moved beyond single-purpose devices to build a Multi-Sensor Integrated System. Using an ESP32, I combined a DHT22 (Temperature/Humidity), an HC-SR04 (Ultrasonic Distance Sensor), an OLED Display, and LEDs. The goal was to create a cohesive system where different hardware components influence one another’s behaviour in real-time.</span><span class="t-zh">第 3 周，我不再只做单一用途的装置，而是搭了一个多传感器集成系统。我用 ESP32 把 DHT22（温湿度传感器）、HC-SR04（超声波测距传感器）、OLED 显示屏和几颗 LED 组合在一起。目标是做出一个完整的系统，让不同的硬件部件实时地相互影响。</span></p>
+<h3><span class="t-en"><strong>Technical Challenges &amp; Solutions</strong></span><span class="t-zh"><strong>技术难点与解决方法</strong></span></h3>
+<p><span class="t-en">The primary challenge this week was managing timing and concurrency. Unlike simple LED blinking, sensors like the HC-SR04 and DHT22 require specific timing intervals.</span><span class="t-zh">这周最主要的难点是处理时序和并发。和简单的 LED 闪烁不同，HC-SR04 和 DHT22 这类传感器需要特定的时间间隔。</span></p>
 <ul>
-<li><strong>The Problem:</strong> Using <code>delay()</code> to slow down the OLED display would interfere with the Ultrasonic sensor’s ability to trigger and receive pulses accurately.</li>
-<li><strong>The Solution:</strong> I shifted from using <code>delay()</code> to non-blocking timing logic using <code>millis()</code>. This allows the ESP32 to “multi-task” reading sensors at high speed while updating the OLED screen at a readable 200ms interval.</li>
+<li><span class="t-en"><strong>The Problem:</strong> Using <code>delay()</code> to slow down the OLED display would interfere with the Ultrasonic sensor’s ability to trigger and receive pulses accurately.</span><span class="t-zh"><strong>问题：</strong>用 <code>delay()</code> 放慢 OLED 的刷新，会干扰超声波传感器准确地发出和接收脉冲。</span></li>
+<li><span class="t-en"><strong>The Solution:</strong> I shifted from using <code>delay()</code> to non-blocking timing logic using <code>millis()</code>. This allows the ESP32 to “multi-task” reading sensors at high speed while updating the OLED screen at a readable 200ms interval.</span><span class="t-zh"><strong>解决方法：</strong>我不再用 <code>delay()</code>，改用基于 <code>millis()</code> 的非阻塞计时。这样 ESP32 就能 “多任务” 运行：高速读取传感器的同时，以便于阅读的 200ms 间隔刷新 OLED 屏幕。</span></li>
 </ul>
-<p>Another challenge was Data Presentation. Formatting data for a small OLED screen (128×64) required careful coordinate management. I learned to use the <code>Adafruit_SSD1306</code> library to create a clean UI that displays multiple sensor readings simultaneously without overlapping.</p>
-<h2><strong>Hardware Mapping &amp; Integration</strong></h2>
-<p>This week also deepened my understanding of communication protocols:</p>
+<p><span class="t-en">Another challenge was Data Presentation. Formatting data for a small OLED screen (128×64) required careful coordinate management. I learned to use the <code>Adafruit_SSD1306</code> library to create a clean UI that displays multiple sensor readings simultaneously without overlapping.</span><span class="t-zh">另一个难点是数据的呈现。要在 128×64 的小 OLED 屏上排好数据，需要仔细安排坐标。我学会了用 <code>Adafruit_SSD1306</code> 库做出一个干净的界面，同时显示多个传感器的读数而不互相重叠。</span></p>
+<h2><span class="t-en"><strong>Hardware Mapping &amp; Integration</strong></span><span class="t-zh"><strong>硬件连接与集成</strong></span></h2>
+<p><span class="t-en">This week also deepened my understanding of communication protocols:</span><span class="t-zh">这周我对通信协议的理解也更深了：</span></p>
 <ul>
-<li><strong>I2C Protocol:</strong> Used for the OLED display (SDA/SCL), allowing me to save GPIO pins.</li>
-<li><strong>Digital Trigger/Echo:</strong> Used for the Ultrasonic sensor, requiring precise microsecond pulses.</li>
+<li><span class="t-en"><strong>I2C Protocol:</strong> Used for the OLED display (SDA/SCL), allowing me to save GPIO pins.</span><span class="t-zh"><strong>I2C 协议：</strong>用于 OLED 显示屏（SDA/SCL），可以省下 GPIO 引脚。</span></li>
+<li><span class="t-en"><strong>Digital Trigger/Echo:</strong> Used for the Ultrasonic sensor, requiring precise microsecond pulses.</span><span class="t-zh"><strong>数字 Trigger/Echo：</strong>用于超声波传感器，需要精确到微秒的脉冲。</span></li>
 </ul>
-<h3>Link to Wokwi Simulation</h3>
-<p><strong>LED Blink:</strong> <a href="https://wokwi.com/projects/446369682152931329" rel="noopener" target="_blank">https://wokwi.com/projects/446369682152931329</a></p>
-<p><strong>LED Bar:</strong> <a href="https://wokwi.com/projects/446379065979698177" rel="noopener" target="_blank">https://wokwi.com/projects/446379065979698177</a></p>
-<p><strong>Sensor Logger:</strong> <a href="https://wokwi.com/projects/446480222680909825" rel="noopener" target="_blank">https://wokwi.com/projects/446480222680909825</a></p>
+<h3><span class="t-en">Link to Wokwi Simulation</span><span class="t-zh">Wokwi 仿真链接</span></h3>
+<p><span class="t-en"><strong>LED Blink:</strong> <a href="https://wokwi.com/projects/446369682152931329" rel="noopener" target="_blank">https://wokwi.com/projects/446369682152931329</a></span><span class="t-zh"><strong>LED 闪烁：</strong><a href="https://wokwi.com/projects/446369682152931329" rel="noopener" target="_blank">https://wokwi.com/projects/446369682152931329</a></span></p>
+<p><span class="t-en"><strong>LED Bar:</strong> <a href="https://wokwi.com/projects/446379065979698177" rel="noopener" target="_blank">https://wokwi.com/projects/446379065979698177</a></span><span class="t-zh"><strong>LED 灯条：</strong><a href="https://wokwi.com/projects/446379065979698177" rel="noopener" target="_blank">https://wokwi.com/projects/446379065979698177</a></span></p>
+<p><span class="t-en"><strong>Sensor Logger:</strong> <a href="https://wokwi.com/projects/446480222680909825" rel="noopener" target="_blank">https://wokwi.com/projects/446480222680909825</a></span><span class="t-zh"><strong>传感器记录器：</strong><a href="https://wokwi.com/projects/446480222680909825" rel="noopener" target="_blank">https://wokwi.com/projects/446480222680909825</a></span></p>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="week-2-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Week 2 reflection</span></a><a class="post-nav__item post-nav__item--next" href="week-4-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Week 4 reflection</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="week-2-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Week 2 reflection</span><span class="t-zh">第 2 周反思</span></span></a><a class="post-nav__item post-nav__item--next" href="week-4-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Week 4 reflection</span><span class="t-zh">第 4 周反思</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

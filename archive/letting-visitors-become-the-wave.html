@@ -39,42 +39,37 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
-      <h1 class="post__title">Week 3 Experiment: Letting Visitors Become the Wave</h1>
+      <h1 class="post__title"><span class="t-en">Week 3 Experiment: Letting Visitors Become the Wave</span><span class="t-zh">第 3 周实验：让参观者成为海浪</span></h1>
       <p class="post__meta"><span class="t-en">18 oct 2026</span><span class="t-zh">2026 年 10 月 18 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>After the session on SUBMERSE, our task was to look back at how the whole project was developed and suggest one way to take it further, using what we had learned about plankton. This post is my proposal, from the first thing I noticed to a plan for how it could work. It is a design proposal, not a built piece, so the process here is my design sketch, the planned logic and a small browser test of how the behaviour feels.</p>
-
-<h3>What I noticed</h3>
-<p>Everything about SUBMERSE is calm. It starts when you put on the headphones and the sound slowly fills your ears, and it carries on when you walk into the dark room and the projection surrounds you. I liked that calm, and I did not want to lose it.</p>
-<p>But I also noticed that the visitor’s role is mostly to receive. You stand, you watch, you listen. In the version I saw in the video, the visuals carry on in the same way whatever you do. It is a strong experience, but it is not really an interaction.</p>
-<p>That felt like a gap, because the organism at the centre of the piece is interactive by nature. As I wrote in my reflection this week, dinoflagellates flash blue when the water around them is disturbed (Valiadi and Iglesias-Rodriguez, 2013). In the sea, the light only exists because something moved.</p>
-
-<h3>The idea</h3>
-<p>So my proposal is to give visitors the role of the wave. If the dinoflagellates’ rule is that movement turns into light, the room should follow the same rule.</p>
+<p><span class="t-en">After the session on SUBMERSE, our task was to look back at how the whole project was developed and suggest one way to take it further, using what we had learned about plankton. This post is my proposal, from the first thing I noticed to a plan for how it could work. It is a design proposal, not a built piece, so the process here is my design sketch, the planned logic and a small browser test of how the behaviour feels.</span><span class="t-zh">在关于 SUBMERSE 的课之后，我们的任务是回顾整个项目是怎样发展起来的，并利用我们对浮游生物的了解，提出一个把它往前推进的方法。这篇文章是我的提案，从我最初注意到的东西，到它可以怎样运作的计划。这是一个设计提案，而不是一件做好的作品，所以这里的过程包括我的设计草图、计划中的逻辑，以及一个在浏览器里测试行为感受的小实验。</span></p>
+<h3><span class="t-en">What I noticed</span><span class="t-zh">我注意到了什么</span></h3>
+<p><span class="t-en">Everything about SUBMERSE is calm. It starts when you put on the headphones and the sound slowly fills your ears, and it carries on when you walk into the dark room and the projection surrounds you. I liked that calm, and I did not want to lose it.</span><span class="t-zh">SUBMERSE 的一切都很平静。你戴上耳机，声音慢慢充满耳朵，体验就开始了；你走进黑暗的房间，投影包围着你，体验还在继续。我喜欢这种平静，也不想失去它。</span></p>
+<p><span class="t-en">But I also noticed that the visitor’s role is mostly to receive. You stand, you watch, you listen. In the version I saw in the video, the visuals carry on in the same way whatever you do. It is a strong experience, but it is not really an interaction.</span><span class="t-zh">但我也注意到，参观者的角色主要是接收。你站着、看着、听着。在我从视频里看到的版本中，不管你做什么，画面都以同样的方式继续。这是一种很有力量的体验，但并不算真正的互动。</span></p>
+<p><span class="t-en">That felt like a gap, because the organism at the centre of the piece is interactive by nature. As I wrote in my reflection this week, dinoflagellates flash blue when the water around them is disturbed (Valiadi and Iglesias-Rodriguez, 2013). In the sea, the light only exists because something moved.</span><span class="t-zh">这感觉像是一个空缺，因为作品核心的那种生物天生就是互动的。正如我这周在反思里写的，周围的水受到扰动时，甲藻会闪出蓝光（Valiadi and Iglesias-Rodriguez, 2013）。在海里，光之所以存在，是因为有东西动了。</span></p>
+<h3><span class="t-en">The idea</span><span class="t-zh">想法</span></h3>
+<p><span class="t-en">So my proposal is to give visitors the role of the wave. If the dinoflagellates’ rule is that movement turns into light, the room should follow the same rule.</span><span class="t-zh">所以我的提案是让参观者扮演海浪的角色。如果甲藻的规则是动作变成光，那房间也应该遵循同样的规则。</span></p>
 <ol class="stages">
-<li>A projector on the ceiling plays the footage of glowing blue algae that the team has already recorded. Projecting from above covers the whole room and keeps visitors’ shadows small, so people stand inside the image rather than in front of it.</li>
-<li>Ultrasonic sensors around the four walls watch for movement.</li>
-<li>When someone moves, the video plays and the room glows blue.</li>
-<li>When everyone stands still, the sensors stop picking up any change. The video stops and the whole room slowly fades to dark.</li>
+<li><span class="t-en">A projector on the ceiling plays the footage of glowing blue algae that the team has already recorded. Projecting from above covers the whole room and keeps visitors’ shadows small, so people stand inside the image rather than in front of it.</span><span class="t-zh">天花板上的投影仪播放团队已经拍好的发蓝光的藻类影像。从上方投影能覆盖整个房间，并让参观者的影子保持很小，这样人们是站在画面之中，而不是站在画面前面。</span></li>
+<li><span class="t-en">Ultrasonic sensors around the four walls watch for movement.</span><span class="t-zh">四面墙周围的超声波传感器监测动作。</span></li>
+<li><span class="t-en">When someone moves, the video plays and the room glows blue.</span><span class="t-zh">有人移动时，视频播放，房间发出蓝光。</span></li>
+<li><span class="t-en">When everyone stands still, the sensors stop picking up any change. The video stops and the whole room slowly fades to dark.</span><span class="t-zh">所有人都静止不动时，传感器检测不到任何变化。视频停止，整个房间慢慢暗下来。</span></li>
 </ol>
-<figure><img src="../assets/posts/ifcb/visitors-wave-sketch.webp" alt="Hand-drawn sketch: a ceiling projector casting algae footage, a top view of the room with ultrasonic sensors on the walls around the installation, and a sensor reading a person’s movement to switch between dark and glowing" loading="lazy" width="1600" height="1093"/><figcaption>My design sketch. Left: the ceiling projector casting the algae footage. Right: the room from above, with ultrasonic sensors on the walls, their beams in yellow, and the installation in the middle. Bottom: the sensor reads a person’s movement, and the algae switch between dark and glowing.</figcaption></figure>
-<p>The headphones and the sound would stay as they are. I am only changing what starts the light.</p>
-
-<h3>Why ultrasonic sensors</h3>
-<p>I chose ultrasonic sensors because they measure distance without touching anyone and without needing light, which matters in a room that is meant to be dark. A common module like the HC-SR04 sends out a short burst of 40 kHz sound, far above human hearing, and times how long the echo takes to come back. It works from about 2 cm to 4 m, within a beam of about 15° (SparkFun Electronics, n.d.). Because the sound travels there and back, the distance is half of the echo time multiplied by the speed of sound.</p>
-<p class="formula">distance = (echo time × 343 m/s) ÷ 2</p>
-<p>The part I had to think about is that a sensor does not see movement directly. It only sees distance. A visitor standing still in front of it still sends back an echo, just the same echo every time. So movement has to be worked out by comparing each reading with the one before. If the distance changes by more than a few centimetres, someone moved. If the numbers stay the same, the room reads as still, even with people inside. This actually fits the idea, because the room responds to motion, not to presence, just like the algae.</p>
-
-<h3>How it works</h3>
+<figure><img alt="Hand-drawn sketch: a ceiling projector casting algae footage, a top view of the room with ultrasonic sensors on the walls around the installation, and a sensor reading a person’s movement to switch between dark and glowing" height="1093" loading="lazy" src="../assets/posts/ifcb/visitors-wave-sketch.webp" width="1600"/><figcaption><span class="t-en">My design sketch. Left: the ceiling projector casting the algae footage. Right: the room from above, with ultrasonic sensors on the walls, their beams in yellow, and the installation in the middle. Bottom: the sensor reads a person’s movement, and the algae switch between dark and glowing.</span><span class="t-zh">我的设计草图。左：天花板投影仪投出藻类影像。右：从上方看的房间，墙上装着超声波传感器，黄色是它们的波束，装置在中间。下：传感器读取人的动作，藻类在暗和发光之间切换。</span></figcaption></figure>
+<p><span class="t-en">The headphones and the sound would stay as they are. I am only changing what starts the light.</span><span class="t-zh">耳机和声音保持不变。我只改变触发光的方式。</span></p>
+<h3><span class="t-en">Why ultrasonic sensors</span><span class="t-zh">为什么用超声波传感器</span></h3>
+<p><span class="t-en">I chose ultrasonic sensors because they measure distance without touching anyone and without needing light, which matters in a room that is meant to be dark. A common module like the HC-SR04 sends out a short burst of 40 kHz sound, far above human hearing, and times how long the echo takes to come back. It works from about 2 cm to 4 m, within a beam of about 15° (SparkFun Electronics, n.d.). Because the sound travels there and back, the distance is half of the echo time multiplied by the speed of sound.</span><span class="t-zh">我选超声波传感器，是因为它们不用接触任何人、也不需要光就能测距离，这在一个本来就要黑暗的房间里很重要。像 HC-SR04 这样常见的模块会发出一段很短的 40 kHz 声波，远高于人能听到的范围，并计时回声多久返回。它的测量范围约 2 厘米到 4 米，波束约 15°（SparkFun Electronics, n.d.）。因为声音要来回传播一次，所以距离等于回声时间乘以声速再除以二。</span></p>
+<p class="formula"><span class="t-en">distance = (echo time × 343 m/s) ÷ 2</span><span class="t-zh">距离 = （回声时间 × 343 m/s）÷ 2</span></p>
+<p><span class="t-en">The part I had to think about is that a sensor does not see movement directly. It only sees distance. A visitor standing still in front of it still sends back an echo, just the same echo every time. So movement has to be worked out by comparing each reading with the one before. If the distance changes by more than a few centimetres, someone moved. If the numbers stay the same, the room reads as still, even with people inside. This actually fits the idea, because the room responds to motion, not to presence, just like the algae.</span><span class="t-zh">我需要想清楚的一点是，传感器并不能直接 “看到” 动作，它只能看到距离。一个站在它面前一动不动的参观者，仍然会反射回声，只是每次都是同样的回声。所以动作必须通过把每次读数和上一次比较来判断。如果距离变化超过几厘米，就是有人动了。如果数字保持不变，即使里面有人，房间也会被判断为静止。这其实正好契合这个想法，因为房间回应的是动作，而不是存在，就像藻类一样。</span></p>
+<h3><span class="t-en">How it works</span><span class="t-zh">它是怎样运作的</span></h3>
 <figure class="fig-wide"><ol class="pipe pipe--4">
-<li class="pipe__step"><span class="pipe__n">01</span><b>sense</b><span class="pipe__what">each sensor sends a 40 kHz ping and times the echo</span><span class="pipe__out">distance in cm</span></li>
-<li class="pipe__step"><span class="pipe__n">02</span><b>compare</b><span class="pipe__what">the new distance is checked against the last reading</span><span class="pipe__out">changed by more than 5 cm?</span></li>
-<li class="pipe__step"><span class="pipe__n">03</span><b>glow</b><span class="pipe__what">yes: the algae video plays and the brightness rises</span><span class="pipe__out">room glows blue</span></li>
-<li class="pipe__step"><span class="pipe__n">04</span><b>rest</b><span class="pipe__what">no change for a few seconds: the video pauses and the light fades</span><span class="pipe__out">room goes dark</span></li>
-</ol><figcaption>The loop the system would run many times a second.</figcaption></figure>
-<p>Below is the logic I have planned for one sensor, written for an Arduino. The board does not control the projector directly. It sends a simple GLOW or FADE message to the computer playing the video, and the computer raises or lowers the brightness gradually. I have not built or tested this yet. It is the plan for how the parts talk to each other.</p>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">01</span><b>sense</b><span class="pipe__what">each sensor sends a 40 kHz ping and times the echo</span><span class="pipe__out">distance in cm</span></span><span class="t-zh"><span class="pipe__n">01</span><b>感知</b><span class="pipe__what">每个传感器发出一次 40 kHz 的脉冲，并计时回声</span><span class="pipe__out">距离（厘米）</span></span></li>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">02</span><b>compare</b><span class="pipe__what">the new distance is checked against the last reading</span><span class="pipe__out">changed by more than 5 cm?</span></span><span class="t-zh"><span class="pipe__n">02</span><b>比较</b><span class="pipe__what">新的距离和上一次读数对比</span><span class="pipe__out">变化超过 5 厘米了吗？</span></span></li>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">03</span><b>glow</b><span class="pipe__what">yes: the algae video plays and the brightness rises</span><span class="pipe__out">room glows blue</span></span><span class="t-zh"><span class="pipe__n">03</span><b>发光</b><span class="pipe__what">是：藻类视频播放，亮度升高</span><span class="pipe__out">房间发出蓝光</span></span></li>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">04</span><b>rest</b><span class="pipe__what">no change for a few seconds: the video pauses and the light fades</span><span class="pipe__out">room goes dark</span></span><span class="t-zh"><span class="pipe__n">04</span><b>休息</b><span class="pipe__what">几秒内没有变化：视频暂停，光渐渐熄灭</span><span class="pipe__out">房间变暗</span></span></li>
+</ol><figcaption><span class="t-en">The loop the system would run many times a second.</span><span class="t-zh">系统每秒会运行很多次的循环。</span></figcaption></figure>
+<p><span class="t-en">Below is the logic I have planned for one sensor, written for an Arduino. The board does not control the projector directly. It sends a simple GLOW or FADE message to the computer playing the video, and the computer raises or lowers the brightness gradually. I have not built or tested this yet. It is the plan for how the parts talk to each other.</span><span class="t-zh">下面是我为一个传感器规划的逻辑，写给 Arduino 用。开发板不直接控制投影仪，而是给播放视频的电脑发送一条简单的 GLOW（发光）或 FADE（渐暗）消息，由电脑逐渐调高或调低亮度。这些我还没有搭建或测试过，它是各部分之间怎样通信的计划。</span></p>
 <pre><code>// one sensor shown here, the real room repeats this for all four
 const int TRIG = 9, ECHO = 10;
 const float MOVE_CM = 5.0;             // a change bigger than this counts as movement
@@ -105,10 +100,9 @@ void loop() {
   Serial.println(moving ? "GLOW" : "FADE");   // read by the computer playing the video
   delay(60);
 }</code></pre>
-
-<h3>Testing the feeling first</h3>
-<p>Before thinking about hardware, I wanted to check how the behaviour feels. This small sketch stands in for the room. Moving over the box plays the part of a visitor moving, and stopping plays the part of standing still.</p>
-<figure class="sim"><div class="sim__room" id="sim"><canvas></canvas><span class="sim__hint">move here</span><div class="sim__hud"><span id="simS">sensors: still</span><span id="simP">projection: off</span></div></div><figcaption>A browser sketch of the behaviour. Move your mouse or finger over the box to make it glow. Stop, and after a few seconds it fades.</figcaption></figure>
+<h3><span class="t-en">Testing the feeling first</span><span class="t-zh">先测试感受</span></h3>
+<p><span class="t-en">Before thinking about hardware, I wanted to check how the behaviour feels. This small sketch stands in for the room. Moving over the box plays the part of a visitor moving, and stopping plays the part of standing still.</span><span class="t-zh">在考虑硬件之前，我想先检验一下这种行为的感受。这个小程序代替房间。在方框上移动扮演参观者在移动，停下来扮演静止站着。</span></p>
+<figure class="sim"><div class="sim__room" id="sim"><canvas></canvas><span class="sim__hint">move here</span><div class="sim__hud"><span id="simS">sensors: still</span><span id="simP">projection: off</span></div></div><figcaption><span class="t-en">A browser sketch of the behaviour. Move your mouse or finger over the box to make it glow. Stop, and after a few seconds it fades.</span><span class="t-zh">这个行为的浏览器小程序。在方框上移动鼠标或手指让它发光。停下来，几秒后它会渐渐暗下去。</span></figcaption></figure>
 <script>
 (()=>{const box=document.getElementById('sim'),cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),hint=box.querySelector('.sim__hint'),sS=document.getElementById('simS'),sP=document.getElementById('simP');
 let W=0,H=0;function size(){const d=Math.min(window.devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
@@ -124,31 +118,29 @@ hint.style.opacity=level>.05?0:1;sS.textContent='sensors: '+(moving?'moving':'st
 if(run)raf=requestAnimationFrame(frame)}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;size();raf=requestAnimationFrame(frame)}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(box)})();
 </script>
-<p>Making this showed me that the fade matters more than the glow. If the light cuts off the moment you stop, it feels like a motion-sensor light in a corridor, which is the opposite of calm. A slow fade over a few seconds feels more like water settling after a wave. It also creates a small moment of choice: people notice that if they want the light back, they have to move.</p>
-
-<h3>Problems I still need to solve</h3>
+<p><span class="t-en">Making this showed me that the fade matters more than the glow. If the light cuts off the moment you stop, it feels like a motion-sensor light in a corridor, which is the opposite of calm. A slow fade over a few seconds feels more like water settling after a wave. It also creates a small moment of choice: people notice that if they want the light back, they have to move.</span><span class="t-zh">做这个让我发现，渐暗比发光更重要。如果你一停下光就立刻熄灭，感觉就像走廊里的感应灯，和平静正好相反。几秒钟慢慢暗下去，感觉更像是海浪过后水面渐渐平静下来。它还创造了一个小小的选择时刻：人们会注意到，如果想让光回来，就得动起来。</span></p>
+<h3><span class="t-en">Problems I still need to solve</span><span class="t-zh">我还需要解决的问题</span></h3>
 <ul>
-<li>Coverage. With 15° beams, four sensors leave large blind spots, especially in the corners. I would need more sensors per wall, or to aim them across the paths people are most likely to walk.</li>
-<li>Textiles. SUBMERSE uses sheer smart textiles. Soft fabric could absorb or scatter the sound and give false readings, so the sensors would need a clear line of sight, and this needs testing in the real space.</li>
-<li>Sensors hearing each other. Several sensors pinging at once can pick up each other’s echoes, so they should take turns.</li>
-<li>Shared control. In a group, one person moving lights the room for everyone. That could feel shared and playful, or annoying for someone who wants stillness. A later version could glow only near the movement, closer to how a wave lights only the water it touches.</li>
+<li><span class="t-en">Coverage. With 15° beams, four sensors leave large blind spots, especially in the corners. I would need more sensors per wall, or to aim them across the paths people are most likely to walk.</span><span class="t-zh">覆盖范围。波束只有 15°，四个传感器会留下很大的盲区，尤其是角落。我需要每面墙装更多传感器，或者把它们对准人们最可能走的路线。</span></li>
+<li><span class="t-en">Textiles. SUBMERSE uses sheer smart textiles. Soft fabric could absorb or scatter the sound and give false readings, so the sensors would need a clear line of sight, and this needs testing in the real space.</span><span class="t-zh">纺织品。SUBMERSE 使用轻薄的智能纺织品。柔软的布料可能吸收或散射声波，造成错误的读数，所以传感器需要有清楚的视线，这需要在真实空间里测试。</span></li>
+<li><span class="t-en">Sensors hearing each other. Several sensors pinging at once can pick up each other’s echoes, so they should take turns.</span><span class="t-zh">传感器互相干扰。几个传感器同时发出脉冲，可能会接收到彼此的回声，所以它们应该轮流工作。</span></li>
+<li><span class="t-en">Shared control. In a group, one person moving lights the room for everyone. That could feel shared and playful, or annoying for someone who wants stillness. A later version could glow only near the movement, closer to how a wave lights only the water it touches.</span><span class="t-zh">共享控制。在一群人中，一个人动就会让整个房间为所有人亮起来。这可能让人觉得是共享的、好玩的，也可能让想要安静的人觉得烦。之后的版本可以只在动作附近发光，更接近海浪只照亮它碰到的那片水。</span></li>
 </ul>
-
-<h3>What I take from this</h3>
-<p>This task made me look at SUBMERSE as a set of decisions rather than a finished artwork. Their choice was calm and contemplation. Mine keeps the calm but adds one rule that comes straight from the organism. It also changed how I think about interaction in my own work. The simplest interaction is not always a button or a screen. Sometimes it is just deciding what the space should do when people move, and what it should do when they stop.</p>
-
-<h3>Bibliography</h3>
+<h3><span class="t-en">What I take from this</span><span class="t-zh">我的收获</span></h3>
+<p><span class="t-en">This task made me look at SUBMERSE as a set of decisions rather than a finished artwork. Their choice was calm and contemplation. Mine keeps the calm but adds one rule that comes straight from the organism. It also changed how I think about interaction in my own work. The simplest interaction is not always a button or a screen. Sometimes it is just deciding what the space should do when people move, and what it should do when they stop.</span><span class="t-zh">这个任务让我把 SUBMERSE 看作一组决定，而不是一件完成的艺术品。他们的选择是平静和沉思。我的方案保留了平静，但加了一条直接来自这种生物的规则。它也改变了我对自己作品中交互的看法。最简单的交互并不总是一个按钮或一块屏幕。有时候，它只是决定当人们移动时空间该做什么，以及当他们停下时又该做什么。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
 <ul>
-<li>Immersive Arts (2025) <em>SUBMERSE</em>. Available at: <a href="https://immersivearts.uk/projects/submerse/" target="_blank" rel="noopener">https://immersivearts.uk/projects/submerse/</a> (Accessed: 18 October 2026).</li>
-<li>SparkFun Electronics (n.d.) <em>Ultrasonic Distance Sensor - HC-SR04</em>. Available at: <a href="https://www.sparkfun.com/products/retired/13959" target="_blank" rel="noopener">https://www.sparkfun.com/products/retired/13959</a> (Accessed: 18 October 2026).</li>
+<li>Immersive Arts (2025) <em>SUBMERSE</em>. Available at: <a href="https://immersivearts.uk/projects/submerse/" rel="noopener" target="_blank">https://immersivearts.uk/projects/submerse/</a> (Accessed: 18 October 2026).</li>
+<li>SparkFun Electronics (n.d.) <em>Ultrasonic Distance Sensor - HC-SR04</em>. Available at: <a href="https://www.sparkfun.com/products/retired/13959" rel="noopener" target="_blank">https://www.sparkfun.com/products/retired/13959</a> (Accessed: 18 October 2026).</li>
 <li>Valiadi, M. and Iglesias-Rodriguez, D. (2013) ‘Understanding bioluminescence in dinoflagellates: how far have we come?’, <em>Microorganisms</em>, 1(1), pp. 3–25. doi: 10.3390/microorganisms1010003.</li>
 </ul>
-    </article>
+</article>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

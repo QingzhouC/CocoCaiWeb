@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / User Testing and What Comes Next</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/play"><span class="t-en">year 2 · interactivity &amp; play</span><span class="t-zh">二年级 · 交互与游戏</span></a></p>
+      <h1 class="post__title"><span class="t-en">User Testing and What Comes Next</span><span class="t-zh">用户测试与下一步</span></h1>
+      <p class="post__meta"><span class="t-en">interactivity &amp; play portfolio · 07</span><span class="t-zh">交互与游戏作品集 · 07</span></p>
+    </div>
+    <article class="prose">
+<p><span class="t-en">We tested the installation twice: a play session with our technician, then a survey of classmates.</span><span class="t-zh">我们一共测试了两次：先和技术员一起试玩，再对同学做问卷调查。</span></p>
+<h3><span class="t-en">Play session: slow the data down</span><span class="t-zh">试玩：让数据慢下来</span></h3>
+<p><span class="t-en">Our technician, Alice, suggested delaying how often the system reads the sensor. Constant updates sound more accurate, but people perceive change with a slight lag, so the flowers kept flickering between states. We raised the delay in the Arduino code from 100 to 1000 milliseconds.</span><span class="t-zh">我们的技术员 Alice 建议降低系统读取传感器的频率。不停地更新听起来更准确，但人感知变化本来就有一点延迟，所以花一直在不同状态之间闪来闪去。我们把 Arduino 代码里的延迟从 100 毫秒调到了 1000 毫秒。</span></p>
+<figure class="fig-wide"><ol class="pipe"><li class="pipe__step"><span class="t-en"><span class="pipe__n">before</span><b>100 ms</b><span class="pipe__what">ten readings a second</span><span class="pipe__out">flowers switch constantly</span></span><span class="t-zh"><span class="pipe__n">之前</span><b>100 ms</b><span class="pipe__what">每秒读取十次</span><span class="pipe__out">花不停地切换</span></span></li><li class="pipe__step"><span class="t-en"><span class="pipe__n">change</span><b>1000 ms</b><span class="pipe__what">one reading a second</span></span><span class="t-zh"><span class="pipe__n">改动</span><b>1000 ms</b><span class="pipe__what">每秒读取一次</span></span></li><li class="pipe__step"><span class="t-en"><span class="pipe__n">after</span><b>stable</b><span class="pipe__what">emotions hold long enough to see</span><span class="pipe__out">the link between movement and flower is clear</span></span><span class="t-zh"><span class="pipe__n">之后</span><b>稳定</b><span class="pipe__what">情绪能停留足够久，让人看清</span><span class="pipe__out">动作和花之间的联系很清楚</span></span></li></ol><figcaption><span class="t-en">One small change in the code, a big change in how readable the piece felt.</span><span class="t-zh">代码里一个小改动，让作品的可读性大不一样。</span></figcaption></figure>
+<figure><img alt="Particle flowers projected above white cardboard vases during testing" height="600" loading="lazy" src="../assets/posts/play/projection-testing.webp" width="800"/><figcaption><span class="t-en">The projection during the testing week.</span><span class="t-zh">测试周期间的投影。</span></figcaption></figure>
+<h3><span class="t-en">Survey</span><span class="t-zh">问卷调查</span></h3>
+<p><span class="t-en">After the week 7 playtest we sent a survey to our classmates. We wanted to know whether they understood the ideas behind the piece, not only how it looked.</span><span class="t-zh">第 7 周试玩之后，我们给同学发了一份问卷。我们想知道他们是否理解了作品背后的想法，而不只是作品看起来怎么样。</span></p>
+<figure><div class="hbar">
+<div class="hbar__row" style="grid-template-columns:200px 1fr 56px"><span><span class="t-en">felt treated equally</span><span class="t-zh">感到被平等对待</span></span><div class="hbar__track"><div class="hbar__fill" style="width:100%"></div></div><span class="hbar__v">100%</span></div>
+<div class="hbar__row" style="grid-template-columns:200px 1fr 56px"><span><span class="t-en">already knew MBTI</span><span class="t-zh">之前就了解 MBTI</span></span><div class="hbar__track"><div class="hbar__fill" style="width:83%"></div></div><span class="hbar__v">83%</span></div>
+<div class="hbar__row" style="grid-template-columns:200px 1fr 56px"><span><span class="t-en">felt more confident communicating</span><span class="t-zh">沟通时更有自信</span></span><div class="hbar__track"><div class="hbar__fill" style="width:50%"></div></div><span class="hbar__v">50%</span></div>
+</div><figcaption><span class="t-en">Three survey results from our classmates.</span><span class="t-zh">同学问卷的三项结果。</span></figcaption></figure>
+<ul>
+<li><span class="t-en"><b>MBTI was familiar.</b> Most testers knew it already, but a short written explanation next to the piece would help everyone else.</span><span class="t-zh"><b>MBTI 大家都熟悉。</b>大多数测试者本来就知道 MBTI，但在作品旁边加一段简短的文字说明，会对其他人有帮助。</span></li>
+<li><span class="t-en"><b>Feelings varied.</b> Some felt uneasy that the flowers could wither and die. Others were curious and tried new movements beyond our four. A wider range of gestures and emotions would feel closer to real life.</span><span class="t-zh"><b>感受各不相同。</b>有些人看到花会枯萎、死去，觉得不安。另一些人很好奇，尝试了我们四种动作以外的新动作。更多样的手势和情绪会让作品更贴近真实生活。</span></li>
+<li><span class="t-en"><b>Everyone felt equal.</b> All testers felt the piece treated them the same regardless of race or gender.</span><span class="t-zh"><b>每个人都觉得被平等对待。</b>所有测试者都觉得，不论种族或性别，作品对他们一视同仁。</span></li>
+<li><span class="t-en"><b>Confidence did not grow much.</b> Only half felt more confident communicating. Talking to plants did not map onto real life. Letting each visitor affect one flower, and then letting the flowers talk to each other, would make a richer two-step loop.</span><span class="t-zh"><b>自信没有明显提高。</b>只有一半的人觉得沟通时更有自信。和植物 “说话” 并不能对应到真实生活里。让每位参观者只影响一朵花，再让花和花之间互相 “对话”，会形成一个更丰富的两步循环。</span></li>
+<li><span class="t-en"><b>Transitions were too sudden.</b> Testers wanted smoother changes with in-between states, and a label explaining which emotion is shown.</span><span class="t-zh"><b>状态切换太突然。</b>测试者希望变化更平滑，有中间状态，还希望有一个标签说明当前显示的是哪种情绪。</span></li>
+</ul>
+<h3><span class="t-en">Future development</span><span class="t-zh">后续发展</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">problem</span><span class="t-zh">问题</span></th><th><span class="t-en">next step</span><span class="t-zh">下一步</span></th></tr></thead><tbody><tr><td><span class="t-en">white vases are hard to read</span><span class="t-zh">白色花瓶不容易辨认</span></td><td><span class="t-en">paint each vase in its flower’s colour: purple, yellow, blue or green</span><span class="t-zh">把每个花瓶涂成对应花的颜色：紫、黄、蓝或绿</span></td></tr><tr><td><span class="t-en">calibrated for right hands</span><span class="t-zh">只按右手校准</span></td><td><span class="t-en">recalibrate and test with left- and right-handed users</span><span class="t-zh">重新校准，并让左撇子和右撇子用户都来测试</span></td></tr><tr><td><span class="t-en">wired sensor limits movement</span><span class="t-zh">有线传感器限制了动作</span></td><td><span class="t-en">Bluetooth or network data with a battery-powered sensor</span><span class="t-zh">用电池供电的传感器，通过蓝牙或网络传数据</span></td></tr><tr><td><span class="t-en">calm is hard to trigger</span><span class="t-zh">平静很难触发</span></td><td><span class="t-en">add a pressure or stillness sensor, or train a simple classifier on gestures recorded from many people</span><span class="t-zh">加一个压力或静止传感器，或者用很多人录下的手势训练一个简单的分类器</span></td></tr><tr><td><span class="t-en">people unsure what each gesture does</span><span class="t-zh">人们不确定每个手势有什么作用</span></td><td><span class="t-en">a short printed guide at the entrance, plus visual cues and prompts</span><span class="t-zh">在入口放一份简短的印刷指南，再加上视觉提示和引导</span></td></tr><tr><td><span class="t-en">abrupt changes and lost detail</span><span class="t-zh">变化突兀，细节丢失</span></td><td><span class="t-en">gradual animated transitions and fully 3D flower models</span><span class="t-zh">渐进的动画过渡，以及完整的 3D 花朵模型</span></td></tr></tbody></table><figcaption><span class="t-en">What testing taught us to change.</span><span class="t-zh">测试告诉我们需要改什么。</span></figcaption></figure>
+</article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

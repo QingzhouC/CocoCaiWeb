@@ -39,73 +39,68 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
-      <h1 class="post__title">Week 2 Reading: One Colour, Many Mixes</h1>
+      <h1 class="post__title"><span class="t-en">Week 2 Reading: One Colour, Many Mixes</span><span class="t-zh">第 2 周阅读：一种颜色，多种混法</span></h1>
       <p class="post__meta"><span class="t-en">10 oct 2026</span><span class="t-zh">2026 年 10 月 10 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>In my first post on Carolyn L. Kane’s <em>Chromatic Algorithms</em>, I mentioned in one sentence that when I mixed the same blue and yellow in plain RGB maths, the middle turned a dull grey, but in a perceptual colour space (OKLCH) it stayed vivid. I kept coming back to that sentence, because it suggests something strange: one colour can have several recipes.</p>
-
-<h3>One pair, many middles</h3>
-<p>I kept the two ends fixed, pure screen blue <code>#0000ff</code> and pure yellow <code>#ffff00</code>, and only changed the space the browser mixes in (W3C, 2024). Plain sRGB averages the numbers and lands exactly on grey. OKLab, the perceptual space, gives a soft misty blue, because its straight line passes near the grey centre (Ottosson, 2020). OKLCH walks around the hue circle instead and finds a bright teal. Asked to go the long way round, it passes through hot pink. None of these is wrong. Each answers a different question: average the numbers, keep the lightness, or keep the colourfulness.</p>
-
+<p><span class="t-en">In my first post on Carolyn L. Kane’s <em>Chromatic Algorithms</em>, I mentioned in one sentence that when I mixed the same blue and yellow in plain RGB maths, the middle turned a dull grey, but in a perceptual colour space (OKLCH) it stayed vivid. I kept coming back to that sentence, because it suggests something strange: one colour can have several recipes.</span><span class="t-zh">在关于 Carolyn L. Kane《Chromatic Algorithms》的第一篇文章里，我用一句话提到：用普通的 RGB 运算混合同样的蓝和黄，中间会变成暗淡的灰色，但在一个感知均匀的色彩空间（OKLCH）里，它依然鲜艳。我一直忘不了这句话，因为它暗示了一件奇怪的事：一种颜色可以有好几种配方。</span></p>
+<h3><span class="t-en">One pair, many middles</span><span class="t-zh">一对颜色，多个中点</span></h3>
+<p><span class="t-en">I kept the two ends fixed, pure screen blue <code>#0000ff</code> and pure yellow <code>#ffff00</code>, and only changed the space the browser mixes in (W3C, 2024). Plain sRGB averages the numbers and lands exactly on grey. OKLab, the perceptual space, gives a soft misty blue, because its straight line passes near the grey centre (Ottosson, 2020). OKLCH walks around the hue circle instead and finds a bright teal. Asked to go the long way round, it passes through hot pink. None of these is wrong. Each answers a different question: average the numbers, keep the lightness, or keep the colourfulness.</span><span class="t-zh">我把两端固定为纯屏幕蓝 <code>#0000ff</code> 和纯黄 <code>#ffff00</code>，只改变浏览器混色所用的色彩空间（W3C, 2024）。普通的 sRGB 把数字取平均，正好落在灰色上。感知空间 OKLab 给出一种柔和、朦胧的蓝，因为它的直线会经过灰色中心附近（Ottosson, 2020）。OKLCH 则沿着色相环走，找到一种明亮的青绿色。如果让它绕远路，它会经过亮粉色。这些都没有错。每一种都在回答一个不同的问题：把数字取平均、保持明度，还是保持彩度。</span></p>
 <figure>
 <div class="mix-test">
 <div class="mix-row">
-  <p class="mix-row__label"><code>srgb</code></p>
-  <div class="mix-row__bar" style="background:linear-gradient(to right in srgb, #0000ff, #ffff00)"><span class="mix-row__mid" aria-hidden="true"></span></div>
-  <p class="mix-row__note"><span class="mix-row__chip" style="background:#808080"></span><code>#808080</code> · flat grey, no colour at all</p>
+<p class="mix-row__label"><code>srgb</code></p>
+<div class="mix-row__bar" style="background:linear-gradient(to right in srgb, #0000ff, #ffff00)"><span aria-hidden="true" class="mix-row__mid"></span></div>
+<p class="mix-row__note"><span class="t-en"><span class="mix-row__chip" style="background:#808080"></span><code>#808080</code> · flat grey, no colour at all</span><span class="t-zh"><span class="mix-row__chip" style="background:#808080"></span><code>#808080</code> · 平平的灰，完全没有颜色</span></p>
 </div>
 <div class="mix-row">
-  <p class="mix-row__label"><code>srgb-linear</code></p>
-  <div class="mix-row__bar" style="background:linear-gradient(to right in srgb-linear, #0000ff, #ffff00)"><span class="mix-row__mid" aria-hidden="true"></span></div>
-  <p class="mix-row__note"><span class="mix-row__chip" style="background:#bcbcbc"></span><code>#bcbcbc</code> · a lighter grey</p>
+<p class="mix-row__label"><code>srgb-linear</code></p>
+<div class="mix-row__bar" style="background:linear-gradient(to right in srgb-linear, #0000ff, #ffff00)"><span aria-hidden="true" class="mix-row__mid"></span></div>
+<p class="mix-row__note"><span class="t-en"><span class="mix-row__chip" style="background:#bcbcbc"></span><code>#bcbcbc</code> · a lighter grey</span><span class="t-zh"><span class="mix-row__chip" style="background:#bcbcbc"></span><code>#bcbcbc</code> · 更浅的灰</span></p>
 </div>
 <div class="mix-row">
-  <p class="mix-row__label"><code>oklab</code></p>
-  <div class="mix-row__bar" style="background:linear-gradient(to right in oklab, #0000ff, #ffff00)"><span class="mix-row__mid" aria-hidden="true"></span></div>
-  <p class="mix-row__note"><span class="mix-row__chip" style="background:#6cabc7"></span><code>#6cabc7</code> · a soft, misty sky blue</p>
+<p class="mix-row__label"><code>oklab</code></p>
+<div class="mix-row__bar" style="background:linear-gradient(to right in oklab, #0000ff, #ffff00)"><span aria-hidden="true" class="mix-row__mid"></span></div>
+<p class="mix-row__note"><span class="t-en"><span class="mix-row__chip" style="background:#6cabc7"></span><code>#6cabc7</code> · a soft, misty sky blue</span><span class="t-zh"><span class="mix-row__chip" style="background:#6cabc7"></span><code>#6cabc7</code> · 柔和、朦胧的天蓝</span></p>
 </div>
 <div class="mix-row">
-  <p class="mix-row__label"><code>oklch (shorter hue)</code></p>
-  <div class="mix-row__bar" style="background:linear-gradient(to right in oklch, #0000ff, #ffff00)"><span class="mix-row__mid" aria-hidden="true"></span></div>
-  <p class="mix-row__note"><span class="mix-row__chip" style="background:#00cfbd"></span><code>#00cfbd</code> · a bright teal-green</p>
+<p class="mix-row__label"><code>oklch (shorter hue)</code></p>
+<div class="mix-row__bar" style="background:linear-gradient(to right in oklch, #0000ff, #ffff00)"><span aria-hidden="true" class="mix-row__mid"></span></div>
+<p class="mix-row__note"><span class="t-en"><span class="mix-row__chip" style="background:#00cfbd"></span><code>#00cfbd</code> · a bright teal-green</span><span class="t-zh"><span class="mix-row__chip" style="background:#00cfbd"></span><code>#00cfbd</code> · 明亮的青绿</span></p>
 </div>
 <div class="mix-row">
-  <p class="mix-row__label"><code>oklch (longer hue)</code></p>
-  <div class="mix-row__bar" style="background:linear-gradient(to right in oklch longer hue, #0000ff, #ffff00)"><span class="mix-row__mid" aria-hidden="true"></span></div>
-  <p class="mix-row__note"><span class="mix-row__chip" style="background:#ff3185"></span><code>#ff3185</code> · hot pink, going the other way round</p>
+<p class="mix-row__label"><code>oklch (longer hue)</code></p>
+<div class="mix-row__bar" style="background:linear-gradient(to right in oklch longer hue, #0000ff, #ffff00)"><span aria-hidden="true" class="mix-row__mid"></span></div>
+<p class="mix-row__note"><span class="t-en"><span class="mix-row__chip" style="background:#ff3185"></span><code>#ff3185</code> · hot pink, going the other way round</span><span class="t-zh"><span class="mix-row__chip" style="background:#ff3185"></span><code>#ff3185</code> · 亮粉色，绕另一边走</span></p>
 </div>
 <div class="mix-row">
-  <p class="mix-row__label"><code>hsl</code></p>
-  <div class="mix-row__bar" style="background:linear-gradient(to right in hsl, #0000ff, #ffff00)"><span class="mix-row__mid" aria-hidden="true"></span></div>
-  <p class="mix-row__note"><span class="mix-row__chip" style="background:#00ff80"></span><code>#00ff80</code> · neon spring green</p>
+<p class="mix-row__label"><code>hsl</code></p>
+<div class="mix-row__bar" style="background:linear-gradient(to right in hsl, #0000ff, #ffff00)"><span aria-hidden="true" class="mix-row__mid"></span></div>
+<p class="mix-row__note"><span class="t-en"><span class="mix-row__chip" style="background:#00ff80"></span><code>#00ff80</code> · neon spring green</span><span class="t-zh"><span class="mix-row__chip" style="background:#00ff80"></span><code>#00ff80</code> · 荧光春绿</span></p>
 </div>
 </div>
-<p class="mix-test__fallback">If all six bars look the same, your browser does not support colour-space gradients yet. The hex codes above are still the true middles.</p>
-<figcaption>The same two colours mixed in six colour spaces, drawn live by your browser. The line marks the middle (W3C, 2024; Ottosson, 2020).</figcaption>
+<p class="mix-test__fallback"><span class="t-en">If all six bars look the same, your browser does not support colour-space gradients yet. The hex codes above are still the true middles.</span><span class="t-zh">如果六条色带看起来都一样，说明你的浏览器还不支持色彩空间渐变。上面的十六进制色值仍然是真正的中点。</span></p>
+<figcaption><span class="t-en">The same two colours mixed in six colour spaces, drawn live by your browser. The line marks the middle (W3C, 2024; Ottosson, 2020).</span><span class="t-zh">同样两种颜色在六种色彩空间里混合，由你的浏览器实时绘制。竖线标出中点（W3C, 2024; Ottosson, 2020）。</span></figcaption>
 </figure>
-
-<h3>Why this matters to Kane’s argument</h3>
-<p>As children we learn that blue and yellow paint make green, so “mixing” feels like a natural fact. On screen it is not. Kane argues that digital colour is produced through code, hardware and standards, and that standardisation slowly hides the choices behind it (Kane, 2014). The grey gradient is a perfect small example. For years it was simply the default on the web. Nobody chose grey on purpose. It came from the maths underneath, and most people, including me, never asked.</p>
-<p>What unsettled me most is that the vivid OKLCH middle is outside what a normal sRGB screen can show, so the browser has to squeeze it into range. The colour I “mixed” never fully appears. The screen gives me an approximation and presents it as the colour.</p>
-
-<h3>What I take into my practice</h3>
-<p>This also changed how I see the Bézier palette tool I built during my internship, where I smoothed colours in one space without asking whether another would give a different idea of “smooth”. But the bigger change is in how I want to make my own projects and apps from now on.</p>
-<p>First, I want to treat the mixing space as a design decision, written down like a font or a grid. When I build an app’s colour theme, its gradients, hover states or a light and dark mode, I will test the same pair in more than one space and choose on purpose, instead of accepting the grey middle the default gives me. Second, the space can carry meaning. A calm reading app might want the quiet grey middle, while a playful project could take the long way round through pink as a small surprise. Third, for my interactive work, I would like the mixing to become part of the interaction itself, letting a sensor or a person’s touch decide which space is used, so the colour between two points depends on who is there.</p>
-
-<h3>Bibliography</h3>
+<h3><span class="t-en">Why this matters to Kane’s argument</span><span class="t-zh">为什么这对 Kane 的论点很重要</span></h3>
+<p><span class="t-en">As children we learn that blue and yellow paint make green, so “mixing” feels like a natural fact. On screen it is not. Kane argues that digital colour is produced through code, hardware and standards, and that standardisation slowly hides the choices behind it (Kane, 2014). The grey gradient is a perfect small example. For years it was simply the default on the web. Nobody chose grey on purpose. It came from the maths underneath, and most people, including me, never asked.</span><span class="t-zh">小时候我们学到蓝色和黄色颜料混在一起会变成绿色，所以 “混色” 感觉像是一个自然事实。在屏幕上却不是这样。Kane 认为数字色彩是通过代码、硬件和标准生产出来的，而标准化会慢慢掩盖它背后的选择（Kane, 2014）。灰色渐变就是一个完美的小例子。多年来它一直是网页上的默认效果。没有人故意选择灰色，它来自底层的数学，而大多数人，包括我，从来没问过。</span></p>
+<p><span class="t-en">What unsettled me most is that the vivid OKLCH middle is outside what a normal sRGB screen can show, so the browser has to squeeze it into range. The colour I “mixed” never fully appears. The screen gives me an approximation and presents it as the colour.</span><span class="t-zh">最让我不安的是，OKLCH 那个鲜艳的中点超出了普通 sRGB 屏幕能显示的范围，所以浏览器必须把它压缩到范围内。我 “混” 出来的颜色从来没有完整地出现过。屏幕给我的是一个近似值，却把它当作那个颜色呈现出来。</span></p>
+<h3><span class="t-en">What I take into my practice</span><span class="t-zh">我带进实践里的东西</span></h3>
+<p><span class="t-en">This also changed how I see the Bézier palette tool I built during my internship, where I smoothed colours in one space without asking whether another would give a different idea of “smooth”. But the bigger change is in how I want to make my own projects and apps from now on.</span><span class="t-zh">这也改变了我对实习期间做的贝塞尔配色工具的看法：当时我在一个色彩空间里把颜色平滑化，却没问过换一个空间会不会对 “平滑” 有不同的理解。但更大的改变在于我以后想怎样做自己的项目和应用。</span></p>
+<p><span class="t-en">First, I want to treat the mixing space as a design decision, written down like a font or a grid. When I build an app’s colour theme, its gradients, hover states or a light and dark mode, I will test the same pair in more than one space and choose on purpose, instead of accepting the grey middle the default gives me. Second, the space can carry meaning. A calm reading app might want the quiet grey middle, while a playful project could take the long way round through pink as a small surprise. Third, for my interactive work, I would like the mixing to become part of the interaction itself, letting a sensor or a person’s touch decide which space is used, so the colour between two points depends on who is there.</span><span class="t-zh">第一，我想把混色空间当作一个设计决定，像字体或网格一样写下来。在给一个应用做配色主题、渐变、悬停状态或深浅色模式时，我会在不止一个空间里测试同一对颜色，有意识地做选择，而不是接受默认给我的灰色中点。第二，色彩空间本身可以承载意义。一个安静的阅读应用也许想要那个沉静的灰色中点，而一个好玩的项目可以绕远路经过粉色，当作一个小惊喜。第三，在我的互动作品里，我希望混色本身成为互动的一部分，让传感器或人的触摸来决定用哪个空间，这样两点之间的颜色就取决于谁在那里。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
 <ul>
 <li>Kane, C. L. (2014) <em>Chromatic Algorithms: Synthetic Color, Computer Art, and Aesthetics after Code</em>. Chicago: University of Chicago Press.</li>
-<li>Ottosson, B. (2020) ‘A perceptual color space for image processing’. Available at: <a href="https://bottosson.github.io/posts/oklab/" target="_blank" rel="noopener">https://bottosson.github.io/posts/oklab/</a> (Accessed: 10 October 2026).</li>
-<li>W3C (2024) <em>CSS Color Module Level 4</em>, section 12: ‘Color Interpolation’. Available at: <a href="https://www.w3.org/TR/css-color-4/#interpolation" target="_blank" rel="noopener">https://www.w3.org/TR/css-color-4/#interpolation</a> (Accessed: 10 October 2026).</li>
+<li>Ottosson, B. (2020) ‘A perceptual color space for image processing’. Available at: <a href="https://bottosson.github.io/posts/oklab/" rel="noopener" target="_blank">https://bottosson.github.io/posts/oklab/</a> (Accessed: 10 October 2026).</li>
+<li>W3C (2024) <em>CSS Color Module Level 4</em>, section 12: ‘Color Interpolation’. Available at: <a href="https://www.w3.org/TR/css-color-4/#interpolation" rel="noopener" target="_blank">https://www.w3.org/TR/css-color-4/#interpolation</a> (Accessed: 10 October 2026).</li>
 </ul>
-    </article>
+</article>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

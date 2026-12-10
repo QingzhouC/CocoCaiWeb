@@ -39,53 +39,53 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/cc2"><span class="t-en">year 2 · creative computing ii: applied programming</span><span class="t-zh">二年级 · 创意计算 II：应用编程</span></a></p>
-      <h1 class="post__title">Week 10 reflection</h1>
+      <h1 class="post__title"><span class="t-en">Week 10 reflection</span><span class="t-zh">第 10 周反思</span></h1>
       <p class="post__meta"><span class="t-en">11 jan 2026</span><span class="t-zh">2026 年 1 月 11 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h2>TinyML Audio Interaction &amp; Data Collection</h2>
-<h2>Overview</h2>
-<p>This project focuses on the foundational stage of the TinyML pipeline: categorical data acquisition. Using an ESP32-S3 microcontroller and a digital PDM microphone, I developed a system to capture, process, and archive a high-quality audio dataset designed for gesture and sound recognition. The objective was to create a robust dataset of 30 samples across three distinct classes: Claps, Snaps, and Whistles.</p>
-<h3>Hardware Configuration</h3>
-<p>The system utilises a XIAO ESP32-S3 paired with a capacitive PDM microphone. Unlike analog alternatives, PDM provides a high-frequency, 1-bit digital stream that is highly resistant to electromagnetic interference, ensuring signal integrity during the sampling process.</p>
-<h3>Data Specifications</h3>
-<p>To balance audio fidelity with the strict memory constraints of an edge device, the following parameters were implemented:</p>
+<h2><span class="t-en">TinyML Audio Interaction &amp; Data Collection</span><span class="t-zh">TinyML 音频交互与数据采集</span></h2>
+<h2><span class="t-en">Overview</span><span class="t-zh">概述</span></h2>
+<p><span class="t-en">This project focuses on the foundational stage of the TinyML pipeline: categorical data acquisition. Using an ESP32-S3 microcontroller and a digital PDM microphone, I developed a system to capture, process, and archive a high-quality audio dataset designed for gesture and sound recognition. The objective was to create a robust dataset of 30 samples across three distinct classes: Claps, Snaps, and Whistles.</span><span class="t-zh">这个项目聚焦 TinyML 流程的基础阶段：分类数据采集。我用一块 ESP32-S3 微控制器和一个数字 PDM 麦克风，开发了一个系统，用来采集、处理和归档一个高质量的音频数据集，用于手势和声音识别。目标是建立一个稳健的数据集，包含三个不同类别共 30 个样本：拍手、打响指和吹口哨。</span></p>
+<h3><span class="t-en">Hardware Configuration</span><span class="t-zh">硬件配置</span></h3>
+<p><span class="t-en">The system utilises a XIAO ESP32-S3 paired with a capacitive PDM microphone. Unlike analog alternatives, PDM provides a high-frequency, 1-bit digital stream that is highly resistant to electromagnetic interference, ensuring signal integrity during the sampling process.</span><span class="t-zh">系统使用 XIAO ESP32-S3 搭配一个电容式 PDM 麦克风。和模拟麦克风不同，PDM 提供高频的 1 位数字流，抗电磁干扰能力很强，保证了采样过程中的信号完整性。</span></p>
+<h3><span class="t-en">Data Specifications</span><span class="t-zh">数据规格</span></h3>
+<p><span class="t-en">To balance audio fidelity with the strict memory constraints of an edge device, the following parameters were implemented:</span><span class="t-zh">为了在音频保真度和边缘设备严格的内存限制之间取得平衡，我设定了以下参数：</span></p>
 <ul>
-<li><strong>Sample Rate:</strong> 16,000Hz (16kHz), providing sufficient bandwidth for human-generated sounds while optimizing SRAM usage.</li>
-<li><strong>Bit Depth:</strong> 16-bit PCM.</li>
-<li><strong>Format:</strong> Standardised WAV files with a 44-byte RIFF header, ensuring compatibility with machine learning training platforms.</li>
-<li><strong>Storage:</strong> Automated file management on an SD card, including a <code>metadata.csv</code> log for ground-truth labelling.</li>
+<li><span class="t-en"><strong>Sample Rate:</strong> 16,000Hz (16kHz), providing sufficient bandwidth for human-generated sounds while optimizing SRAM usage.</span><span class="t-zh"><strong>采样率：</strong>16,000Hz（16kHz），对人发出的声音来说带宽足够，同时优化了 SRAM 的使用。</span></li>
+<li><span class="t-en"><strong>Bit Depth:</strong> 16-bit PCM.</span><span class="t-zh"><strong>位深：</strong>16 位 PCM。</span></li>
+<li><span class="t-en"><strong>Format:</strong> Standardised WAV files with a 44-byte RIFF header, ensuring compatibility with machine learning training platforms.</span><span class="t-zh"><strong>格式：</strong>带 44 字节 RIFF 文件头的标准 WAV 文件，保证和机器学习训练平台兼容。</span></li>
+<li><span class="t-en"><strong>Storage:</strong> Automated file management on an SD card, including a <code>metadata.csv</code> log for ground-truth labelling.</span><span class="t-zh"><strong>存储：</strong>在 SD 卡上自动管理文件，包括一份 <code>metadata.csv</code> 日志用于真实标签。</span></li>
 </ul>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-12-at-07.09.00-437x1024.png" width="437"/></figure>
-<h2>Methodology: Data Collection &amp; Quality Control</h2>
-<p>The reliability of a TinyML model is directly tied to the quality of its training data. My collection process followed strict protocols to minimize noise and bias:</p>
+<h2><span class="t-en">Methodology: Data Collection &amp; Quality Control</span><span class="t-zh">方法：数据采集与质量控制</span></h2>
+<p><span class="t-en">The reliability of a TinyML model is directly tied to the quality of its training data. My collection process followed strict protocols to minimize noise and bias:</span><span class="t-zh">TinyML 模型的可靠性直接取决于训练数据的质量。我的采集过程遵循严格的规程，尽量减少噪音和偏差：</span></p>
 <ul>
-<li><strong>Environmental Consistency:</strong> All samples were recorded at a fixed distance of <strong>20-30cm</strong> to maintain uniform amplitude.</li>
-<li><strong>Data Cleaning:</strong> I implemented a manual verification loop. For instance, when a “snap” sample was corrupted by ambient noise, it was immediately discarded and re-recorded.</li>
-<li><strong>Dataset Diversity:</strong> To prevent overfitting, I intentionally introduced slight variations in the intensity and pitch of each gesture, creating a more generalised representation for the model.</li>
+<li><span class="t-en"><strong>Environmental Consistency:</strong> All samples were recorded at a fixed distance of <strong>20-30cm</strong> to maintain uniform amplitude.</span><span class="t-zh"><strong>环境一致性：</strong>所有样本都在固定的 <strong>20–30 厘米</strong> 距离录制，保持振幅一致。</span></li>
+<li><span class="t-en"><strong>Data Cleaning:</strong> I implemented a manual verification loop. For instance, when a “snap” sample was corrupted by ambient noise, it was immediately discarded and re-recorded.</span><span class="t-zh"><strong>数据清理：</strong>我设了一个人工核查环节。比如当一个 “响指” 样本被环境噪音干扰时，会立刻删掉重录。</span></li>
+<li><span class="t-en"><strong>Dataset Diversity:</strong> To prevent overfitting, I intentionally introduced slight variations in the intensity and pitch of each gesture, creating a more generalised representation for the model.</span><span class="t-zh"><strong>数据集多样性：</strong>为了防止过拟合，我有意在每个动作的力度和音高上加入细微变化，让模型学到更有概括性的表示。</span></li>
 </ul>
-<h2>Analysis &amp; Critical Reflections</h2>
-<h3><strong>1. System Constraints</strong></h3>
-<p>The project highlights the severe memory and processing trade-offs in edge computing. At 16kHz, a 1-second mono clip consumes approximately 32KB of buffer space. Doubling the sample rate would have exhausted the available SRAM, illustrating why TinyML necessitates feature-efficient architectures over high-fidelity raw data.</p>
-<h3><strong>2. Bias and Representation</strong></h3>
-<p>A critical analysis of datasets like “Google Speech Commands” reveals a bias toward standard accents. This project acknowledges that small-scale datasets are prone to “algorithmic exclusion.” By practicing manual collection, I observed how easily specific demographics (e.g., children or non-native speakers) could be missed, emphasising the need for community-led, diverse data sourcing.</p>
-<h3><strong>3. Ethics of Edge Sensing</strong></h3>
-<p>The application of TinyML introduces a significant privacy advantage which is Data Locality. By processing audio directly on the sensor (the “edge”), the system avoids the privacy risks associated with cloud-based surveillance. This enables ethical applications, such as biodiversity monitoring or medical anomaly detection, where the “always-on” nature serves the user rather than data extraction.</p>
-<h3><strong>4. Future Integration: The ML Pipeline</strong></h3>
-<p>This dataset represents the first step in a complete TinyML deployment. The next phase involves:</p>
+<h2><span class="t-en">Analysis &amp; Critical Reflections</span><span class="t-zh">分析与批判性反思</span></h2>
+<h3><span class="t-en"><strong>1. System Constraints</strong></span><span class="t-zh"><strong>1. 系统限制</strong></span></h3>
+<p><span class="t-en">The project highlights the severe memory and processing trade-offs in edge computing. At 16kHz, a 1-second mono clip consumes approximately 32KB of buffer space. Doubling the sample rate would have exhausted the available SRAM, illustrating why TinyML necessitates feature-efficient architectures over high-fidelity raw data.</span><span class="t-zh">这个项目凸显了边缘计算在内存和处理能力上的严苛取舍。在 16kHz 下，一段 1 秒的单声道片段大约占用 32KB 缓冲区。如果把采样率翻倍，就会耗尽可用的 SRAM，这说明了为什么 TinyML 需要高效提取特征的架构，而不是高保真的原始数据。</span></p>
+<h3><span class="t-en"><strong>2. Bias and Representation</strong></span><span class="t-zh"><strong>2. 偏差与代表性</strong></span></h3>
+<p><span class="t-en">A critical analysis of datasets like “Google Speech Commands” reveals a bias toward standard accents. This project acknowledges that small-scale datasets are prone to “algorithmic exclusion.” By practicing manual collection, I observed how easily specific demographics (e.g., children or non-native speakers) could be missed, emphasising the need for community-led, diverse data sourcing.</span><span class="t-zh">对 “Google Speech Commands” 这类数据集的批判性分析显示，它们偏向标准口音。这个项目承认，小规模数据集很容易产生 “算法排斥”。通过亲手采集数据，我看到了特定人群（比如孩子或非母语者）有多容易被遗漏，这凸显了由社区主导、来源多样的数据采集的必要性。</span></p>
+<h3><span class="t-en"><strong>3. Ethics of Edge Sensing</strong></span><span class="t-zh"><strong>3. 边缘感知的伦理</strong></span></h3>
+<p><span class="t-en">The application of TinyML introduces a significant privacy advantage which is Data Locality. By processing audio directly on the sensor (the “edge”), the system avoids the privacy risks associated with cloud-based surveillance. This enables ethical applications, such as biodiversity monitoring or medical anomaly detection, where the “always-on” nature serves the user rather than data extraction.</span><span class="t-zh">TinyML 的应用带来了一个重要的隐私优势，就是数据本地化。直接在传感器上（也就是 “边缘”）处理音频，系统就避免了基于云端的监控所带来的隐私风险。这让一些合乎伦理的应用成为可能，比如生物多样性监测或医学异常检测，在这些应用里，“一直开着” 是为用户服务，而不是为了提取数据。</span></p>
+<h3><span class="t-en"><strong>4. Future Integration: The ML Pipeline</strong></span><span class="t-zh"><strong>4. 未来整合：机器学习流程</strong></span></h3>
+<p><span class="t-en">This dataset represents the first step in a complete TinyML deployment. The next phase involves:</span><span class="t-zh">这个数据集是完整 TinyML 部署的第一步。下一阶段包括：</span></p>
 <ol>
-<li><strong>Digital Signal Processing (DSP):</strong> Converting raw waveforms into <strong>Spectrograms</strong> or MFCCs.</li>
-<li><strong>Model Training:</strong> Utilising a Neural Network to classify the spectral patterns.</li>
-<li><strong>Deployment:</strong> Quantising the model to run in real-time on the ESP32-S3.</li>
+<li><span class="t-en"><strong>Digital Signal Processing (DSP):</strong> Converting raw waveforms into <strong>Spectrograms</strong> or MFCCs.</span><span class="t-zh"><strong>数字信号处理（DSP）：</strong>把原始波形转换成<strong>频谱图</strong>或 MFCC。</span></li>
+<li><span class="t-en"><strong>Model Training:</strong> Utilising a Neural Network to classify the spectral patterns.</span><span class="t-zh"><strong>模型训练：</strong>用神经网络对频谱模式进行分类。</span></li>
+<li><span class="t-en"><strong>Deployment:</strong> Quantising the model to run in real-time on the ESP32-S3.</span><span class="t-zh"><strong>部署：</strong>把模型量化，在 ESP32-S3 上实时运行。</span></li>
 </ol>
-    </article>
-    <nav class="post-nav"><a class="post-nav__item" href="week-8-reflection-2.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Week 9 reflection</span></a><a class="post-nav__item post-nav__item--next" href="final-project.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Final Project</span></a></nav>
+</article>
+    <nav class="post-nav"><a class="post-nav__item" href="week-8-reflection-2.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Week 9 reflection</span><span class="t-zh">第 9 周反思</span></span></a><a class="post-nav__item post-nav__item--next" href="final-project.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Final Project</span><span class="t-zh">期末项目</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

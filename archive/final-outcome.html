@@ -39,149 +39,149 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/ci"><span class="t-en">year 2 · creative industries</span><span class="t-zh">二年级 · 创意产业</span></a></p>
-      <h1 class="post__title">Final Outcome</h1>
+      <h1 class="post__title"><span class="t-en">Final Outcome</span><span class="t-zh">最终成果</span></h1>
       <p class="post__meta"><span class="t-en">22 may 2026</span><span class="t-zh">2026 年 5 月 22 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h3><strong>Interactive System</strong></h3>
-<p>The final outcome of the project focuses on the development of the globe-based data visualisation interface, which acts as the main entry point for exploring global environmental datasets within the TeleAgriculture system.</p>
-<p>This section was primarily my responsibility, and it was developed after the final Figma prototype was reviewed and discussed with Julian. Based on this feedback, we decided to prioritise the implementation of the interactive globe visualisation as the core functional layer of the system, as it effectively connects geographical context with environmental data narratives.</p>
-<p>The globe interface was built as a real-time interactive mapping system, allowing users to explore global environmental conditions through spatial navigation. The visual design follows a dark, radar-like aesthetic, with neon green highlights representing active data nodes. These nodes are positioned on countries across the globe and act as entry points into deeper datasets.</p>
+<h3><span class="t-en"><strong>Interactive System</strong></span><span class="t-zh"><strong>交互系统</strong></span></h3>
+<p><span class="t-en">The final outcome of the project focuses on the development of the globe-based data visualisation interface, which acts as the main entry point for exploring global environmental datasets within the TeleAgriculture system.</span><span class="t-zh">项目的最终成果聚焦于开发基于地球仪的数据可视化界面，它是在 TeleAgriculture 系统中探索全球环境数据集的主要入口。</span></p>
+<p><span class="t-en">This section was primarily my responsibility, and it was developed after the final Figma prototype was reviewed and discussed with Julian. Based on this feedback, we decided to prioritise the implementation of the interactive globe visualisation as the core functional layer of the system, as it effectively connects geographical context with environmental data narratives.</span><span class="t-zh">这一部分主要由我负责，是在最终的 Figma 原型经过和 Julian 的审阅和讨论之后开发的。根据这次反馈，我们决定优先把交互式地球可视化做成系统的核心功能层，因为它有效地把地理语境和环境数据叙事连接了起来。</span></p>
+<p><span class="t-en">The globe interface was built as a real-time interactive mapping system, allowing users to explore global environmental conditions through spatial navigation. The visual design follows a dark, radar-like aesthetic, with neon green highlights representing active data nodes. These nodes are positioned on countries across the globe and act as entry points into deeper datasets.</span><span class="t-zh">地球界面被做成一个实时的交互式地图系统，让用户通过空间导航探索全球的环境状况。视觉设计采用深色、类似雷达的美学，用荧光绿高亮表示活跃的数据节点。这些节点分布在全球各个国家上，作为进入更深层数据集的入口。</span></p>
 <figure><img alt="" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.00.45-1-1024x607.png" width="1024"/></figure>
-<h3><strong>Time-Based Data Interaction</strong></h3>
-<p>A key interaction feature of this system is the time slider located at the bottom of the interface, which allows users to move between historical data and predictive future models. This design decision was directly informed by the collaboration with Omar and Vidula. Omar’s work on data collection and archiving provided the historical dataset structure, while Vidula’s predictive modelling enabled the integration of future forecasting. By embedding both datasets into a single temporal interface, the globe becomes a dynamic system that visualises change over time rather than static geographic information.</p>
-<h3><strong>Country-Level Interaction &amp; Data Exploration</strong></h3>
-<p>When users click on a highlighted country node, the system transitions into a country-specific data view, where a contextual information panel appears above the globe.</p>
+<h3><span class="t-en"><strong>Time-Based Data Interaction</strong></span><span class="t-zh"><strong>基于时间的数据交互</strong></span></h3>
+<p><span class="t-en">A key interaction feature of this system is the time slider located at the bottom of the interface, which allows users to move between historical data and predictive future models. This design decision was directly informed by the collaboration with Omar and Vidula. Omar’s work on data collection and archiving provided the historical dataset structure, while Vidula’s predictive modelling enabled the integration of future forecasting. By embedding both datasets into a single temporal interface, the globe becomes a dynamic system that visualises change over time rather than static geographic information.</span><span class="t-zh">这个系统的一个关键交互功能，是位于界面底部的时间滑块，让用户在历史数据和预测性的未来模型之间切换。这个设计决定直接来自和 Omar、Vidula 的合作。Omar 在数据收集和归档方面的工作提供了历史数据集的结构，而 Vidula 的预测建模让未来预测得以整合进来。把两个数据集嵌入同一个时间界面后，地球变成了一个可视化随时间变化的动态系统，而不只是静态的地理信息。</span></p>
+<h3><span class="t-en"><strong>Country-Level Interaction &amp; Data Exploration</strong></span><span class="t-zh"><strong>国家层级的交互与数据探索</strong></span></h3>
+<p><span class="t-en">When users click on a highlighted country node, the system transitions into a country-specific data view, where a contextual information panel appears above the globe.</span><span class="t-zh">当用户点击一个高亮的国家节点时，系统会切换到该国家的数据视图，地球上方会出现一个相关的信息面板。</span></p>
 <figure><img alt="" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.01.13-1-1024x607.png" width="1024"/></figure>
-<p>This popup card presents key information including:</p>
+<p><span class="t-en">This popup card presents key information including:</span><span class="t-zh">这张弹出卡片呈现的关键信息包括：</span></p>
 <ul>
-<li>The selected country name and ISO code</li>
-<li>The selected year (linked directly to the global time slider)</li>
-<li>A dataset classification label (Environmental / prediction dataset node)</li>
-<li>A primary action button leading to deeper data exploration (“Detail”)</li>
+<li><span class="t-en">The selected country name and ISO code</span><span class="t-zh">所选国家的名称和 ISO 代码</span></li>
+<li><span class="t-en">The selected year (linked directly to the global time slider)</span><span class="t-zh">所选年份（直接和全局时间滑块关联）</span></li>
+<li><span class="t-en">A dataset classification label (Environmental / prediction dataset node)</span><span class="t-zh">数据集分类标签（环境／预测数据集节点）</span></li>
+<li><span class="t-en">A primary action button leading to deeper data exploration (“Detail”)</span><span class="t-zh">一个通往更深层数据探索的主要操作按钮（“Detail”）</span></li>
 </ul>
-<p>This interaction design creates a clear hierarchical flow:<br/><strong>Global overview → Country selection → Temporal dataset exploration → Detailed data view</strong></p>
-<p>The popup system was designed to maintain spatial awareness, ensuring that users always understand their position within the global dataset while still being able to access detailed information.</p>
-<h3><strong>City-Level Data Exploration (Design Refined by Nana)</strong></h3>
+<p><span class="t-en">This interaction design creates a clear hierarchical flow:<br/><strong>Global overview → Country selection → Temporal dataset exploration → Detailed data view</strong></span><span class="t-zh">这种交互设计形成了一个清楚的层级流程：<br/><strong>全球概览 → 选择国家 → 按时间探索数据集 → 详细数据视图</strong></span></p>
+<p><span class="t-en">The popup system was designed to maintain spatial awareness, ensuring that users always understand their position within the global dataset while still being able to access detailed information.</span><span class="t-zh">弹窗系统的设计保持了空间感，确保用户在获取详细信息的同时，始终清楚自己在全球数据集中的位置。</span></p>
+<h3><span class="t-en"><strong>City-Level Data Exploration (Design Refined by Nana)</strong></span><span class="t-zh"><strong>城市层级的数据探索（由 Nana 完善设计）</strong></span></h3>
 <figure><img alt="" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-13.52.37-1-1024x607.png" width="1024"/></figure>
-<p>This section was originally designed as part of the interaction flow I developed for transitioning from the globe interface into country-specific dashboards. It defines the structural logic of moving from global selection to city-level environmental data nodes, where users can explore individual urban monitoring points such as Baldwinsville (USA).</p>
-<p>After I passed on the initial dashboard and interaction structure, Nana further refined and developed this section, improving both the visual hierarchy and interaction clarity while maintaining the overall design language of the system.</p>
-<p>In the refined version, each city node is presented as an interactive data point within a geographically isolated country view. When selected, the node opens a contextual information panel that provides key operational controls and identity information, including:</p>
+<p><span class="t-en">This section was originally designed as part of the interaction flow I developed for transitioning from the globe interface into country-specific dashboards. It defines the structural logic of moving from global selection to city-level environmental data nodes, where users can explore individual urban monitoring points such as Baldwinsville (USA).</span><span class="t-zh">这一部分最初是我开发的交互流程的一部分，用来从地球界面过渡到各个国家的仪表盘。它定义了从全球选择到城市级环境数据节点的结构逻辑，用户可以在这里探索单个城市监测点，比如美国的 Baldwinsville。</span></p>
+<p><span class="t-en">After I passed on the initial dashboard and interaction structure, Nana further refined and developed this section, improving both the visual hierarchy and interaction clarity while maintaining the overall design language of the system.</span><span class="t-zh">在我交接了最初的仪表盘和交互结构之后，Nana 进一步完善和开发了这一部分，在保持系统整体设计语言的同时，改进了视觉层级和交互的清晰度。</span></p>
+<p><span class="t-en">In the refined version, each city node is presented as an interactive data point within a geographically isolated country view. When selected, the node opens a contextual information panel that provides key operational controls and identity information, including:</span><span class="t-zh">在完善后的版本中，每个城市节点在一个单独呈现的国家视图里显示为一个可交互的数据点。选中后，节点会打开一个相关的信息面板，提供关键的操作控件和身份信息，包括：</span></p>
 <ul>
-<li>City name and classification (CITY NODE)</li>
-<li>Access options for Detail View and Dashboard View</li>
-<li>Navigation controls such as close and back functions</li>
+<li><span class="t-en">City name and classification (CITY NODE)</span><span class="t-zh">城市名称和分类（CITY NODE）</span></li>
+<li><span class="t-en">Access options for Detail View and Dashboard View</span><span class="t-zh">进入详情视图和仪表盘视图的选项</span></li>
+<li><span class="t-en">Navigation controls such as close and back functions</span><span class="t-zh">关闭和返回等导航控件</span></li>
 </ul>
-<p>To enhance spatial awareness during deep navigation, a miniature globe preview is also integrated into the interface, allowing users to maintain a sense of global positioning while focusing on localised data exploration.</p>
-<p>This refinement strengthens the overall system by improving usability and ensuring consistency across hierarchical data levels, bridging global-scale visualisation with city-level analytical interaction.</p>
-<h3><strong>Dashboard System (Nana’s Contribution &amp; Integration)</strong></h3>
-<p>Following the development of the globe-based visualisation system, the project was extended through the creation of a detailed data dashboard interface, which was developed by Nana. This stage was built directly on top of the interaction flow I designed, where users select a country on the globe and enter a contextual data environment through the popup system.</p>
-<p>The dashboard system acts as the second layer of the data experience, translating geographic selection into detailed environmental and urban-scale insights. While I focused on the global and country-level visualisation, Nana developed the deeper analytical interface, ensuring continuity across the entire user journey.</p>
-<h3><strong>Country Overview </strong></h3>
+<p><span class="t-en">To enhance spatial awareness during deep navigation, a miniature globe preview is also integrated into the interface, allowing users to maintain a sense of global positioning while focusing on localised data exploration.</span><span class="t-zh">为了在深入浏览时增强空间感，界面里还整合了一个迷你地球预览，让用户在专注于本地数据探索的同时，仍能保持对全球位置的感知。</span></p>
+<p><span class="t-en">This refinement strengthens the overall system by improving usability and ensuring consistency across hierarchical data levels, bridging global-scale visualisation with city-level analytical interaction.</span><span class="t-zh">这次完善通过提升可用性、确保不同数据层级之间的一致性，加强了整个系统，把全球尺度的可视化和城市层级的分析交互连接了起来。</span></p>
+<h3><span class="t-en"><strong>Dashboard System (Nana’s Contribution &amp; Integration)</strong></span><span class="t-zh"><strong>仪表盘系统（Nana 的贡献与整合）</strong></span></h3>
+<p><span class="t-en">Following the development of the globe-based visualisation system, the project was extended through the creation of a detailed data dashboard interface, which was developed by Nana. This stage was built directly on top of the interaction flow I designed, where users select a country on the globe and enter a contextual data environment through the popup system.</span><span class="t-zh">在基于地球的可视化系统开发完成之后，项目通过一个详细的数据仪表盘界面得到了扩展，这部分由 Nana 开发。这一阶段直接建立在我设计的交互流程之上：用户在地球上选择一个国家，再通过弹窗系统进入相关的数据环境。</span></p>
+<p><span class="t-en">The dashboard system acts as the second layer of the data experience, translating geographic selection into detailed environmental and urban-scale insights. While I focused on the global and country-level visualisation, Nana developed the deeper analytical interface, ensuring continuity across the entire user journey.</span><span class="t-zh">仪表盘系统是数据体验的第二层，把地理上的选择转化为详细的环境和城市尺度的洞察。我专注于全球和国家层级的可视化，Nana 则开发了更深层的分析界面，确保整个用户旅程的连贯。</span></p>
+<h3><span class="t-en"><strong>Country Overview </strong></span><span class="t-zh"><strong>国家概览</strong></span></h3>
 <figure><img alt="" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.02.32-1024x578.png" width="1024"/></figure>
-<p>The country overview is triggered after selecting a country node from the globe interface. It presents a structured breakdown of regional environmental conditions, starting from a city-level overview map with key monitoring locations.</p>
-<p>At the top of the interface, the system displays the selected region name (e.g. <em>“Lomé, TG Overview”</em>) alongside a LIVE STREAMING status indicator and a unique Kit ID, reinforcing the idea of real-time sensor connectivity. A light mode toggle is also included, supporting flexible visual accessibility.</p>
-<p>The central map focuses on the selected country (Togo), highlighting key urban monitoring nodes such as Lomé and Sokodé. This ensures continuity from the globe interaction, where users previously selected the country at a global scale.</p>
-<h3><strong>Environmental Data Modules</strong></h3>
+<p><span class="t-en">The country overview is triggered after selecting a country node from the globe interface. It presents a structured breakdown of regional environmental conditions, starting from a city-level overview map with key monitoring locations.</span><span class="t-zh">在地球界面选择一个国家节点之后，会触发国家概览。它从一张标有主要监测地点的城市级概览地图开始，结构化地呈现该地区的环境状况。</span></p>
+<p><span class="t-en">At the top of the interface, the system displays the selected region name (e.g. <em>“Lomé, TG Overview”</em>) alongside a LIVE STREAMING status indicator and a unique Kit ID, reinforcing the idea of real-time sensor connectivity. A light mode toggle is also included, supporting flexible visual accessibility.</span><span class="t-zh">界面顶部显示所选地区的名称（比如 <em>“Lomé, TG Overview”</em>），旁边是一个 LIVE STREAMING 状态指示和一个唯一的 Kit ID，强调实时传感器连接的理念。界面还包含一个浅色模式开关，支持灵活的视觉无障碍需求。</span></p>
+<p><span class="t-en">The central map focuses on the selected country (Togo), highlighting key urban monitoring nodes such as Lomé and Sokodé. This ensures continuity from the globe interaction, where users previously selected the country at a global scale.</span><span class="t-zh">中央的地图聚焦于所选国家（多哥），高亮洛美和索科德这样的主要城市监测节点。这确保了和地球交互之间的连续性，用户之前正是在全球尺度上选择了这个国家。</span></p>
+<h3><span class="t-en"><strong>Environmental Data Modules</strong></span><span class="t-zh"><strong>环境数据模块</strong></span></h3>
 <figure><img alt="" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.02.51-1024x578.png" width="1024"/></figure>
-<p>Below the map, the dashboard presents multiple structured data blocks:</p>
+<p><span class="t-en">Below the map, the dashboard presents multiple structured data blocks:</span><span class="t-zh">地图下方，仪表盘呈现多个结构化的数据模块：</span></p>
 <ul>
-<li><strong>Live Weather Panel</strong>: showing real-time temperature, humidity, wind speed, and general weather conditions</li>
-<li><strong>Drought Risk Assessment</strong>: a scored environmental risk system visualised through a circular indicator and a 30-day precipitation trend chart</li>
-<li><strong>Sensor Status &amp; Sync Information</strong>: displaying device health, last synchronisation date, and system status indicators</li>
+<li><span class="t-en"><strong>Live Weather Panel</strong>: showing real-time temperature, humidity, wind speed, and general weather conditions</span><span class="t-zh"><strong>实时天气面板</strong>：显示实时的温度、湿度、风速和总体天气状况</span></li>
+<li><span class="t-en"><strong>Drought Risk Assessment</strong>: a scored environmental risk system visualised through a circular indicator and a 30-day precipitation trend chart</span><span class="t-zh"><strong>干旱风险评估</strong>：一个打分式的环境风险系统，用一个圆形指示器和一张 30 天降水趋势图来可视化</span></li>
+<li><span class="t-en"><strong>Sensor Status &amp; Sync Information</strong>: displaying device health, last synchronisation date, and system status indicators</span><span class="t-zh"><strong>传感器状态与同步信息</strong>：显示设备健康状况、最后一次同步日期和系统状态指示</span></li>
 </ul>
-<p>These modules transform abstract environmental datasets into readable and actionable insights, maintaining a balance between scientific accuracy and visual clarity.</p>
-<h3><strong>Data Drill-down System (Detail &amp; Dashboard Views – Nana’s Implementation)</strong></h3>
-<p>Following the country-level interaction design that I developed within the globe visualisation system, Nana further extended the interface into a more detailed data drill-down structure, consisting of two key layers: the Raw Data View and the Dashboard View. These pages are accessed through the “Detail” and “Dashboard” actions within the country overview interface, completing the full interaction pathway from global exploration to in-depth environmental analysis.</p>
-<h3><strong>Raw Data View (Environmental Data Layer)</strong></h3>
+<p><span class="t-en">These modules transform abstract environmental datasets into readable and actionable insights, maintaining a balance between scientific accuracy and visual clarity.</span><span class="t-zh">这些模块把抽象的环境数据集转化为可读、可行动的洞察，在科学准确性和视觉清晰度之间取得平衡。</span></p>
+<h3><span class="t-en"><strong>Data Drill-down System (Detail &amp; Dashboard Views – Nana’s Implementation)</strong></span><span class="t-zh"><strong>数据逐层深入系统（详情与仪表盘视图，由 Nana 实现）</strong></span></h3>
+<p><span class="t-en">Following the country-level interaction design that I developed within the globe visualisation system, Nana further extended the interface into a more detailed data drill-down structure, consisting of two key layers: the Raw Data View and the Dashboard View. These pages are accessed through the “Detail” and “Dashboard” actions within the country overview interface, completing the full interaction pathway from global exploration to in-depth environmental analysis.</span><span class="t-zh">在我于地球可视化系统中开发的国家层级交互设计的基础上，Nana 进一步把界面扩展成一个更详细的数据逐层深入结构，包括两个关键层级：原始数据视图和仪表盘视图。这些页面通过国家概览界面中的 “Detail” 和 “Dashboard” 操作进入，完成了从全球探索到深入环境分析的完整交互路径。</span></p>
+<h3><span class="t-en"><strong>Raw Data View (Environmental Data Layer)</strong></span><span class="t-zh"><strong>原始数据视图（环境数据层）</strong></span></h3>
 <figure><img alt="" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.02.58-1024x578.png" width="1024"/></figure>
 <figure><img alt="" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.03.00-1024x578.png" width="1024"/></figure>
-<p>The Raw Data page represents the first level of detailed information after selecting a country node. It maintains the same visual language as the rest of the system, using a dark, high-contrast interface with neon green highlights to reinforce real-time monitoring.</p>
-<p>At the top of the interface, the system displays the selected location (e.g. <em>“Lomé, TG Details”</em>) alongside a LIVE STREAMING indicator and device ID, reinforcing the idea of continuous environmental data flow.</p>
-<p>The page presents multiple structured data modules:</p>
+<p><span class="t-en">The Raw Data page represents the first level of detailed information after selecting a country node. It maintains the same visual language as the rest of the system, using a dark, high-contrast interface with neon green highlights to reinforce real-time monitoring.</span><span class="t-zh">原始数据页面是选择国家节点之后的第一层详细信息。它和系统其他部分保持同样的视觉语言，用深色、高对比的界面和荧光绿高亮来强调实时监测。</span></p>
+<p><span class="t-en">At the top of the interface, the system displays the selected location (e.g. <em>“Lomé, TG Details”</em>) alongside a LIVE STREAMING indicator and device ID, reinforcing the idea of continuous environmental data flow.</span><span class="t-zh">界面顶部显示所选地点（比如 <em>“Lomé, TG Details”</em>），旁边是 LIVE STREAMING 指示和设备 ID，强调环境数据持续流动的理念。</span></p>
+<p><span class="t-en">The page presents multiple structured data modules:</span><span class="t-zh">页面呈现多个结构化的数据模块：</span></p>
 <ul>
-<li><strong>Live Weather Panel</strong>: displaying real-time temperature, humidity, wind speed, and weather conditions</li>
-<li><strong>Drought Risk Assessment</strong>: including risk scoring, precipitation averages, evaporation rates, and a 30-day precipitation trend visualisation</li>
-<li><strong>Device &amp; Sync Information</strong>: showing system status, last synchronisation timestamps, and operational health indicators</li>
-<li><strong>Atmospheric Data Layer</strong>: introducing deeper environmental metrics such as ambient temperature and humidity</li>
+<li><span class="t-en"><strong>Live Weather Panel</strong>: displaying real-time temperature, humidity, wind speed, and weather conditions</span><span class="t-zh"><strong>实时天气面板</strong>：显示实时的温度、湿度、风速和天气状况</span></li>
+<li><span class="t-en"><strong>Drought Risk Assessment</strong>: including risk scoring, precipitation averages, evaporation rates, and a 30-day precipitation trend visualisation</span><span class="t-zh"><strong>干旱风险评估</strong>：包括风险评分、平均降水量、蒸发速率，以及 30 天降水趋势的可视化</span></li>
+<li><span class="t-en"><strong>Device &amp; Sync Information</strong>: showing system status, last synchronisation timestamps, and operational health indicators</span><span class="t-zh"><strong>设备与同步信息</strong>：显示系统状态、最后一次同步的时间戳和运行健康指标</span></li>
+<li><span class="t-en"><strong>Atmospheric Data Layer</strong>: introducing deeper environmental metrics such as ambient temperature and humidity</span><span class="t-zh"><strong>大气数据层</strong>：引入环境温度和湿度这样更深层的环境指标</span></li>
 </ul>
-<p>Additionally, a miniature preview of the full interface is retained in the corner, supporting spatial orientation during navigation.</p>
-<p>This layer focuses on exposing <strong>raw environmental sensor outputs</strong>, allowing users to inspect data at a granular level before moving into analytical interpretation.</p>
-<h3><strong>Dashboard View (Analytical Layer)</strong></h3>
+<p><span class="t-en">Additionally, a miniature preview of the full interface is retained in the corner, supporting spatial orientation during navigation.</span><span class="t-zh">此外，角落里保留了完整界面的迷你预览，在浏览时帮助用户保持空间方位感。</span></p>
+<p><span class="t-en">This layer focuses on exposing <strong>raw environmental sensor outputs</strong>, allowing users to inspect data at a granular level before moving into analytical interpretation.</span><span class="t-zh">这一层专注于呈现<strong>原始的环境传感器输出</strong>，让用户在进入分析解读之前，先细致地查看数据。</span></p>
+<h3><span class="t-en"><strong>Dashboard View (Analytical Layer)</strong></span><span class="t-zh"><strong>仪表盘视图（分析层）</strong></span></h3>
 <figure><img alt="" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.03.09-1024x578.png" width="1024"/></figure>
 <figure><img alt="" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.03.12-1024x578.png" width="1024"/></figure>
-<p>The Dashboard page builds on the raw data layer by transforming environmental readings into structured analytical summaries. It is designed for interpretation, comparison, and system-level monitoring rather than raw inspection.</p>
-<p>The interface includes several key analytical modules:</p>
+<p><span class="t-en">The Dashboard page builds on the raw data layer by transforming environmental readings into structured analytical summaries. It is designed for interpretation, comparison, and system-level monitoring rather than raw inspection.</span><span class="t-zh">仪表盘页面建立在原始数据层之上，把环境读数转化为结构化的分析摘要。它是为解读、比较和系统层面的监测而设计的，而不是为了查看原始数据。</span></p>
+<p><span class="t-en">The interface includes several key analytical modules:</span><span class="t-zh">界面包括几个关键的分析模块：</span></p>
 <ul>
-<li><strong>System Efficiency Trend (24H Performance)</strong>: visualising system stability over time with an average efficiency indicator (Avg: 98.2%)</li>
-<li><strong>Ambient Temperature Analytics</strong>: summarising minimum, average, and maximum values alongside a 24-hour distribution graph</li>
-<li><strong>Humidity Analytics Panel</strong>: presenting similar statistical breakdowns with a clear “HIGH” status indicator</li>
-<li><strong>Relative Environmental Comparison</strong>: a dual-metric visualisation comparing temperature and humidity trends side by side</li>
+<li><span class="t-en"><strong>System Efficiency Trend (24H Performance)</strong>: visualising system stability over time with an average efficiency indicator (Avg: 98.2%)</span><span class="t-zh"><strong>系统效率趋势（24 小时表现）</strong>：用平均效率指标（Avg: 98.2%）可视化系统随时间的稳定性</span></li>
+<li><span class="t-en"><strong>Ambient Temperature Analytics</strong>: summarising minimum, average, and maximum values alongside a 24-hour distribution graph</span><span class="t-zh"><strong>环境温度分析</strong>：汇总最小值、平均值和最大值，并配有一张 24 小时分布图</span></li>
+<li><span class="t-en"><strong>Humidity Analytics Panel</strong>: presenting similar statistical breakdowns with a clear “HIGH” status indicator</span><span class="t-zh"><strong>湿度分析面板</strong>：呈现类似的统计细分，并有一个清楚的 “HIGH” 状态指示</span></li>
+<li><span class="t-en"><strong>Relative Environmental Comparison</strong>: a dual-metric visualisation comparing temperature and humidity trends side by side</span><span class="t-zh"><strong>相对环境比较</strong>：一个并排比较温度和湿度趋势的双指标可视化</span></li>
 </ul>
-<p>This layer shifts the system from data observation to data interpretation, enabling users to understand environmental conditions at a glance rather than through raw values.</p>
-<h3><strong>Landing Interface (System Entry Page – Nana’s Implementation)</strong></h3>
-<p>In addition to extending the dashboard system, Nana also designed the entry interface of the TeleAgriculture web application, which functions as the first interaction point for users entering the platform. This page establishes the visual identity, system purpose, and interaction tone before users access the main globe-based visualisation system.</p>
+<p><span class="t-en">This layer shifts the system from data observation to data interpretation, enabling users to understand environmental conditions at a glance rather than through raw values.</span><span class="t-zh">这一层让系统从数据观察转向数据解读，让用户一眼就能理解环境状况，而不需要通过原始数值。</span></p>
+<h3><span class="t-en"><strong>Landing Interface (System Entry Page – Nana’s Implementation)</strong></span><span class="t-zh"><strong>着陆界面（系统入口页面，由 Nana 实现）</strong></span></h3>
+<p><span class="t-en">In addition to extending the dashboard system, Nana also designed the entry interface of the TeleAgriculture web application, which functions as the first interaction point for users entering the platform. This page establishes the visual identity, system purpose, and interaction tone before users access the main globe-based visualisation system.</span><span class="t-zh">除了扩展仪表盘系统，Nana 还设计了 TeleAgriculture 网页应用的入口界面，它是用户进入平台的第一个交互点。在用户进入主要的地球可视化系统之前，这个页面确立了视觉身份、系统目的和交互基调。</span></p>
 <figure><img alt="" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.00.35-1024x607.png" width="1024"/></figure>
-<p>A key feature introduced in this stage is the theme switching capability, allowing users to toggle between a dark and light interface mode. This adds accessibility and flexibility to the system while maintaining the same core visual language across different viewing conditions.</p>
+<p><span class="t-en">A key feature introduced in this stage is the theme switching capability, allowing users to toggle between a dark and light interface mode. This adds accessibility and flexibility to the system while maintaining the same core visual language across different viewing conditions.</span><span class="t-zh">这一阶段引入的一个关键功能是主题切换，让用户在深色和浅色界面模式之间切换。这为系统增加了无障碍性和灵活性，同时在不同的观看条件下保持同样的核心视觉语言。</span></p>
 <figure><img alt="" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.02.36-1024x578.png" width="1024"/></figure>
-<h3><strong>Final Outcome Summary – TeleAgriculture System</strong></h3>
-<p>The final outcome of the TeleAgriculture project is a multi-layered interactive web application that combines global data visualisation, environmental analytics, and a hardware-based monitoring ecosystem. The system was developed collaboratively, with each team member contributing to different layers of the platform. My primary focus was the globe-based visualisation system and interaction architecture, while Nana developed and extended the dashboard, data analysis layers, and entry interface, ensuring a coherent end-to-end user experience.</p>
-<p>The final system operates as a unified digital ecosystem that connects geographical exploration, real-time environmental data, and predictive analytics through a consistent visual and interaction language.</p>
-<h3><strong>Core System Structure</strong></h3>
-<p>The platform is structured around a progressive interaction flow:</p>
-<p><strong>Landing Page → Globe Visualisation → Country Selection → Data Popup → Raw Data View → Analytical Dashboard</strong></p>
-<p>This structure allows users to gradually move from a global overview of agricultural conditions into highly detailed, location-specific environmental data.</p>
-<h3><strong>Globe-Based Visualisation (My Contribution)</strong></h3>
-<p>The central component of the system is the interactive 3D globe interface, which I designed and implemented using React and react-globe.gl. This interface allows users to explore global environmental conditions through spatial interaction.</p>
-<p>Key features include:</p>
+<h3><span class="t-en"><strong>Final Outcome Summary – TeleAgriculture System</strong></span><span class="t-zh"><strong>最终成果总结：TeleAgriculture 系统</strong></span></h3>
+<p><span class="t-en">The final outcome of the TeleAgriculture project is a multi-layered interactive web application that combines global data visualisation, environmental analytics, and a hardware-based monitoring ecosystem. The system was developed collaboratively, with each team member contributing to different layers of the platform. My primary focus was the globe-based visualisation system and interaction architecture, while Nana developed and extended the dashboard, data analysis layers, and entry interface, ensuring a coherent end-to-end user experience.</span><span class="t-zh">TeleAgriculture 项目的最终成果是一个多层次的交互式网页应用，结合了全球数据可视化、环境分析和一个基于硬件的监测生态系统。系统由团队协作开发，每个成员负责平台的不同层级。我主要负责基于地球的可视化系统和交互架构，而 Nana 开发和扩展了仪表盘、数据分析层和入口界面，确保了连贯的端到端用户体验。</span></p>
+<p><span class="t-en">The final system operates as a unified digital ecosystem that connects geographical exploration, real-time environmental data, and predictive analytics through a consistent visual and interaction language.</span><span class="t-zh">最终的系统作为一个统一的数字生态系统运作，通过一致的视觉和交互语言，把地理探索、实时环境数据和预测分析连接在一起。</span></p>
+<h3><span class="t-en"><strong>Core System Structure</strong></span><span class="t-zh"><strong>核心系统结构</strong></span></h3>
+<p><span class="t-en">The platform is structured around a progressive interaction flow:</span><span class="t-zh">平台围绕一个渐进的交互流程组织：</span></p>
+<p><span class="t-en"><strong>Landing Page → Globe Visualisation → Country Selection → Data Popup → Raw Data View → Analytical Dashboard</strong></span><span class="t-zh"><strong>着陆页 → 地球可视化 → 选择国家 → 数据弹窗 → 原始数据视图 → 分析仪表盘</strong></span></p>
+<p><span class="t-en">This structure allows users to gradually move from a global overview of agricultural conditions into highly detailed, location-specific environmental data.</span><span class="t-zh">这个结构让用户从农业状况的全球概览，逐步深入到非常详细、针对具体地点的环境数据。</span></p>
+<h3><span class="t-en"><strong>Globe-Based Visualisation (My Contribution)</strong></span><span class="t-zh"><strong>基于地球的可视化（我的贡献）</strong></span></h3>
+<p><span class="t-en">The central component of the system is the interactive 3D globe interface, which I designed and implemented using React and react-globe.gl. This interface allows users to explore global environmental conditions through spatial interaction.</span><span class="t-zh">系统的核心组件是可交互的 3D 地球界面，由我用 React 和 react-globe.gl 设计并实现。这个界面让用户通过空间交互探索全球的环境状况。</span></p>
+<p><span class="t-en">Key features include:</span><span class="t-zh">主要功能包括：</span></p>
 <ul>
-<li>A dark, radar-inspired visual style with neon green data nodes</li>
-<li>Clickable country markers representing environmental data locations</li>
-<li>A time slider enabling transitions between historical data and predictive future models</li>
-<li>A country-level popup system providing contextual dataset access</li>
+<li><span class="t-en">A dark, radar-inspired visual style with neon green data nodes</span><span class="t-zh">深色、受雷达启发的视觉风格，配荧光绿的数据节点</span></li>
+<li><span class="t-en">Clickable country markers representing environmental data locations</span><span class="t-zh">代表环境数据地点、可点击的国家标记</span></li>
+<li><span class="t-en">A time slider enabling transitions between historical data and predictive future models</span><span class="t-zh">一个时间滑块，可以在历史数据和预测性的未来模型之间切换</span></li>
+<li><span class="t-en">A country-level popup system providing contextual dataset access</span><span class="t-zh">一个国家层级的弹窗系统，提供相关数据集的入口</span></li>
 </ul>
-<p>This layer establishes the spatial foundation of the system, translating abstract environmental datasets into a navigable global interface.</p>
-<h3><strong>Dashboard &amp; Data Layers (Nana’s Contribution)</strong></h3>
-<p>Building on the interaction structure, Nana developed a series of structured analytical dashboards that extend the user journey into deeper levels of data interpretation.</p>
-<p>These include:</p>
+<p><span class="t-en">This layer establishes the spatial foundation of the system, translating abstract environmental datasets into a navigable global interface.</span><span class="t-zh">这一层奠定了系统的空间基础，把抽象的环境数据集转化成一个可以浏览的全球界面。</span></p>
+<h3><span class="t-en"><strong>Dashboard &amp; Data Layers (Nana’s Contribution)</strong></span><span class="t-zh"><strong>仪表盘与数据层（Nana 的贡献）</strong></span></h3>
+<p><span class="t-en">Building on the interaction structure, Nana developed a series of structured analytical dashboards that extend the user journey into deeper levels of data interpretation.</span><span class="t-zh">在交互结构的基础上，Nana 开发了一系列结构化的分析仪表盘，把用户旅程延伸到更深层的数据解读。</span></p>
+<p><span class="t-en">These include:</span><span class="t-zh">包括：</span></p>
 <ul>
-<li><strong>Country Overview Dashboard</strong>: real-time weather, drought risk analysis, and sensor status</li>
-<li><strong>Raw Data View</strong>: detailed environmental readings and device-level information</li>
-<li><strong>Dashboard Analytics View</strong>: system performance, temperature/humidity statistics, and comparative trends</li>
-<li><strong>City-Level Data Exploration</strong>: refined node-based navigation with contextual popups</li>
+<li><span class="t-en"><strong>Country Overview Dashboard</strong>: real-time weather, drought risk analysis, and sensor status</span><span class="t-zh"><strong>国家概览仪表盘</strong>：实时天气、干旱风险分析和传感器状态</span></li>
+<li><span class="t-en"><strong>Raw Data View</strong>: detailed environmental readings and device-level information</span><span class="t-zh"><strong>原始数据视图</strong>：详细的环境读数和设备层面的信息</span></li>
+<li><span class="t-en"><strong>Dashboard Analytics View</strong>: system performance, temperature/humidity statistics, and comparative trends</span><span class="t-zh"><strong>仪表盘分析视图</strong>：系统表现、温湿度统计和对比趋势</span></li>
+<li><span class="t-en"><strong>City-Level Data Exploration</strong>: refined node-based navigation with contextual popups</span><span class="t-zh"><strong>城市层级的数据探索</strong>：完善后的基于节点的导航，配有相关的弹窗</span></li>
 </ul>
-<p>Together, these layers transform raw sensor outputs into structured, readable environmental intelligence.</p>
-<h3><strong>System Entry Interface</strong></h3>
-<p>Nana also designed the landing page, which introduces the platform’s identity, key statistics, and system purpose. It establishes the branding of TeleAgriculture as a global environmental intelligence platform, and provides a clear entry point into the system through a “GET STARTED” interaction.</p>
-<h3><strong>Design Philosophy</strong></h3>
-<p>Across all modules, the system maintains a consistent design language based on:</p>
+<p><span class="t-en">Together, these layers transform raw sensor outputs into structured, readable environmental intelligence.</span><span class="t-zh">这些层级合在一起，把原始的传感器输出转化为结构化、可读的环境情报。</span></p>
+<h3><span class="t-en"><strong>System Entry Interface</strong></span><span class="t-zh"><strong>系统入口界面</strong></span></h3>
+<p><span class="t-en">Nana also designed the landing page, which introduces the platform’s identity, key statistics, and system purpose. It establishes the branding of TeleAgriculture as a global environmental intelligence platform, and provides a clear entry point into the system through a “GET STARTED” interaction.</span><span class="t-zh">Nana 还设计了着陆页，介绍平台的身份、关键统计数据和系统目的。它把 TeleAgriculture 塑造成一个全球环境情报平台的品牌形象，并通过一个 “GET STARTED” 交互提供进入系统的清楚入口。</span></p>
+<h3><span class="t-en"><strong>Design Philosophy</strong></span><span class="t-zh"><strong>设计理念</strong></span></h3>
+<p><span class="t-en">Across all modules, the system maintains a consistent design language based on:</span><span class="t-zh">在所有模块中，系统保持一致的设计语言，基于：</span></p>
 <ul>
-<li>Dark/eco-tech visual identity</li>
-<li>Neon green highlights for live data states</li>
-<li>Glassmorphism-style UI components</li>
-<li>Hierarchical data storytelling (global → local → analytical)</li>
+<li><span class="t-en">Dark/eco-tech visual identity</span><span class="t-zh">深色／生态科技的视觉身份</span></li>
+<li><span class="t-en">Neon green highlights for live data states</span><span class="t-zh">用荧光绿高亮表示实时数据状态</span></li>
+<li><span class="t-en">Glassmorphism-style UI components</span><span class="t-zh">毛玻璃风格的 UI 组件</span></li>
+<li><span class="t-en">Hierarchical data storytelling (global → local → analytical)</span><span class="t-zh">分层的数据叙事（全球 → 本地 → 分析）</span></li>
 </ul>
-<p>This ensures that complex environmental datasets remain visually accessible and structurally intuitive.</p>
-<h3><strong>Final Outcome</strong></h3>
-<p>Overall, TeleAgriculture functions as a complete digital ecosystem for environmental monitoring and agricultural intelligence, combining:</p>
+<p><span class="t-en">This ensures that complex environmental datasets remain visually accessible and structurally intuitive.</span><span class="t-zh">这确保了复杂的环境数据集在视觉上容易理解、在结构上直观。</span></p>
+<h3><span class="t-en"><strong>Final Outcome</strong></span><span class="t-zh"><strong>最终成果</strong></span></h3>
+<p><span class="t-en">Overall, TeleAgriculture functions as a complete digital ecosystem for environmental monitoring and agricultural intelligence, combining:</span><span class="t-zh">总的来说，TeleAgriculture 作为一个完整的环境监测和农业情报数字生态系统运作，结合了：</span></p>
 <ul>
-<li>Spatial data exploration (globe interface)</li>
-<li>Structured analytical dashboards</li>
-<li>Real-time sensor integration</li>
-<li>Hardware procurement system</li>
-<li>Predictive environmental modelling</li>
+<li><span class="t-en">Spatial data exploration (globe interface)</span><span class="t-zh">空间数据探索（地球界面）</span></li>
+<li><span class="t-en">Structured analytical dashboards</span><span class="t-zh">结构化的分析仪表盘</span></li>
+<li><span class="t-en">Real-time sensor integration</span><span class="t-zh">实时传感器接入</span></li>
+<li><span class="t-en">Hardware procurement system</span><span class="t-zh">硬件采购系统</span></li>
+<li><span class="t-en">Predictive environmental modelling</span><span class="t-zh">预测性的环境建模</span></li>
 </ul>
-<p>The final prototype demonstrates how environmental data can be transformed into an interactive, multi-layered storytelling system, bridging geography, technology, and ecological awareness within a single coherent platform.</p>
-<p>Link to project GitHub for all the code: <a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">https://github.com/nanashireen/Creative-Industries/tree/main/src</a></p>
-<p>Link to Final PPT: <a href="https://canva.link/rzbq3zwhv52m2ld" rel="noopener" target="_blank">https://canva.link/rzbq3zwhv52m2ld</a></p>
-    </article>
-    <nav class="post-nav"><a class="post-nav__item" href="technical-process.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Technical Process</span></a><a class="post-nav__item post-nav__item--next" href="final-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Final Reflection</span></a></nav>
+<p><span class="t-en">The final prototype demonstrates how environmental data can be transformed into an interactive, multi-layered storytelling system, bridging geography, technology, and ecological awareness within a single coherent platform.</span><span class="t-zh">最终原型展示了环境数据可以怎样被转化成一个交互式、多层次的叙事系统，在一个连贯的平台中连接地理、技术和生态意识。</span></p>
+<p><span class="t-en">Link to project GitHub for all the code: <a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">https://github.com/nanashireen/Creative-Industries/tree/main/src</a></span><span class="t-zh">项目 GitHub 全部代码链接：<a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">https://github.com/nanashireen/Creative-Industries/tree/main/src</a></span></p>
+<p><span class="t-en">Link to Final PPT: <a href="https://canva.link/rzbq3zwhv52m2ld" rel="noopener" target="_blank">https://canva.link/rzbq3zwhv52m2ld</a></span><span class="t-zh">最终演示文稿链接：<a href="https://canva.link/rzbq3zwhv52m2ld" rel="noopener" target="_blank">https://canva.link/rzbq3zwhv52m2ld</a></span></p>
+</article>
+    <nav class="post-nav"><a class="post-nav__item" href="technical-process.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Technical Process</span><span class="t-zh">技术过程</span></span></a><a class="post-nav__item post-nav__item--next" href="final-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Final Reflection</span><span class="t-zh">最终反思</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

@@ -39,73 +39,72 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/cc2"><span class="t-en">year 2 · creative computing ii: applied programming</span><span class="t-zh">二年级 · 创意计算 II：应用编程</span></a></p>
-      <h1 class="post__title">Week 8 reflection</h1>
+      <h1 class="post__title"><span class="t-en">Week 8 reflection</span><span class="t-zh">第 8 周反思</span></h1>
       <p class="post__meta"><span class="t-en">11 jan 2026</span><span class="t-zh">2026 年 1 月 11 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h2>Making a Dataset </h2>
-<p>TouchEmotion: Touch Interaction Dataset for Emotion Classification</p>
-<h2>Dataset Description</h2>
-<p>This dataset contains touch interaction data collected from a capacitive touch sensor connected to an ESP32-based microcontroller. The dataset is designed for training AI models to classify human emotional states based on touch behaviour patterns.</p>
-<p>Each sample represents a short interaction session and includes numerical features extracted from raw touch signals.</p>
-<h2>Data Format</h2>
-<p>Each record is stored as a row in a CSV file with the following structure:</p>
-<figure><table><thead><tr><th>Column Name</th><th>Description</th></tr></thead><tbody><tr><td>timestamp_ms</td><td>Time of recording in milliseconds</td></tr><tr><td>pressCount</td><td>Number of touch events</td></tr><tr><td>avgInterval</td><td>Average interval between touches (ms)</td></tr><tr><td>maxInterval</td><td>Maximum interval between touches (ms)</td></tr><tr><td>duration</td><td>Total interaction duration (ms)</td></tr><tr><td>label</td><td>Emotion label</td></tr></tbody></table></figure>
-<p>Example:</p>
+<h2><span class="t-en">Making a Dataset</span><span class="t-zh">制作一个数据集</span></h2>
+<p><span class="t-en">TouchEmotion: Touch Interaction Dataset for Emotion Classification</span><span class="t-zh">TouchEmotion：用于情绪分类的触摸交互数据集</span></p>
+<h2><span class="t-en">Dataset Description</span><span class="t-zh">数据集说明</span></h2>
+<p><span class="t-en">This dataset contains touch interaction data collected from a capacitive touch sensor connected to an ESP32-based microcontroller. The dataset is designed for training AI models to classify human emotional states based on touch behaviour patterns.</span><span class="t-zh">这个数据集包含从一个连接到基于 ESP32 的微控制器上的电容式触摸传感器收集的触摸交互数据。它的设计目的是训练 AI 模型，根据触摸行为模式对人的情绪状态进行分类。</span></p>
+<p><span class="t-en">Each sample represents a short interaction session and includes numerical features extracted from raw touch signals.</span><span class="t-zh">每个样本代表一次简短的交互过程，包含从原始触摸信号中提取的数值特征。</span></p>
+<h2><span class="t-en">Data Format</span><span class="t-zh">数据格式</span></h2>
+<p><span class="t-en">Each record is stored as a row in a CSV file with the following structure:</span><span class="t-zh">每条记录作为一行存在 CSV 文件里，结构如下：</span></p>
+<figure><table><thead><tr><th><span class="t-en">Column Name</span><span class="t-zh">列名</span></th><th><span class="t-en">Description</span><span class="t-zh">说明</span></th></tr></thead><tbody><tr><td><span class="t-en">timestamp_ms</span><span class="t-zh">timestamp_ms</span></td><td><span class="t-en">Time of recording in milliseconds</span><span class="t-zh">记录时间（毫秒）</span></td></tr><tr><td><span class="t-en">pressCount</span><span class="t-zh">pressCount</span></td><td><span class="t-en">Number of touch events</span><span class="t-zh">触摸次数</span></td></tr><tr><td><span class="t-en">avgInterval</span><span class="t-zh">avgInterval</span></td><td><span class="t-en">Average interval between touches (ms)</span><span class="t-zh">两次触摸之间的平均间隔（毫秒）</span></td></tr><tr><td><span class="t-en">maxInterval</span><span class="t-zh">maxInterval</span></td><td><span class="t-en">Maximum interval between touches (ms)</span><span class="t-zh">两次触摸之间的最大间隔（毫秒）</span></td></tr><tr><td><span class="t-en">duration</span><span class="t-zh">duration</span></td><td><span class="t-en">Total interaction duration (ms)</span><span class="t-zh">交互总时长（毫秒）</span></td></tr><tr><td><span class="t-en">label</span><span class="t-zh">label</span></td><td><span class="t-en">Emotion label</span><span class="t-zh">情绪标签</span></td></tr></tbody></table></figure>
+<p><span class="t-en">Example:</span><span class="t-zh">示例：</span></p>
 <pre><code>5004,4,123,186,384,anxious
 10004,8,121,205,721,anxious</code></pre>
-<h3>Motivation</h3>
-<p>This dataset was created for a university project exploring how human emotions can be inferred from touch interaction patterns. The goal is to support AI-based emotion classification in interactive media installations and affective computing systems.</p>
-<p>The dataset aims to demonstrate how physical interaction data can be used as input for machine learning in creative and media-based applications.</p>
-<h2>Composition</h2>
-<p>The dataset consists of multiple CSV files, each containing multiple samples of touch interaction data.</p>
-<p>Each sample includes:</p>
+<h3><span class="t-en">Motivation</span><span class="t-zh">动机</span></h3>
+<p><span class="t-en">This dataset was created for a university project exploring how human emotions can be inferred from touch interaction patterns. The goal is to support AI-based emotion classification in interactive media installations and affective computing systems.</span><span class="t-zh">这个数据集是为一个大学项目建立的，项目探索怎样从触摸交互模式中推断人的情绪。目标是在互动媒体装置和情感计算系统中支持基于 AI 的情绪分类。</span></p>
+<p><span class="t-en">The dataset aims to demonstrate how physical interaction data can be used as input for machine learning in creative and media-based applications.</span><span class="t-zh">这个数据集旨在展示实体交互数据怎样在创意和媒体应用中作为机器学习的输入。</span></p>
+<h2><span class="t-en">Composition</span><span class="t-zh">组成</span></h2>
+<p><span class="t-en">The dataset consists of multiple CSV files, each containing multiple samples of touch interaction data.</span><span class="t-zh">数据集由多个 CSV 文件组成，每个文件包含多个触摸交互数据样本。</span></p>
+<p><span class="t-en">Each sample includes:</span><span class="t-zh">每个样本包括：</span></p>
 <ul>
-<li>Timestamp</li>
-<li>Touch frequency</li>
-<li>Temporal intervals</li>
-<li>Interaction duration</li>
-<li>Emotion label</li>
+<li><span class="t-en">Timestamp</span><span class="t-zh">时间戳</span></li>
+<li><span class="t-en">Touch frequency</span><span class="t-zh">触摸频率</span></li>
+<li><span class="t-en">Temporal intervals</span><span class="t-zh">时间间隔</span></li>
+<li><span class="t-en">Interaction duration</span><span class="t-zh">交互时长</span></li>
+<li><span class="t-en">Emotion label</span><span class="t-zh">情绪标签</span></li>
 </ul>
-<p>Emotion labels include:</p>
+<p><span class="t-en">Emotion labels include:</span><span class="t-zh">情绪标签包括：</span></p>
 <ul>
-<li>calm</li>
-<li>anxious</li>
-<li>excited</li>
-<li>sad</li>
+<li><span class="t-en">calm</span><span class="t-zh">calm（平静）</span></li>
+<li><span class="t-en">anxious</span><span class="t-zh">anxious（焦虑）</span></li>
+<li><span class="t-en">excited</span><span class="t-zh">excited（兴奋）</span></li>
+<li><span class="t-en">sad</span><span class="t-zh">sad（悲伤）</span></li>
 </ul>
-<p>The dataset contains only numerical sensor data and does not include any personally identifiable information.</p>
-<h2>Collection Process</h2>
-<p>The data was collected using a capacitive touch sensor connected to a XIAO ESP32-S3 microcontroller. The device recorded touch signals and calculated statistical features for each interaction session.</p>
-<p>The dataset was created through handcrafted data collection by the author. The author performed touch interactions while intentionally expressing different emotional states.</p>
-<p>The data was stored locally on an SD card and later exported as CSV files.</p>
-<h2>Preprocessing</h2>
-<p>Raw sensor signals were processed into statistical features including press count, average interval, maximum interval, and duration.</p>
-<p>No normalisation was applied in the raw dataset. Missing or invalid readings were manually removed.</p>
-<h2>TinyML Touch Sensor Interaction</h2>
-<h2><strong>1. Chosen Topic</strong></h2>
-<p>Motion / Anomaly Detection</p>
-<p>I chose motion and anomaly detection because touch interaction patterns can reflect different human behaviours and emotional states, which are suitable for lightweight machine learning on microcontrollers.</p>
-<h2><strong>2. Three Real-World Situations</strong></h2>
+<p><span class="t-en">The dataset contains only numerical sensor data and does not include any personally identifiable information.</span><span class="t-zh">数据集只包含数值型的传感器数据，不包含任何个人身份信息。</span></p>
+<h2><span class="t-en">Collection Process</span><span class="t-zh">采集过程</span></h2>
+<p><span class="t-en">The data was collected using a capacitive touch sensor connected to a XIAO ESP32-S3 microcontroller. The device recorded touch signals and calculated statistical features for each interaction session.</span><span class="t-zh">数据是用一个连接到 XIAO ESP32-S3 微控制器的电容式触摸传感器采集的。设备记录触摸信号，并为每次交互计算统计特征。</span></p>
+<p><span class="t-en">The dataset was created through handcrafted data collection by the author. The author performed touch interactions while intentionally expressing different emotional states.</span><span class="t-zh">数据集由作者手工采集建立。作者在进行触摸交互时，有意地表达不同的情绪状态。</span></p>
+<p><span class="t-en">The data was stored locally on an SD card and later exported as CSV files.</span><span class="t-zh">数据保存在本地的 SD 卡上，之后导出为 CSV 文件。</span></p>
+<h2><span class="t-en">Preprocessing</span><span class="t-zh">预处理</span></h2>
+<p><span class="t-en">Raw sensor signals were processed into statistical features including press count, average interval, maximum interval, and duration.</span><span class="t-zh">原始传感器信号被处理成统计特征，包括按压次数、平均间隔、最大间隔和时长。</span></p>
+<p><span class="t-en">No normalisation was applied in the raw dataset. Missing or invalid readings were manually removed.</span><span class="t-zh">原始数据集没有做归一化。缺失或无效的读数已手动删除。</span></p>
+<h2><span class="t-en">TinyML Touch Sensor Interaction</span><span class="t-zh">TinyML 触摸传感器交互</span></h2>
+<h2><span class="t-en"><strong>1. Chosen Topic</strong></span><span class="t-zh"><strong>1. 选择的主题</strong></span></h2>
+<p><span class="t-en">Motion / Anomaly Detection</span><span class="t-zh">动作／异常检测</span></p>
+<p><span class="t-en">I chose motion and anomaly detection because touch interaction patterns can reflect different human behaviours and emotional states, which are suitable for lightweight machine learning on microcontrollers.</span><span class="t-zh">我选了动作和异常检测，因为触摸交互模式能反映人的不同行为和情绪状态，很适合在微控制器上做轻量级机器学习。</span></p>
+<h2><span class="t-en"><strong>2. Three Real-World Situations</strong></span><span class="t-zh"><strong>2. 三个真实场景</strong></span></h2>
 <ol>
-<li>Emotional interaction detection a touch sensor could recognise whether a user is calm or anxious based on how frequently and irregularly they touch the surface.</li>
-<li>Stress monitoring device a wearable device could detect abnormal touch patterns such as rapid tapping, which may indicate stress or nervousness.</li>
-<li>Interactive media installation an installation could respond differently when users touch gently versus aggressively, creating adaptive storytelling or visual effects.</li>
+<li><span class="t-en">Emotional interaction detection a touch sensor could recognise whether a user is calm or anxious based on how frequently and irregularly they touch the surface.</span><span class="t-zh">情绪交互检测：触摸传感器可以根据用户触摸表面的频率和规律程度，识别用户是平静还是焦虑。</span></li>
+<li><span class="t-en">Stress monitoring device a wearable device could detect abnormal touch patterns such as rapid tapping, which may indicate stress or nervousness.</span><span class="t-zh">压力监测设备：可穿戴设备可以检测快速敲击这类异常的触摸模式，它们可能意味着压力或紧张。</span></li>
+<li><span class="t-en">Interactive media installation an installation could respond differently when users touch gently versus aggressively, creating adaptive storytelling or visual effects.</span><span class="t-zh">互动媒体装置：装置可以对用户轻柔或用力的触摸做出不同的反应，生成自适应的叙事或视觉效果。</span></li>
 </ol>
-<h2><strong>3. Simple System Sketch</strong></h2>
+<h2><span class="t-en"><strong>3. Simple System Sketch</strong></span><span class="t-zh"><strong>3. 简单的系统草图</strong></span></h2>
 <figure><img alt="" height="769" loading="lazy" src="../assets/archive/2026/01/IMG_4784-1024x769.jpg" width="1024"/></figure>
-<h3><strong>Explanation:</strong></h3>
+<h3><span class="t-en"><strong>Explanation:</strong></span><span class="t-zh"><strong>说明：</strong></span></h3>
 <ul>
-<li>Sensor: Capacitive touch sensor</li>
-<li>Data: Touch count, time intervals, duration</li>
-<li>Model: Classifies touch pattern (e.g. calm / anxious)</li>
-<li>Output: Triggers different feedback in an interactive system</li>
+<li><span class="t-en">Sensor: Capacitive touch sensor</span><span class="t-zh">传感器：电容式触摸传感器</span></li>
+<li><span class="t-en">Data: Touch count, time intervals, duration</span><span class="t-zh">数据：触摸次数、时间间隔、时长</span></li>
+<li><span class="t-en">Model: Classifies touch pattern (e.g. calm / anxious)</span><span class="t-zh">模型：对触摸模式进行分类（比如平静／焦虑）</span></li>
+<li><span class="t-en">Output: Triggers different feedback in an interactive system</span><span class="t-zh">输出：在互动系统中触发不同的反馈</span></li>
 </ul>
-<h2><strong>4. Edge Impulse Exploration</strong></h2>
-<p>I explored the Edge Impulse interface and became familiar with:</p>
+<h2><span class="t-en"><strong>4. Edge Impulse Exploration</strong></span><span class="t-zh"><strong>4. 探索 Edge Impulse</strong></span></h2>
+<p><span class="t-en">I explored the Edge Impulse interface and became familiar with:</span><span class="t-zh">我探索了 Edge Impulse 的界面，熟悉了：</span></p>
 <ul>
-<li>Data Acquisition: uploading CSV sensor data</li>
+<li><span class="t-en">Data Acquisition: uploading CSV sensor data</span><span class="t-zh">数据采集：上传 CSV 传感器数据</span></li>
 </ul>
 <figure class="gallery">
 <figure><img alt="" height="743" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-22.46.19-1024x743.png" width="1024"/></figure>
@@ -116,28 +115,28 @@
 <figure><img alt="" height="743" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-22.46.36-1024x743.png" width="1024"/></figure>
 </figure>
 <ul>
-<li>Create Impulse: choosing input blocks and learning blocks</li>
+<li><span class="t-en">Create Impulse: choosing input blocks and learning blocks</span><span class="t-zh">创建 Impulse：选择输入模块和学习模块</span></li>
 </ul>
 <figure><img alt="" height="951" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-23.01.48-1024x951.png" width="1024"/></figure>
 <ul>
-<li>Training: viewing feature extraction and training process</li>
+<li><span class="t-en">Training: viewing feature extraction and training process</span><span class="t-zh">训练：查看特征提取和训练过程</span></li>
 </ul>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-23.11.42-923x1024.png" width="923"/></figure>
 <ul>
-<li>Deployment: seeing how models can be exported to microcontrollers</li>
+<li><span class="t-en">Deployment: seeing how models can be exported to microcontrollers</span><span class="t-zh">部署：了解模型怎样导出到微控制器上</span></li>
 </ul>
 <figure><img alt="" height="978" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-23.11.56-1024x978.png" width="1024"/></figure>
-<p>This helped me understand the full workflow of TinyML development.</p>
-<h2><strong>5. Tiny Data Collection</strong></h2>
-<p>I used the touch sensor dataset from Assignment 1.</p>
-<p>The data includes:</p>
+<p><span class="t-en">This helped me understand the full workflow of TinyML development.</span><span class="t-zh">这帮我理解了 TinyML 开发的完整流程。</span></p>
+<h2><span class="t-en"><strong>5. Tiny Data Collection</strong></span><span class="t-zh"><strong>5. 小规模数据采集</strong></span></h2>
+<p><span class="t-en">I used the touch sensor dataset from Assignment 1.</span><span class="t-zh">我用了作业 1 中的触摸传感器数据集。</span></p>
+<p><span class="t-en">The data includes:</span><span class="t-zh">数据包括：</span></p>
 <ul>
-<li>timestamp_ms</li>
-<li>pressCount</li>
-<li>avgInterval</li>
-<li>maxInterval</li>
-<li>duration</li>
-<li>label</li>
+<li><span class="t-en">timestamp_ms</span><span class="t-zh">timestamp_ms</span></li>
+<li><span class="t-en">pressCount</span><span class="t-zh">pressCount</span></li>
+<li><span class="t-en">avgInterval</span><span class="t-zh">avgInterval</span></li>
+<li><span class="t-en">maxInterval</span><span class="t-zh">maxInterval</span></li>
+<li><span class="t-en">duration</span><span class="t-zh">duration</span></li>
+<li><span class="t-en">label</span><span class="t-zh">label</span></li>
 </ul>
 <figure class="gallery">
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-22.14.33-1-848x1024.png" width="848"/></figure>
@@ -147,16 +146,17 @@
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-22.14.40-1-848x1024.png" width="848"/></figure>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/Screenshot-2026-01-07-at-22.14.44-1-841x1024.png" width="841"/></figure>
 </figure>
-<p>I uploaded a small number of samples into Edge Impulse to observe how the data is visualised inside the platform. I did not train a full model yet.</p>
-<h2><strong>6. Short Reflection </strong></h2>
-<p>Collecting data was more difficult than expected because human touch behaviour is not consistent. The same emotion can produce very different interaction patterns. On a small microcontroller, memory and processing power are limited, which means the model must stay very simple. Noise in sensor data can easily affect model accuracy. To improve the model, I would collect data from more users and increase the number of samples. I would also try to balance the dataset between different emotion categories. Feature selection is important to avoid overloading the TinyML model.</p>
+<p><span class="t-en">I uploaded a small number of samples into Edge Impulse to observe how the data is visualised inside the platform. I did not train a full model yet.</span><span class="t-zh">我把少量样本上传到 Edge Impulse，观察数据在平台里是怎样被可视化的。我还没有训练一个完整的模型。</span></p>
+<h2><span class="t-en"><strong>6. Short Reflection </strong></span><span class="t-zh"><strong>6. 简短反思</strong></span></h2>
+<p><span class="t-en">Collecting data was more difficult than expected because human touch behaviour is not consistent. The same emotion can produce very different interaction patterns. On a small microcontroller, memory and processing power are limited, which means the model must stay very simple. Noise in sensor data can easily affect model accuracy. To improve the model, I would collect data from more users and increase the number of samples. I would also try to balance the dataset between different emotion categories. Feature selection is important to avoid overloading the TinyML model.</span><span class="t-zh">采集数据比预想的难，因为人的触摸行为并不一致。同一种情绪可能产生非常不同的交互模式。在小小的微控制器上，内存和处理能力都有限，这意味着模型必须保持非常简单。传感器数据里的噪声很容易影响模型的准确性。为了改进模型，我会从更多用户那里采集数据，增加样本数量。我也会尽量让不同情绪类别之间的数据保持平衡。特征选择很重要，可以避免 TinyML 模型负荷过重。</span></p>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="week-6-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Week 6 reflection</span></a><a class="post-nav__item post-nav__item--next" href="week-8-reflection-2.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Week 9 reflection</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="week-6-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Week 6 reflection</span><span class="t-zh">第 6 周反思</span></span></a><a class="post-nav__item post-nav__item--next" href="week-8-reflection-2.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Week 9 reflection</span><span class="t-zh">第 9 周反思</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

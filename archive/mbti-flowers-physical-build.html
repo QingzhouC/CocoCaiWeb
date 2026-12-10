@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Building the Controller and the Vases</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/play"><span class="t-en">year 2 · interactivity &amp; play</span><span class="t-zh">二年级 · 交互与游戏</span></a></p>
+      <h1 class="post__title"><span class="t-en">Building the Controller and the Vases</span><span class="t-zh">制作控制器和花瓶</span></h1>
+      <p class="post__meta"><span class="t-en">interactivity &amp; play portfolio · 05</span><span class="t-zh">交互与游戏作品集 · 05</span></p>
+    </div>
+    <article class="prose">
+<p><span class="t-en">This post covers the hardware, the handheld controller and the four cardboard vases.</span><span class="t-zh">这篇讲的是硬件、手持控制器和四个纸板花瓶。</span></p>
+<h3><span class="t-en">Software and hardware</span><span class="t-zh">软件与硬件</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">tool</span><span class="t-zh">工具</span></th><th><span class="t-en">what it did</span><span class="t-zh">用途</span></th></tr></thead><tbody><tr><td><span class="t-en">TouchDesigner</span><span class="t-zh">TouchDesigner</span></td><td><span class="t-en">the centre of the piece: read live sensor data, decided the emotion and turned 2D drawings into 3D particle flowers</span><span class="t-zh">作品的核心：读取实时传感器数据，判断情绪，并把 2D 画变成 3D 粒子花朵</span></td></tr><tr><td><span class="t-en">Python (in TouchDesigner)</span><span class="t-zh">Python（在 TouchDesigner 中）</span></td><td><span class="t-en">the rules that sort movement into joy, sadness, calm or anxiety</span><span class="t-zh">把动作归类为喜悦、悲伤、平静或焦虑的规则</span></td></tr><tr><td><span class="t-en">Arduino IDE</span><span class="t-zh">Arduino IDE</span></td><td><span class="t-en">programmed the board, calibrated the sensor and sent accelerometer and gyroscope values over serial (Zafeiriou, no date)</span><span class="t-zh">给开发板编程、校准传感器，并通过串口发送加速度计和陀螺仪数值（Zafeiriou, no date）</span></td></tr><tr><td><span class="t-en">Procreate</span><span class="t-zh">Procreate</span></td><td><span class="t-en">flower concepts and interaction mock-ups</span><span class="t-zh">花朵概念和交互示意图</span></td></tr><tr><td><span class="t-en">XIAO nRF52840</span><span class="t-zh">XIAO nRF52840</span></td><td><span class="t-en">the final board, with a built-in LSM6DS3TR-C motion sensor for acceleration and rotation on three axes</span><span class="t-zh">最终使用的开发板，内置 LSM6DS3TR-C 运动传感器，可测三轴加速度和旋转</span></td></tr><tr><td><span class="t-en">expansion board with screen</span><span class="t-zh">带屏幕的扩展板</span></td><td><span class="t-en">shows text such as “Happiness” or “Calm” on the controller</span><span class="t-zh">在控制器上显示 “Happiness” 或 “Calm” 这样的文字</span></td></tr><tr><td><span class="t-en">lithium battery pack</span><span class="t-zh">锂电池组</span></td><td><span class="t-en">so the controller can work without a trailing cable</span><span class="t-zh">让控制器不用拖着线也能工作</span></td></tr><tr><td><span class="t-en">projector and laptop</span><span class="t-zh">投影仪和笔记本电脑</span></td><td><span class="t-en">a projector instead of a screen, run from a laptop for the demo</span><span class="t-zh">用投影仪代替屏幕，演示时由笔记本电脑运行</span></td></tr></tbody></table><figcaption><span class="t-en">What the installation is made of.</span><span class="t-zh">装置由什么组成。</span></figcaption></figure>
+<figure class="fig--narrow"><img alt="Small Seeed Studio XIAO board on a dark surface" height="433" loading="lazy" src="../assets/posts/play/xiao-board.webp" width="577"/><figcaption><span class="t-en">The XIAO nRF52840 we switched to.</span><span class="t-zh">我们后来换用的 XIAO nRF52840。</span></figcaption></figure>
+<p><span class="t-en">Our first plan used a XIAO ESP32-S3 with an LCD and a separate gyroscope, but we could not get the gyroscope to connect. We switched to the XIAO nRF52840 because its motion sensor is built in. For now it connects to the laptop over USB-C, and we would like to move to Bluetooth.</span><span class="t-zh">我们最初的方案用的是 XIAO ESP32-S3 加一块 LCD 和一个单独的陀螺仪，但陀螺仪怎么都连不上。我们换成了 XIAO nRF52840，因为它的运动传感器是内置的。目前它通过 USB-C 连接笔记本电脑，我们希望之后改成蓝牙。</span></p>
+<h3><span class="t-en">A controller people already know</span><span class="t-zh">一个大家都熟悉的控制器</span></h3>
+<p><span class="t-en">We based the controller on a Wii remote, an object many people grew up with and recognise straight away. We built a cardboard shell with a screen on the front for visual cues, sized to fit a standard grip cover so it would be comfortable to hold.</span><span class="t-zh">我们以 Wii 遥控器为原型做控制器，这是很多人从小玩到大、一眼就能认出的东西。我们做了一个纸板外壳，正面装一块屏幕来显示视觉提示，尺寸按标准手柄套来定，这样拿着会比较舒服。</span></p>
+<figure><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start"><img alt="Flat cardboard pieces cut for the controller" height="800" loading="lazy" src="../assets/posts/play/controller-parts.webp" style="width:100%;height:auto;border-radius:8px" width="665"/><img alt="Assembled cardboard controller shell on a cutting mat" height="800" loading="lazy" src="../assets/posts/play/controller-shell.webp" style="width:100%;height:auto;border-radius:8px" width="450"/><img alt="Open cardboard shell with a circuit board inside" height="800" loading="lazy" src="../assets/posts/play/controller-inside.webp" style="width:100%;height:auto;border-radius:8px" width="600"/><img alt="Hand holding the cardboard controller with electronics inside" height="800" loading="lazy" src="../assets/posts/play/controller-held.webp" style="width:100%;height:auto;border-radius:8px" width="600"/></div><figcaption><span class="t-en">Building the cardboard controller.</span><span class="t-zh">制作纸板控制器。</span></figcaption></figure>
+<p><span class="t-en">After it was built, the gyroscope failed and we had to change boards. The new board and its battery pack did not fit inside the shell, so we mounted them on a hat to keep the battery safe. The lesson was clear: test every sensor before building the casing. The shape worked well, so with more time I would simply make the shell bigger.</span><span class="t-zh">做好之后陀螺仪坏了，我们只好换开发板。新的开发板和电池组装不进外壳里，所以我们把它们装在一顶帽子上，保证电池安全。教训很明确：做外壳之前先把每个传感器都测试一遍。外形本身很好用，所以如果时间更充裕，我会直接把外壳做大一些。</span></p>
+<h3><span class="t-en">Four vases</span><span class="t-zh">四个花瓶</span></h3>
+<figure class="fig--narrow"><img alt="Four cardboard vase profiles cut out and laid flat" height="800" loading="lazy" src="../assets/posts/play/vase-cutouts.webp" width="600"/><figcaption><span class="t-en">Vase profiles cut from cardboard.</span><span class="t-zh">从纸板上切下来的花瓶轮廓。</span></figcaption></figure>
+<p><span class="t-en">Because the projection is large, the vases are around 40 cm tall so they are not lost beneath it. Cardboard keeps them light enough to move, so the piece can adapt to each space rather than stay fixed. That echoes Donna Haraway’s idea that knowledge is always situated (Haraway, 1988). We varied the thickness of the material so some vases look more delicate, hinting at flowers that need more care. Instead of building solid vases, we slotted flat layers together to suggest volume, which saved time for the digital side.</span><span class="t-zh">因为投影很大，花瓶高约 40 厘米，这样才不会在投影下面显得太小。纸板让它们足够轻，方便搬动，所以作品可以适应不同的空间，而不是固定在一个地方。这呼应了 Donna Haraway 的观点：知识总是处境化的（Haraway, 1988）。我们改变材料的厚度，让一些花瓶看起来更纤细，暗示那些需要更多照顾的花。我们没有做实心的花瓶，而是把扁平的层片插在一起来表现体积，这样能把时间省下来做数字部分。</span></p>
+<figure><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start"><img alt="Cardboard vase holding red peonies by a window" height="799" loading="lazy" src="../assets/posts/play/vase-peonies.webp" style="width:100%;height:auto;border-radius:8px" width="472"/><img alt="Tall triangular cardboard vase holding dried hydrangeas" height="799" loading="lazy" src="../assets/posts/play/vase-hydrangea.webp" style="width:100%;height:auto;border-radius:8px" width="363"/><img alt="Cardboard vase holding tulips" height="800" loading="lazy" src="../assets/posts/play/vase-tulips.webp" style="width:100%;height:auto;border-radius:8px" width="465"/><img alt="Cardboard vase holding a pink rhododendron" height="799" loading="lazy" src="../assets/posts/play/vase-rhododendron.webp" style="width:100%;height:auto;border-radius:8px" width="438"/></div><figcaption><span class="t-en">Testing the vases with real peonies, dried hydrangeas, tulips and rhododendron as stand-ins for the projected flowers.</span><span class="t-zh">用真的牡丹、干绣球、郁金香和杜鹃花代替投影的花来测试花瓶。</span></figcaption></figure>
+<p><span class="t-en">We later painted them white so the set looked consistent, since some cardboard already had a white side.</span><span class="t-zh">后来我们把它们都涂成了白色，让整套看起来统一，因为有些纸板本来就有一面是白的。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
+<ul>
+<li>Haraway, D. (1988) ‘Situated knowledges: The science question in feminism and the privilege of partial perspective’, <i>Feminist Studies</i>, 14(3), pp. 575–599.</li>
+<li>Zafeiriou, S. (no date) <i>How to send sensor data to TouchDesigner</i>. Available at: https://stevezafeiriou.com/how-to-send-sensor-data-to-touchdesigner/ (Accessed: 10 May 2026).</li>
+</ul>
+</article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

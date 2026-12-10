@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / TouchDesigner: Turning Drawings into Particles</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/play"><span class="t-en">year 2 · interactivity &amp; play</span><span class="t-zh">二年级 · 交互与游戏</span></a></p>
+      <h1 class="post__title"><span class="t-en">TouchDesigner: Turning Drawings into Particles</span><span class="t-zh">TouchDesigner：把画变成粒子</span></h1>
+      <p class="post__meta"><span class="t-en">interactivity &amp; play portfolio · 06</span><span class="t-zh">交互与游戏作品集 · 06</span></p>
+    </div>
+    <article class="prose">
+<p><span class="t-en">This is where the watercolour drawings became moving flowers made of light.</span><span class="t-zh">在这一步，水彩画变成了由光组成、会动的花。</span></p>
+<h3><span class="t-en">From pixels to particles</span><span class="t-zh">从像素到粒子</span></h3>
+<figure><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:start"><img alt="Venus flytrap made of green and pink particles" height="800" loading="lazy" src="../assets/posts/play/particle-flytrap.webp" style="width:100%;height:auto;border-radius:8px" width="681"/><img alt="Hydrangea made of purple particles" height="799" loading="lazy" src="../assets/posts/play/particle-hydrangea.webp" style="width:100%;height:auto;border-radius:8px" width="573"/><img alt="Hibiscus made of red particles" height="799" loading="lazy" src="../assets/posts/play/particle-hibiscus.webp" style="width:100%;height:auto;border-radius:8px" width="583"/><img alt="Sunflower made of yellow particles" height="799" loading="lazy" src="../assets/posts/play/particle-sunflower.webp" style="width:100%;height:auto;border-radius:8px" width="569"/></div><figcaption><span class="t-en">Each flower rebuilt as a particle cloud in TouchDesigner.</span><span class="t-zh">每朵花都在 TouchDesigner 里重建成一团粒子云。</span></figcaption></figure>
+<p><span class="t-en">We imported each 2D drawing and generated particles from its pixel data instead of placing them by hand. Randomising each particle’s rotation and position made the flowers look more natural and let them morph smoothly from one state to another. Keeping that illusion intact protects what Huizinga calls the magic circle, the separate world of play (Huizinga, 1949). The swirling particles also touch on Caillois’s ilinx, a play of vertigo and sensation, and his mimicry, since a still image now behaves like a living thing (Caillois, 2001).</span><span class="t-zh">我们导入每一张 2D 画，用它的像素数据生成粒子，而不是手动摆放。把每个粒子的旋转和位置随机化之后，花看起来更自然，也能从一种状态平滑地变形成另一种状态。维持住这种幻觉，就保护了 Huizinga 所说的魔法圈，也就是游戏那个独立的世界（Huizinga, 1949）。旋转的粒子也触及了 Caillois 说的 ilinx，一种关于眩晕和感官的游戏，以及他说的 mimicry（模仿），因为一张静止的图像现在像活物一样行动（Caillois, 2001）。</span></p>
+<p><span class="t-en">At first the flowers swung back and forth quickly. With four side by side that felt too intense, so we slowed them to a gentle drift from left to right. The two speeds are recorded in our repository (<a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Video%20Documentation/Iteration1IndividualHydrangea.mov?ref_type=heads">fast</a> and <a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Video%20Documentation/Iteration2IndividualHydrangea.mov?ref_type=heads">slow</a>).</span><span class="t-zh">一开始花会快速地来回摆动。四朵并排放在一起显得太激烈，所以我们把它们放慢成从左到右的轻柔漂移。两种速度都记录在我们的仓库里（<a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Video%20Documentation/Iteration1IndividualHydrangea.mov?ref_type=heads">快速</a>和<a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Video%20Documentation/Iteration2IndividualHydrangea.mov?ref_type=heads">慢速</a>）。</span></p>
+<h3><span class="t-en">One system instead of four</span><span class="t-zh">一个系统，而不是四个</span></h3>
+<figure><img alt="Four particle flowers side by side on black: flytrap, sunflower, hydrangea and hibiscus" height="374" loading="lazy" src="../assets/posts/play/particle-composition.webp" width="799"/><figcaption><span class="t-en">All four flowers combined into one image so they could run as a single system.</span><span class="t-zh">四朵花合成一张图，这样它们能作为一个系统运行。</span></figcaption></figure>
+<p><span class="t-en">Our plan was four separate particle systems, one per vase. Running four at once overloaded the computer and crashed it. So we combined all four flowers into one image with clear gaps between them. Projected on the wall, it splits naturally into four zones, and the vases sit at the base of each flower. It still reads as four separate beings.</span><span class="t-zh">我们原本的计划是做四个独立的粒子系统，每个花瓶一个。可同时运行四个会让电脑负荷过重并崩溃。于是我们把四朵花合成一张图，中间留出清楚的间隔。投到墙上以后，它自然分成四个区域，花瓶就放在每朵花的下方。看起来仍然是四个独立的生命。</span></p>
+<h3><span class="t-en">Projecting</span><span class="t-zh">投影</span></h3>
+<figure><img alt="Faint particle flowers projected above four white cardboard vases in a studio" height="600" loading="lazy" src="../assets/posts/play/projection-test.webp" width="800"/><figcaption><span class="t-en">An early projection test.</span><span class="t-zh">早期的投影测试。</span></figcaption></figure>
+<p><span class="t-en">Each emotion has its own palette, particle behaviour, brightness and movement, so feelings spread across the space. Testing showed problems. The sensor streams values constantly, so even small hand movements made the flowers jump between emotions. I changed the code to use ranges instead of single values, which steadied three states. Calm stayed hard to reach, because its values sit close to everyone’s neutral position.</span><span class="t-zh">每种情绪都有自己的配色、粒子行为、亮度和动态，所以情绪会在整个空间里扩散开。测试暴露了一些问题。传感器一直不停地传数据，所以即使手只是轻微动一下，花也会在不同情绪之间跳来跳去。我把代码改成用范围而不是单个数值来判断，这让其中三种状态稳定了下来。平静仍然很难触发，因为它的数值和每个人手自然放着时的位置太接近了。</span></p>
+<p><span class="t-en">I had also calibrated the thresholds with my right hand. When someone used their left hand, the angles shifted and detection got worse. These issues showed how sensitive an emotional system becomes when it reads human movement directly (<a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Video%20Documentation/projectedFlowersTest1.MOV?ref_type=heads">test video</a>).</span><span class="t-zh">我还是用自己的右手来校准阈值的。当有人用左手时，角度就变了，识别效果也变差。这些问题说明，一个直接读取人体动作的情绪系统会变得多么敏感（<a href="https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers/-/blob/main/Video%20Documentation/projectedFlowersTest1.MOV?ref_type=heads">测试视频</a>）。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
+<ul>
+<li>Caillois, R. (2001) <i>Man, play and games</i>. Translated by M. Barash. Urbana: University of Illinois Press.</li>
+<li>Huizinga, J. (1949) <i>Homo ludens: A study of the play-element in culture</i>. London: Routledge &amp; Kegan Paul.</li>
+<li><i>Interactive MBTI flowers</i> (2026) [Source code and video documentation]. GitLab, University of Southampton. Available at: https://git.soton.ac.uk/jje1g24/interactive-mbti-flowers (Accessed: 25 May 2026).</li>
+</ul>
+</article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

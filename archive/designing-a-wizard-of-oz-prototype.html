@@ -39,107 +39,95 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/epr"><span class="t-en">year 3 · experimental practice &amp; research</span><span class="t-zh">三年级 · 实验性实践与研究</span></a></p>
-      <h1 class="post__title">Week 8 Experiment: Designing a Wizard-of-Oz Prototype</h1>
+      <h1 class="post__title"><span class="t-en">Week 8 Experiment: Designing a Wizard-of-Oz Prototype</span><span class="t-zh">第 8 周实验：设计一个 “绿野仙踪” 式原型</span></h1>
       <p class="post__meta"><span class="t-en">30 nov 2026</span><span class="t-zh">2026 年 11 月 30 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>This week I designed the first physical prototype of my dog system. I have not built it yet. This post is the plan: which sensors I have, what each one can do, which parts of the home I will play by hand, and how I will put the scene together. It builds on this week’s research, <a href="researching-how-to-prototype-a-home-that-notices.html">How to Prototype a Smart Home for an Older Dog</a>.</p>
-
-<h3>The question this prototype answers</h3>
-<p>Following Houde and Hill (1997), I decided first what this prototype is for. The look and feel of the app is already being explored in Figma. This prototype is about role and implementation:</p>
+<p><span class="t-en">This week I designed the first physical prototype of my dog system. I have not built it yet. This post is the plan: which sensors I have, what each one can do, which parts of the home I will play by hand, and how I will put the scene together. It builds on this week’s research, <a href="researching-how-to-prototype-a-home-that-notices.html">How to Prototype a Smart Home for an Older Dog</a>.</span><span class="t-zh">这周我设计了我的狗狗系统的第一个实体原型。我还没把它做出来。这篇文章是计划：我有哪些传感器、每个能做什么、家里哪些部分我要用手来扮演，以及我会怎样把场景搭起来。它建立在这周的研究<a href="researching-how-to-prototype-a-home-that-notices.html">《怎样为一只老年狗的智能家居做原型》</a>之上。</span></p>
+<h3><span class="t-en">The question this prototype answers</span><span class="t-zh">这个原型回答的问题</span></h3>
+<p><span class="t-en">Following Houde and Hill (1997), I decided first what this prototype is for. The look and feel of the app is already being explored in Figma. This prototype is about role and implementation:</span><span class="t-zh">按照 Houde 和 Hill（1997）的思路，我先确定了这个原型是做什么的。应用的外观与感受已经在 Figma 里探索了。这个原型关注的是角色和实现：</span></p>
 <ul>
-<li>Role: can a real room, with real sensors, show what a smart home that keeps an eye on an older dog would do for a family?</li>
-<li>Implementation: can the sensors I have send live data to one hub, and can simple rules turn that data into alerts?</li>
+<li><span class="t-en">Role: can a real room, with real sensors, show what a smart home that keeps an eye on an older dog would do for a family?</span><span class="t-zh">角色：一个装着真实传感器的真实房间，能不能展示出一个照看老年狗的智能家居会为一个家庭做什么？</span></li>
+<li><span class="t-en">Implementation: can the sensors I have send live data to one hub, and can simple rules turn that data into alerts?</span><span class="t-zh">实现：我手上的传感器能不能把实时数据发到一个中枢，简单的规则能不能把这些数据变成提醒？</span></li>
 </ul>
-<p>Because I do not have every sensor, it will be a Wizard-of-Oz prototype (Dahlbäck, Jönsson and Ahrenberg, 1993). The sensors I have will measure for real, and I will play the rest by hand.</p>
-
-<h3>The sensors I have</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th>part</th><th>how it works</th><th>what it will play in the home</th><th>limits</th></tr></thead><tbody>
-<tr><td>ESP32-S3 board</td><td>a small microcontroller that reads sensors and sends data on</td><td>the central hub</td><td>Wi-Fi is not set up yet, so it will send data over USB</td></tr>
-<tr><td>Seeed Grove DHT11</td><td>measures air temperature and humidity and sends them as a digital signal</td><td>the room thermometer on the wall</td><td>about ±2 °C, whole degrees only, slow to update</td></tr>
-<tr><td>DFRobot SEN0018 PIR (BIS0001 chip)</td><td>a passive infrared sensor: its output goes high when a warm body moves in front of it</td><td>movement at the front door</td><td>cannot tell who moved; needs time to settle after power-on</td></tr>
-<tr><td>DFRobot Gravity Heart Rate SEN0203</td><td>an optical pulse sensor: light into the skin, with a switch to output either the pulse waveform or one pulse per beat</td><td>a heart rate sensor on Milo’s collar</td><td>needs still, firm contact with skin; fur blocks the light</td></tr>
-<tr><td>Keyes TTP223 touch module</td><td>a capacitive touch sensor: its output goes high when a finger touches the pad</td><td>the front door switch: one tap opens the door, the next tap closes it</td><td>it only stands in for a real door sensor; it calibrates itself at power-on, so it must not be touched then</td></tr>
-</tbody></table><figcaption>Every sensor I have, what it will play in the prototype, and its limits.</figcaption></figure>
-<p>Besides the electronics I will use a breadboard and jumper wires, a paper box to hold the hub, paper and tape for the bowls and the bed, and a toy dog as Milo.</p>
-
-<h3>What is real and what the wizard plays</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th>part of the home</th><th>real or played</th><th>how</th></tr></thead><tbody>
-<tr><td>room temperature and humidity</td><td>real</td><td>DHT11 on the wall</td></tr>
-<tr><td>movement at the door</td><td>real</td><td>PIR next to the door, facing the doorway</td></tr>
-<tr><td>heart rate</td><td>real sensor, played signal</td><td>sensor on Milo’s collar; in the test I rest a fingertip on it</td></tr>
-<tr><td>front door</td><td>played</td><td>I tap the touch module to open and close the door</td></tr>
-<tr><td>Milo moving</td><td>played</td><td>I move the toy dog by hand</td></tr>
-<tr><td>water bowl, food bowl, bed weight</td><td>prop only</td><td>paper bowls and bed; load cells come later</td></tr>
-<tr><td>the family’s phone</td><td>stand-in</td><td>a live dashboard on my laptop</td></tr>
-</tbody></table><figcaption>The plan for each part of the home.</figcaption></figure>
-<p>From the research I set myself three rules as the wizard. I will only play what a real sensor could detect. I will say openly which parts are played, so no one thinks the system can do more than it can. And I will never fake a reading on the dashboard: every number on screen must come from a real sensor.</p>
-
-<h3>The scene and wiring</h3>
-<figure class="fig-wide"><img src="../assets/posts/week8/wizard-of-oz-plan.webp" alt="A top-down plan of the scene: a room with a front door on the left, a PIR sensor beside the door with its detection cone, a touch module below it acting as the door switch, a DHT11 on the top wall, paper food and water bowls, Milo on his bed with a heart sensor on his collar, and an ESP32-S3 hub in the middle with cables to each sensor and a USB cable to a laptop showing the dashboard" loading="lazy" width="1400" height="840"/><figcaption>My plan for the scene. Grey lines are real cables to the hub; rust marks what I play by hand.</figcaption></figure>
-<p>The scene will be a small corner of a classroom set up as a living room. The PIR sits right next to the door so that anything leaving passes through its view. The touch module sits beside it as the door. The DHT11 goes high on a wall, away from people’s hands and breath. Milo’s bed is in the far corner with the heart sensor on his collar, and the paper bowls sit near the wall. The hub goes in a paper box in the middle of the room, and all the cables are taped along the floor to it, so you can see each object being “wired into” the home.</p>
-<figure class="ccfig"><table class="spec"><thead><tr><th>sensor</th><th>signal pin</th><th>power</th></tr></thead><tbody>
-<tr><td>heart rate SEN0203 (switch set to analog)</td><td>GPIO1</td><td>3.3 V and GND</td></tr>
-<tr><td>PIR SEN0018</td><td>GPIO2</td><td>3.3 V and GND</td></tr>
-<tr><td>touch module TTP223</td><td>GPIO4</td><td>3.3 V and GND</td></tr>
-<tr><td>DHT11</td><td>GPIO5</td><td>3.3 V and GND</td></tr>
-</tbody></table><figcaption>The planned wiring. All four sensors share 3.3 V and ground on a breadboard.</figcaption></figure>
-
-<h3>How the data will flow</h3>
-<p>I cannot use Wi-Fi yet, so the hub will send its data over the USB cable instead. The plan is for the ESP32-S3 to read every sensor about 50 times a second and send each reading as one line of text. A p5.js page in Chrome will read those lines through the Web Serial API. This keeps the system simple: no network, no login and no server, and it will work in any room.</p>
-<p>The hub will also do one job itself: it will turn the pulse waveform into beats per minute, so the dashboard receives a finished number. The alert rules will run on the dashboard for now, because they are easier to change there while I test.</p>
-
-<h3>The rules I will test</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th>rule</th><th>why</th></tr></thead><tbody>
-<tr><td>door open and movement at the door → urgent: “Milo may have gone out”</td><td>the main test: a rule that needs two signals at once, following the TigerPlace finding that single signals give many false alarms (Skubic, Guevara and Rantz, 2015)</td></tr>
-<tr><td>door open for more than 20 seconds → notice</td><td>a door left open is a risk even without movement</td></tr>
-<tr><td>room hot or cold → notice</td><td>older dogs cope worse with heat and cold, and temperature is the context for other changes</td></tr>
-<tr><td>heart rate above a limit for several seconds → notice</td><td>to test whether a live pulse can drive a rule at all</td></tr>
-</tbody></table><figcaption>The planned rules. The hot and heart rate limits will be adjustable, so I can show them in a normal room.</figcaption></figure>
-
-<h3>The dashboard</h3>
-<p>The dashboard has to make one thing obvious: the home is listening all the time. I plan a map of the home where each sensor is joined to the hub by a line, with small dots travelling along a line whenever a reading arrives, and a counter showing how many readings arrive each second. Next to the map: the live heart waveform and beats per minute, the temperature over the last few minutes, a timeline of the door and motion, and a log of events. It will use the colours from my app design: calm pale blue when everything is usual, rust only when something changes. I will also add a demo mode with generated data, clearly labelled, as a backup in case the hardware fails during a presentation.</p>
-
-<h3>Test script</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th>what I do (the wizard)</th><th>what should happen</th></tr></thead><tbody>
-<tr><td>plug in the hub and connect the dashboard</td><td>the counter shows about 50 readings a second and dots start moving</td></tr>
-<tr><td>rest a fingertip on the heart sensor</td><td>a waveform appears, then beats per minute after a few beats</td></tr>
-<tr><td>hold the DHT11 between my fingers</td><td>the temperature slowly rises; above the limit, a hot-room notice</td></tr>
-<tr><td>tap the touch module, then move Milo out through the door</td><td>the door opens on the map, the PIR reacts, and the urgent alert appears</td></tr>
-<tr><td>tap again and leave everything still</td><td>the door closes; the alert stays until someone confirms they checked</td></tr>
-<tr><td>tap to open the door and wait</td><td>after 20 seconds, a door-left-open notice</td></tr>
-</tbody></table><figcaption>The steps I will follow when the prototype is built.</figcaption></figure>
-
-<h3>What I expect to find</h3>
-<p>The research gives me some predictions to test. A PIR senses heat, so it will probably not react to the toy dog at all, only to my warm hand moving it. That would show the escape rule cannot tell Milo from a person, which is exactly the single-signal problem from TigerPlace. The heart sensor should work on a fingertip but lose the signal when my finger moves, which would support Brugarolas et al. (2016) and my plan to measure through the bed rather than on the dog. And the DHT11 should be good enough to show hot and cold, but too slow and coarse for anything finer.</p>
-
-<h3>Build plan</h3>
+<p><span class="t-en">Because I do not have every sensor, it will be a Wizard-of-Oz prototype (Dahlbäck, Jönsson and Ahrenberg, 1993). The sensors I have will measure for real, and I will play the rest by hand.</span><span class="t-zh">因为我没有所有的传感器，所以它会是一个 “绿野仙踪” 式原型（Dahlbäck, Jönsson and Ahrenberg, 1993）。我手上的传感器会真实地测量，其余的由我用手扮演。</span></p>
+<h3><span class="t-en">The sensors I have</span><span class="t-zh">我手上的传感器</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">part</span><span class="t-zh">部件</span></th><th><span class="t-en">how it works</span><span class="t-zh">工作原理</span></th><th><span class="t-en">what it will play in the home</span><span class="t-zh">在家里扮演什么</span></th><th><span class="t-en">limits</span><span class="t-zh">局限</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">ESP32-S3 board</span><span class="t-zh">ESP32-S3 开发板</span></td><td><span class="t-en">a small microcontroller that reads sensors and sends data on</span><span class="t-zh">一块读取传感器并把数据发出去的小微控制器</span></td><td><span class="t-en">the central hub</span><span class="t-zh">中央中枢</span></td><td><span class="t-en">Wi-Fi is not set up yet, so it will send data over USB</span><span class="t-zh">Wi-Fi 还没设置好，所以会通过 USB 发送数据</span></td></tr>
+<tr><td><span class="t-en">Seeed Grove DHT11</span><span class="t-zh">Seeed Grove DHT11</span></td><td><span class="t-en">measures air temperature and humidity and sends them as a digital signal</span><span class="t-zh">测量空气温度和湿度，并以数字信号发送</span></td><td><span class="t-en">the room thermometer on the wall</span><span class="t-zh">墙上的室内温度计</span></td><td><span class="t-en">about ±2 °C, whole degrees only, slow to update</span><span class="t-zh">约 ±2 °C，只有整数度，更新很慢</span></td></tr>
+<tr><td><span class="t-en">DFRobot SEN0018 PIR (BIS0001 chip)</span><span class="t-zh">DFRobot SEN0018 PIR（BIS0001 芯片）</span></td><td><span class="t-en">a passive infrared sensor: its output goes high when a warm body moves in front of it</span><span class="t-zh">被动红外传感器：有温暖的身体在它前面移动时，输出变为高电平</span></td><td><span class="t-en">movement at the front door</span><span class="t-zh">前门的动作</span></td><td><span class="t-en">cannot tell who moved; needs time to settle after power-on</span><span class="t-zh">分辨不出是谁在动；通电后需要一段时间稳定</span></td></tr>
+<tr><td><span class="t-en">DFRobot Gravity Heart Rate SEN0203</span><span class="t-zh">DFRobot Gravity Heart Rate SEN0203</span></td><td><span class="t-en">an optical pulse sensor: light into the skin, with a switch to output either the pulse waveform or one pulse per beat</span><span class="t-zh">光学脉搏传感器：把光照进皮肤，有一个开关可以选择输出脉搏波形，或者每次心跳输出一个脉冲</span></td><td><span class="t-en">a heart rate sensor on Milo’s collar</span><span class="t-zh">Milo 项圈上的心率传感器</span></td><td><span class="t-en">needs still, firm contact with skin; fur blocks the light</span><span class="t-zh">需要和皮肤保持静止、紧密的接触；毛发会挡住光线</span></td></tr>
+<tr><td><span class="t-en">Keyes TTP223 touch module</span><span class="t-zh">Keyes TTP223 触摸模块</span></td><td><span class="t-en">a capacitive touch sensor: its output goes high when a finger touches the pad</span><span class="t-zh">电容式触摸传感器：手指碰到触摸区时输出变为高电平</span></td><td><span class="t-en">the front door switch: one tap opens the door, the next tap closes it</span><span class="t-zh">前门开关：点一下门开，再点一下门关</span></td><td><span class="t-en">it only stands in for a real door sensor; it calibrates itself at power-on, so it must not be touched then</span><span class="t-zh">它只是代替真正的门传感器；通电时会自动校准，所以那时不能碰它</span></td></tr>
+</tbody></table><figcaption><span class="t-en">Every sensor I have, what it will play in the prototype, and its limits.</span><span class="t-zh">我手上的每个传感器、它在原型中扮演什么，以及它的局限。</span></figcaption></figure>
+<p><span class="t-en">Besides the electronics I will use a breadboard and jumper wires, a paper box to hold the hub, paper and tape for the bowls and the bed, and a toy dog as Milo.</span><span class="t-zh">除了电子元件，我还会用到一块面包板和跳线、一个装中枢的纸盒、做碗和狗窝的纸和胶带，以及一只扮演 Milo 的玩具狗。</span></p>
+<h3><span class="t-en">What is real and what the wizard plays</span><span class="t-zh">哪些是真的，“巫师” 扮演哪些</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">part of the home</span><span class="t-zh">家里的部分</span></th><th><span class="t-en">real or played</span><span class="t-zh">真的还是演的</span></th><th><span class="t-en">how</span><span class="t-zh">怎么做</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">room temperature and humidity</span><span class="t-zh">室温和湿度</span></td><td><span class="t-en">real</span><span class="t-zh">真的</span></td><td><span class="t-en">DHT11 on the wall</span><span class="t-zh">墙上的 DHT11</span></td></tr>
+<tr><td><span class="t-en">movement at the door</span><span class="t-zh">门口的动作</span></td><td><span class="t-en">real</span><span class="t-zh">真的</span></td><td><span class="t-en">PIR next to the door, facing the doorway</span><span class="t-zh">门旁边的 PIR，对着门口</span></td></tr>
+<tr><td><span class="t-en">heart rate</span><span class="t-zh">心率</span></td><td><span class="t-en">real sensor, played signal</span><span class="t-zh">传感器是真的，信号是演的</span></td><td><span class="t-en">sensor on Milo’s collar; in the test I rest a fingertip on it</span><span class="t-zh">Milo 项圈上的传感器；测试时我把指尖放在上面</span></td></tr>
+<tr><td><span class="t-en">front door</span><span class="t-zh">前门</span></td><td><span class="t-en">played</span><span class="t-zh">演的</span></td><td><span class="t-en">I tap the touch module to open and close the door</span><span class="t-zh">我点触摸模块来开门和关门</span></td></tr>
+<tr><td><span class="t-en">Milo moving</span><span class="t-zh">Milo 移动</span></td><td><span class="t-en">played</span><span class="t-zh">演的</span></td><td><span class="t-en">I move the toy dog by hand</span><span class="t-zh">我用手移动玩具狗</span></td></tr>
+<tr><td><span class="t-en">water bowl, food bowl, bed weight</span><span class="t-zh">水碗、食碗、狗窝重量</span></td><td><span class="t-en">prop only</span><span class="t-zh">只是道具</span></td><td><span class="t-en">paper bowls and bed; load cells come later</span><span class="t-zh">纸做的碗和狗窝；称重传感器以后再加</span></td></tr>
+<tr><td><span class="t-en">the family’s phone</span><span class="t-zh">家人的手机</span></td><td><span class="t-en">stand-in</span><span class="t-zh">替代品</span></td><td><span class="t-en">a live dashboard on my laptop</span><span class="t-zh">我笔记本电脑上的实时仪表盘</span></td></tr>
+</tbody></table><figcaption><span class="t-en">The plan for each part of the home.</span><span class="t-zh">家里每个部分的计划。</span></figcaption></figure>
+<p><span class="t-en">From the research I set myself three rules as the wizard. I will only play what a real sensor could detect. I will say openly which parts are played, so no one thinks the system can do more than it can. And I will never fake a reading on the dashboard: every number on screen must come from a real sensor.</span><span class="t-zh">根据研究，我给自己这个 “巫师” 定了三条规则。我只扮演真实传感器能检测到的东西。我会公开说明哪些部分是演的，这样没人会以为系统能做的比实际更多。我也永远不会在仪表盘上伪造读数：屏幕上的每一个数字都必须来自真实的传感器。</span></p>
+<h3><span class="t-en">The scene and wiring</span><span class="t-zh">场景与接线</span></h3>
+<figure class="fig-wide"><img alt="A top-down plan of the scene: a room with a front door on the left, a PIR sensor beside the door with its detection cone, a touch module below it acting as the door switch, a DHT11 on the top wall, paper food and water bowls, Milo on his bed with a heart sensor on his collar, and an ESP32-S3 hub in the middle with cables to each sensor and a USB cable to a laptop showing the dashboard" height="840" loading="lazy" src="../assets/posts/week8/wizard-of-oz-plan.webp" width="1400"/><figcaption><span class="t-en">My plan for the scene. Grey lines are real cables to the hub; rust marks what I play by hand.</span><span class="t-zh">我对场景的规划。灰色的线是连到中枢的真实线缆；铁锈色标出的是我用手扮演的部分。</span></figcaption></figure>
+<p><span class="t-en">The scene will be a small corner of a classroom set up as a living room. The PIR sits right next to the door so that anything leaving passes through its view. The touch module sits beside it as the door. The DHT11 goes high on a wall, away from people’s hands and breath. Milo’s bed is in the far corner with the heart sensor on his collar, and the paper bowls sit near the wall. The hub goes in a paper box in the middle of the room, and all the cables are taped along the floor to it, so you can see each object being “wired into” the home.</span><span class="t-zh">场景会是教室里布置成客厅的一个小角落。PIR 紧挨着门，这样任何离开的东西都会经过它的视野。触摸模块放在旁边当门。DHT11 放在墙上高处，远离人的手和呼吸。Milo 的狗窝在远处的角落，心率传感器在它的项圈上，纸做的碗靠墙放。中枢放在房间中间的一个纸盒里，所有线缆都用胶带沿地面贴过去连到它，这样就能看到每个物件被 “接进” 这个家。</span></p>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">sensor</span><span class="t-zh">传感器</span></th><th><span class="t-en">signal pin</span><span class="t-zh">信号引脚</span></th><th><span class="t-en">power</span><span class="t-zh">电源</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">heart rate SEN0203 (switch set to analog)</span><span class="t-zh">心率 SEN0203（开关拨到模拟）</span></td><td><span class="t-en">GPIO1</span><span class="t-zh">GPIO1</span></td><td><span class="t-en">3.3 V and GND</span><span class="t-zh">3.3 V 和 GND</span></td></tr>
+<tr><td><span class="t-en">PIR SEN0018</span><span class="t-zh">PIR SEN0018</span></td><td><span class="t-en">GPIO2</span><span class="t-zh">GPIO2</span></td><td><span class="t-en">3.3 V and GND</span><span class="t-zh">3.3 V 和 GND</span></td></tr>
+<tr><td><span class="t-en">touch module TTP223</span><span class="t-zh">触摸模块 TTP223</span></td><td><span class="t-en">GPIO4</span><span class="t-zh">GPIO4</span></td><td><span class="t-en">3.3 V and GND</span><span class="t-zh">3.3 V 和 GND</span></td></tr>
+<tr><td><span class="t-en">DHT11</span><span class="t-zh">DHT11</span></td><td><span class="t-en">GPIO5</span><span class="t-zh">GPIO5</span></td><td><span class="t-en">3.3 V and GND</span><span class="t-zh">3.3 V 和 GND</span></td></tr>
+</tbody></table><figcaption><span class="t-en">The planned wiring. All four sensors share 3.3 V and ground on a breadboard.</span><span class="t-zh">计划中的接线。四个传感器在面包板上共用 3.3 V 和地线。</span></figcaption></figure>
+<h3><span class="t-en">How the data will flow</span><span class="t-zh">数据会怎样流动</span></h3>
+<p><span class="t-en">I cannot use Wi-Fi yet, so the hub will send its data over the USB cable instead. The plan is for the ESP32-S3 to read every sensor about 50 times a second and send each reading as one line of text. A p5.js page in Chrome will read those lines through the Web Serial API. This keeps the system simple: no network, no login and no server, and it will work in any room.</span><span class="t-zh">我现在还不能用 Wi-Fi，所以中枢会通过 USB 线发送数据。计划是让 ESP32-S3 每秒读取每个传感器约 50 次，并把每次读数作为一行文字发出去。Chrome 里的一个 p5.js 页面会通过 Web Serial API 读取这些行。这让系统保持简单：不需要网络、登录或服务器，在任何房间都能用。</span></p>
+<p><span class="t-en">The hub will also do one job itself: it will turn the pulse waveform into beats per minute, so the dashboard receives a finished number. The alert rules will run on the dashboard for now, because they are easier to change there while I test.</span><span class="t-zh">中枢自己还会做一件事：把脉搏波形转换成每分钟心跳数，这样仪表盘收到的是一个算好的数字。提醒规则暂时在仪表盘上运行，因为在测试期间在那里改起来更方便。</span></p>
+<h3><span class="t-en">The rules I will test</span><span class="t-zh">我会测试的规则</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">rule</span><span class="t-zh">规则</span></th><th><span class="t-en">why</span><span class="t-zh">为什么</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">door open and movement at the door → urgent: “Milo may have gone out”</span><span class="t-zh">门开着且门口有动作 → 紧急：“Milo 可能出去了”</span></td><td><span class="t-en">the main test: a rule that needs two signals at once, following the TigerPlace finding that single signals give many false alarms (Skubic, Guevara and Rantz, 2015)</span><span class="t-zh">主要的测试：一条同时需要两个信号的规则，依据 TigerPlace 的发现，单一信号会带来很多误报（Skubic, Guevara and Rantz, 2015）</span></td></tr>
+<tr><td><span class="t-en">door open for more than 20 seconds → notice</span><span class="t-zh">门开着超过 20 秒 → 提示</span></td><td><span class="t-en">a door left open is a risk even without movement</span><span class="t-zh">即使没有动作，门没关也是一种风险</span></td></tr>
+<tr><td><span class="t-en">room hot or cold → notice</span><span class="t-zh">房间太热或太冷 → 提示</span></td><td><span class="t-en">older dogs cope worse with heat and cold, and temperature is the context for other changes</span><span class="t-zh">老年狗更难应对冷热，而温度是其他变化的语境</span></td></tr>
+<tr><td><span class="t-en">heart rate above a limit for several seconds → notice</span><span class="t-zh">心率持续几秒高于上限 → 提示</span></td><td><span class="t-en">to test whether a live pulse can drive a rule at all</span><span class="t-zh">测试实时脉搏到底能不能驱动一条规则</span></td></tr>
+</tbody></table><figcaption><span class="t-en">The planned rules. The hot and heart rate limits will be adjustable, so I can show them in a normal room.</span><span class="t-zh">计划中的规则。高温和心率上限可以调整，这样我能在普通的房间里演示它们。</span></figcaption></figure>
+<h3><span class="t-en">The dashboard</span><span class="t-zh">仪表盘</span></h3>
+<p><span class="t-en">The dashboard has to make one thing obvious: the home is listening all the time. I plan a map of the home where each sensor is joined to the hub by a line, with small dots travelling along a line whenever a reading arrives, and a counter showing how many readings arrive each second. Next to the map: the live heart waveform and beats per minute, the temperature over the last few minutes, a timeline of the door and motion, and a log of events. It will use the colours from my app design: calm pale blue when everything is usual, rust only when something changes. I will also add a demo mode with generated data, clearly labelled, as a backup in case the hardware fails during a presentation.</span><span class="t-zh">仪表盘必须让一件事一目了然：这个家一直在 “倾听”。我计划做一张家的地图，每个传感器都用一条线连到中枢，每当有读数到达，就有小点沿着线移动，还有一个计数器显示每秒到达多少个读数。地图旁边是：实时心率波形和每分钟心跳数、过去几分钟的温度、门和动作的时间线，以及一份事件日志。它会沿用我应用设计里的颜色：一切如常时是平静的浅蓝色，只有当有东西变了时才用铁锈色。我还会加一个用生成数据的演示模式，并清楚标注，作为演示时硬件出问题的备用方案。</span></p>
+<h3><span class="t-en">Test script</span><span class="t-zh">测试脚本</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">what I do (the wizard)</span><span class="t-zh">我做什么（“巫师”）</span></th><th><span class="t-en">what should happen</span><span class="t-zh">应该发生什么</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">plug in the hub and connect the dashboard</span><span class="t-zh">插上中枢，连接仪表盘</span></td><td><span class="t-en">the counter shows about 50 readings a second and dots start moving</span><span class="t-zh">计数器显示每秒约 50 个读数，小点开始移动</span></td></tr>
+<tr><td><span class="t-en">rest a fingertip on the heart sensor</span><span class="t-zh">把指尖放在心率传感器上</span></td><td><span class="t-en">a waveform appears, then beats per minute after a few beats</span><span class="t-zh">出现一条波形，几次心跳之后显示每分钟心跳数</span></td></tr>
+<tr><td><span class="t-en">hold the DHT11 between my fingers</span><span class="t-zh">用手指捏住 DHT11</span></td><td><span class="t-en">the temperature slowly rises; above the limit, a hot-room notice</span><span class="t-zh">温度慢慢上升；超过上限后出现房间过热的提示</span></td></tr>
+<tr><td><span class="t-en">tap the touch module, then move Milo out through the door</span><span class="t-zh">点一下触摸模块，然后把 Milo 从门里移出去</span></td><td><span class="t-en">the door opens on the map, the PIR reacts, and the urgent alert appears</span><span class="t-zh">地图上门打开，PIR 有反应，紧急提醒出现</span></td></tr>
+<tr><td><span class="t-en">tap again and leave everything still</span><span class="t-zh">再点一下，然后让一切保持不动</span></td><td><span class="t-en">the door closes; the alert stays until someone confirms they checked</span><span class="t-zh">门关上；提醒一直保留，直到有人确认已经查看过</span></td></tr>
+<tr><td><span class="t-en">tap to open the door and wait</span><span class="t-zh">点一下开门，然后等待</span></td><td><span class="t-en">after 20 seconds, a door-left-open notice</span><span class="t-zh">20 秒后出现门没关的提示</span></td></tr>
+</tbody></table><figcaption><span class="t-en">The steps I will follow when the prototype is built.</span><span class="t-zh">原型做好之后我会按照的步骤。</span></figcaption></figure>
+<h3><span class="t-en">What I expect to find</span><span class="t-zh">我预期会发现什么</span></h3>
+<p><span class="t-en">The research gives me some predictions to test. A PIR senses heat, so it will probably not react to the toy dog at all, only to my warm hand moving it. That would show the escape rule cannot tell Milo from a person, which is exactly the single-signal problem from TigerPlace. The heart sensor should work on a fingertip but lose the signal when my finger moves, which would support Brugarolas et al. (2016) and my plan to measure through the bed rather than on the dog. And the DHT11 should be good enough to show hot and cold, but too slow and coarse for anything finer.</span><span class="t-zh">研究给了我一些可以检验的预测。PIR 感应的是热量，所以它很可能对玩具狗完全没反应，只对移动它的那只温暖的手有反应。这会说明走失规则分辨不出 Milo 和人，这正是 TigerPlace 发现的单一信号问题。心率传感器在指尖上应该能用，但手指一动就会丢失信号，这会支持 Brugarolas et al.（2016）的结论，以及我通过狗窝而不是在狗身上测量的计划。而 DHT11 应该足以显示冷热，但对更精细的东西来说太慢、太粗了。</span></p>
+<h3><span class="t-en">Build plan</span><span class="t-zh">搭建计划</span></h3>
 <ol>
-<li>Wire each sensor on its own and check its readings in the Arduino serial monitor.</li>
-<li>Write the hub code: read all four sensors, detect heartbeats, and send one line of data every 20 milliseconds.</li>
-<li>Build the dashboard and connect it with Web Serial.</li>
-<li>Set up the scene: paper bowls and bed, the hub box, the sensors in place, and the cables taped down.</li>
-<li>Run the test script and record what happens with photos and screen recordings.</li>
+<li><span class="t-en">Wire each sensor on its own and check its readings in the Arduino serial monitor.</span><span class="t-zh">每个传感器单独接线，在 Arduino 串口监视器里检查它的读数。</span></li>
+<li><span class="t-en">Write the hub code: read all four sensors, detect heartbeats, and send one line of data every 20 milliseconds.</span><span class="t-zh">写中枢代码：读取全部四个传感器，检测心跳，每 20 毫秒发送一行数据。</span></li>
+<li><span class="t-en">Build the dashboard and connect it with Web Serial.</span><span class="t-zh">做仪表盘，并用 Web Serial 连接起来。</span></li>
+<li><span class="t-en">Set up the scene: paper bowls and bed, the hub box, the sensors in place, and the cables taped down.</span><span class="t-zh">布置场景：纸做的碗和狗窝、中枢盒子、放好传感器，再用胶带把线缆贴好。</span></li>
+<li><span class="t-en">Run the test script and record what happens with photos and screen recordings.</span><span class="t-zh">运行测试脚本，用照片和录屏记录发生了什么。</span></li>
 </ol>
-<p>After this, I will add sensors one at a time: load cells under the water bowl first, then a real door sensor, then the bed.</p>
-
-<h3>Reflection</h3>
-<p>Designing before building made me be honest about what I have. It would be easy to make a prototype that looks complete, with every bowl and the bed apparently “connected”, but the research convinced me that the value of a Wizard-of-Oz prototype comes from being clear about what is real. With only four sensors I can still test the most important idea in my project: that signals mean more when they are read together. The rest of the home will be played by hand for now, and the plan makes clear which parts those are.</p>
-
-<h3>Bibliography</h3>
+<p><span class="t-en">After this, I will add sensors one at a time: load cells under the water bowl first, then a real door sensor, then the bed.</span><span class="t-zh">之后我会一次加一个传感器：先在水碗下装称重传感器，然后是一个真正的门传感器，再然后是狗窝。</span></p>
+<h3><span class="t-en">Reflection</span><span class="t-zh">反思</span></h3>
+<p><span class="t-en">Designing before building made me be honest about what I have. It would be easy to make a prototype that looks complete, with every bowl and the bed apparently “connected”, but the research convinced me that the value of a Wizard-of-Oz prototype comes from being clear about what is real. With only four sensors I can still test the most important idea in my project: that signals mean more when they are read together. The rest of the home will be played by hand for now, and the plan makes clear which parts those are.</span><span class="t-zh">先设计再动手，让我对自己手上有什么保持诚实。做一个看起来很完整的原型很容易，每个碗和狗窝看起来都 “连上了”，但研究让我相信，“绿野仙踪” 式原型的价值来自对什么是真实的保持清楚。只有四个传感器，我仍然可以测试项目中最重要的那个想法：信号放在一起解读时意义更大。家里的其余部分暂时由我用手来扮演，而这份计划清楚地说明了是哪些部分。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
 <ul>
-<li>Brugarolas, R., Latif, T., Dieffenderfer, J., Walker, K., Sherman, B., Roberts, D. and Bozkurt, A. (2016) ‘Wearable heart rate sensor systems for wireless canine health monitoring’, <em>IEEE Sensors Journal</em>, 16(10), pp. 3454–3464. Available at: <a href="https://doi.org/10.1109/JSEN.2015.2485210" target="_blank" rel="noopener">https://doi.org/10.1109/JSEN.2015.2485210</a> (Accessed: 7 December 2026).</li>
-<li>Dahlbäck, N., Jönsson, A. and Ahrenberg, L. (1993) ‘Wizard of Oz studies: why and how’, <em>Proceedings of the 1st International Conference on Intelligent User Interfaces (IUI ’93)</em>. Orlando, FL: ACM, pp. 193–200. Available at: <a href="https://doi.org/10.1145/169891.169968" target="_blank" rel="noopener">https://doi.org/10.1145/169891.169968</a> (Accessed: 7 December 2026).</li>
-<li>Houde, S. and Hill, C. (1997) ‘What do prototypes prototype?’, in Helander, M., Landauer, T. and Prabhu, P. (eds.) <em>Handbook of Human-Computer Interaction</em>. 2nd edn. Amsterdam: Elsevier, pp. 367–381. Available at: <a href="https://doi.org/10.1016/B978-044481862-1.50082-0" target="_blank" rel="noopener">https://doi.org/10.1016/B978-044481862-1.50082-0</a> (Accessed: 7 December 2026).</li>
-<li>Skubic, M., Guevara, R.D. and Rantz, M. (2015) ‘Automated health alerts using in-home sensor data for embedded health assessment’, <em>IEEE Journal of Translational Engineering in Health and Medicine</em>, 3, 2700111. Available at: <a href="https://doi.org/10.1109/JTEHM.2015.2421499" target="_blank" rel="noopener">https://doi.org/10.1109/JTEHM.2015.2421499</a> (Accessed: 7 December 2026).</li>
+<li>Brugarolas, R., Latif, T., Dieffenderfer, J., Walker, K., Sherman, B., Roberts, D. and Bozkurt, A. (2016) ‘Wearable heart rate sensor systems for wireless canine health monitoring’, <em>IEEE Sensors Journal</em>, 16(10), pp. 3454–3464. Available at: <a href="https://doi.org/10.1109/JSEN.2015.2485210" rel="noopener" target="_blank">https://doi.org/10.1109/JSEN.2015.2485210</a> (Accessed: 7 December 2026).</li>
+<li>Dahlbäck, N., Jönsson, A. and Ahrenberg, L. (1993) ‘Wizard of Oz studies: why and how’, <em>Proceedings of the 1st International Conference on Intelligent User Interfaces (IUI ’93)</em>. Orlando, FL: ACM, pp. 193–200. Available at: <a href="https://doi.org/10.1145/169891.169968" rel="noopener" target="_blank">https://doi.org/10.1145/169891.169968</a> (Accessed: 7 December 2026).</li>
+<li>Houde, S. and Hill, C. (1997) ‘What do prototypes prototype?’, in Helander, M., Landauer, T. and Prabhu, P. (eds.) <em>Handbook of Human-Computer Interaction</em>. 2nd edn. Amsterdam: Elsevier, pp. 367–381. Available at: <a href="https://doi.org/10.1016/B978-044481862-1.50082-0" rel="noopener" target="_blank">https://doi.org/10.1016/B978-044481862-1.50082-0</a> (Accessed: 7 December 2026).</li>
+<li>Skubic, M., Guevara, R.D. and Rantz, M. (2015) ‘Automated health alerts using in-home sensor data for embedded health assessment’, <em>IEEE Journal of Translational Engineering in Health and Medicine</em>, 3, 2700111. Available at: <a href="https://doi.org/10.1109/JTEHM.2015.2421499" rel="noopener" target="_blank">https://doi.org/10.1109/JTEHM.2015.2421499</a> (Accessed: 7 December 2026).</li>
 </ul>
-    </article>
+</article>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

@@ -39,49 +39,49 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/atm/lj"><span class="t-en">year 1 · algorithmic thinking &amp; methods · learning journals</span><span class="t-zh">一年级 · 算法思维与方法 · 学习日志</span></a></p>
-      <h1 class="post__title">Coding with Copilot: Generative Collaborative Creation of an Emoji Mini-Game</h1>
+      <h1 class="post__title"><span class="t-en">Coding with Copilot: Generative Collaborative Creation of an Emoji Mini-Game</span><span class="t-zh">和 Copilot 一起写代码：生成式协作创作一个表情小游戏</span></h1>
       <p class="post__meta"><span class="t-en">16 may 2025</span><span class="t-zh">2025 年 5 月 16 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>After taking the “Coding with AI” course, my understanding of “AI as more than just a code-writing assistant, but a creative partner” has become more concrete. To put the classroom content into practice, I tried using GitHub Copilot as a collaborator to build a fun emoji interactive mini-game in Visual Studio Code. This was my first time letting AI participate in the entire creative development process, from game rule design to specific syntax implementation. It not only improved efficiency but also inspired me about the expressive possibilities of code art.</p>
+<p><span class="t-en">After taking the “Coding with AI” course, my understanding of “AI as more than just a code-writing assistant, but a creative partner” has become more concrete. To put the classroom content into practice, I tried using GitHub Copilot as a collaborator to build a fun emoji interactive mini-game in Visual Studio Code. This was my first time letting AI participate in the entire creative development process, from game rule design to specific syntax implementation. It not only improved efficiency but also inspired me about the expressive possibilities of code art.</span><span class="t-zh">上完 “Coding with AI” 课程后，我对 “AI 不只是写代码的助手，而是创作伙伴” 的理解变得更具体了。为了把课堂内容付诸实践，我尝试把 GitHub Copilot 当作合作者，在 Visual Studio Code 里做了一个好玩的表情互动小游戏。这是我第一次让 AI 参与从游戏规则设计到具体语法实现的整个创作开发过程。它不仅提高了效率，也让我对代码艺术的表达可能性有了新的启发。</span></p>
 <figure><img alt="" height="370" loading="lazy" src="../assets/archive/2025/05/image-28.png" width="816"/></figure>
-<p>I’ve envisioned a simple yet interactive game: players chase multiple constantly moving emoji faces on the screen. These little faces will show fear and dodge when the player gets close, even shouting funny sayings. If clicked successfully, they turn into a “💀” emoji and add to the score. The game also hides a “💣” that immediately ends the game if clicked.</p>
-<p>This game isn’t about winning or losing, but about simulating the fun process of “emotional reactions” and “spatial chasing”.</p>
-<h3>Technical Structure Summary</h3>
+<p><span class="t-en">I’ve envisioned a simple yet interactive game: players chase multiple constantly moving emoji faces on the screen. These little faces will show fear and dodge when the player gets close, even shouting funny sayings. If clicked successfully, they turn into a “💀” emoji and add to the score. The game also hides a “💣” that immediately ends the game if clicked.</span><span class="t-zh">我构想了一个简单但有互动性的游戏：玩家在屏幕上追逐多个不停移动的表情小脸。玩家靠近时，这些小脸会露出害怕的表情并躲开，甚至喊出好笑的话。如果成功点中，它们会变成一个 “💀” 表情，并加分。游戏里还藏着一个 “💣”，一点到它游戏就立刻结束。</span></p>
+<p><span class="t-en">This game isn’t about winning or losing, but about simulating the fun process of “emotional reactions” and “spatial chasing”.</span><span class="t-zh">这个游戏不在于输赢，而在于模拟 “情绪反应” 和 “空间追逐” 的有趣过程。</span></p>
+<h3><span class="t-en">Technical Structure Summary</span><span class="t-zh">技术结构概述</span></h3>
 <ul>
-<li>Uses the p5.js framework for canvas drawing and logic control.</li>
-<li>Customizes two classes: Face and Bomb, handling emoji movement and game-over triggers respectively.</li>
-<li>Incorporates a mouseClicked() function to process interactions (scoring for clicking smiling faces, ending the game for clicking bombs).</li>
-<li>Implements a countdown mechanism timeLeft and an automatic reset logic for emoji groups.</li>
-<li>Establishes state judgments and transitions for “scared escape” and “clicked death”.</li>
-<li>Designs extendable emojiChangeInterval and funnySayings to enhance expressiveness.</li>
+<li><span class="t-en">Uses the p5.js framework for canvas drawing and logic control.</span><span class="t-zh">用 p5.js 框架做画布绘制和逻辑控制。</span></li>
+<li><span class="t-en">Customizes two classes: Face and Bomb, handling emoji movement and game-over triggers respectively.</span><span class="t-zh">自定义了两个类：Face 和 Bomb，分别处理表情的移动和触发游戏结束。</span></li>
+<li><span class="t-en">Incorporates a mouseClicked() function to process interactions (scoring for clicking smiling faces, ending the game for clicking bombs).</span><span class="t-zh">加入 mouseClicked() 函数处理互动（点中笑脸加分，点中炸弹结束游戏）。</span></li>
+<li><span class="t-en">Implements a countdown mechanism timeLeft and an automatic reset logic for emoji groups.</span><span class="t-zh">实现了倒计时机制 timeLeft，以及表情组的自动重置逻辑。</span></li>
+<li><span class="t-en">Establishes state judgments and transitions for “scared escape” and “clicked death”.</span><span class="t-zh">建立了 “害怕逃跑” 和 “被点中死亡” 的状态判断和切换。</span></li>
+<li><span class="t-en">Designs extendable emojiChangeInterval and funnySayings to enhance expressiveness.</span><span class="t-zh">设计了可扩展的 emojiChangeInterval 和 funnySayings，增强表现力。</span></li>
 </ul>
-<h3>The Collaboration Process with Copilot</h3>
-<p>During development, I heavily relied on GitHub Copilot’s suggestions:</p>
+<h3><span class="t-en">The Collaboration Process with Copilot</span><span class="t-zh">和 Copilot 的协作过程</span></h3>
+<p><span class="t-en">During development, I heavily relied on GitHub Copilot’s suggestions:</span><span class="t-zh">开发过程中，我大量依赖了 GitHub Copilot 的建议：</span></p>
 <ul>
-<li>When defining the emoji list, Copilot automatically recognized my intention to express emotional changes and proactively supplemented scaredEmojis and caughtEmojis.</li>
-<li>As I structured the Face class, Copilot provided the basic framework for escape logic using atan2 to calculate direction and scaredLevel to adjust expressions.</li>
-<li>When setting up the funnySayings logic, it even generated a set of humor lines with consistent style, helping me shape the characters’ “personalities”.</li>
-<li>While writing the Bomb class and mouseClicked() conditional structure, it accurately inferred interaction rules and quickly generated a reasonable framework.</li>
+<li><span class="t-en">When defining the emoji list, Copilot automatically recognized my intention to express emotional changes and proactively supplemented scaredEmojis and caughtEmojis.</span><span class="t-zh">在定义表情列表时，Copilot 自动识别出我想表达情绪变化的意图，主动补充了 scaredEmojis 和 caughtEmojis。</span></li>
+<li><span class="t-en">As I structured the Face class, Copilot provided the basic framework for escape logic using atan2 to calculate direction and scaredLevel to adjust expressions.</span><span class="t-zh">在搭 Face 类的结构时，Copilot 提供了逃跑逻辑的基本框架，用 atan2 计算方向，用 scaredLevel 调整表情。</span></li>
+<li><span class="t-en">When setting up the funnySayings logic, it even generated a set of humor lines with consistent style, helping me shape the characters’ “personalities”.</span><span class="t-zh">在设置 funnySayings 逻辑时，它甚至生成了一组风格一致的搞笑台词，帮我塑造了角色的 “性格”。</span></li>
+<li><span class="t-en">While writing the Bomb class and mouseClicked() conditional structure, it accurately inferred interaction rules and quickly generated a reasonable framework.</span><span class="t-zh">在写 Bomb 类和 mouseClicked() 的条件结构时，它准确地推断出了互动规则，很快生成了一个合理的框架。</span></li>
 </ul>
-<p>This entire process made me realize: Copilot isn’t writing code for me, but collaborating on game creation with me.</p>
-<h3>Reflection</h3>
-<p>From this project, my deepest insight is: AI suggestions are actually responses to my creativity. It doesn’t proactively define gameplay or visual styles, but continuously provides context-appropriate supplementary suggestions based on the code I write.</p>
-<p>For example:</p>
+<p><span class="t-en">This entire process made me realize: Copilot isn’t writing code for me, but collaborating on game creation with me.</span><span class="t-zh">整个过程让我意识到：Copilot 不是在替我写代码，而是在和我一起创作游戏。</span></p>
+<h3><span class="t-en">Reflection</span><span class="t-zh">反思</span></h3>
+<p><span class="t-en">From this project, my deepest insight is: AI suggestions are actually responses to my creativity. It doesn’t proactively define gameplay or visual styles, but continuously provides context-appropriate supplementary suggestions based on the code I write.</span><span class="t-zh">从这个项目中，我最深的体会是：AI 的建议其实是对我创意的回应。它不会主动定义玩法或视觉风格，而是根据我写的代码，不断提供符合上下文的补充建议。</span></p>
+<p><span class="t-en">For example:</span><span class="t-zh">比如：</span></p>
 <ul>
-<li>When I wrote “let scaredEmojis = …”, it supplemented a complete set of “fear response” logic;</li>
-<li>As I created the “saying” variable, it suggested triggering it when approaching and automatically managing display time;</li>
-<li>From structure to tone, it has been imitating my logical direction, making me feel like it’s a co-pilot who understands my style.</li>
+<li><span class="t-en">When I wrote “let scaredEmojis = …”, it supplemented a complete set of “fear response” logic;</span><span class="t-zh">我写下 “let scaredEmojis = …” 时，它补充了一整套 “害怕反应” 的逻辑；</span></li>
+<li><span class="t-en">As I created the “saying” variable, it suggested triggering it when approaching and automatically managing display time;</span><span class="t-zh">我创建 “saying” 变量时，它建议在靠近时触发，并自动管理显示时间；</span></li>
+<li><span class="t-en">From structure to tone, it has been imitating my logical direction, making me feel like it’s a co-pilot who understands my style.</span><span class="t-zh">从结构到语气，它一直在模仿我的逻辑方向，让我觉得它像一个懂我风格的副驾驶。</span></li>
 </ul>
-<p>This is more meaningful than simply copying and pasting code. It’s not just a tool, but also a mirror of learning that allows me to continuously refine, optimize, and enhance my own expression through collaboration.</p>
+<p><span class="t-en">This is more meaningful than simply copying and pasting code. It’s not just a tool, but also a mirror of learning that allows me to continuously refine, optimize, and enhance my own expression through collaboration.</span><span class="t-zh">这比单纯复制粘贴代码有意义得多。它不只是一个工具，也是一面学习的镜子，让我在协作中不断打磨、优化和提升自己的表达。</span></p>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="exploration-of-photosensitive-sensor-and-raspberry-pi-data-output-process.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Exploration of Photosensitive Sensor and Raspberry Pi Data Output Process</span></a><a class="post-nav__item post-nav__item--next" href="winchester-cathedral-pdf.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Winchester Cathedral pdf</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="exploration-of-photosensitive-sensor-and-raspberry-pi-data-output-process.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Exploration of Photosensitive Sensor and Raspberry Pi Data Output Process</span><span class="t-zh">探索光敏传感器与树莓派的数据输出流程</span></span></a><a class="post-nav__item post-nav__item--next" href="winchester-cathedral-pdf.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Winchester Cathedral pdf</span><span class="t-zh">温彻斯特大教堂 PDF</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

@@ -39,69 +39,69 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/cc2"><span class="t-en">year 2 · creative computing ii: applied programming</span><span class="t-zh">二年级 · 创意计算 II：应用编程</span></a></p>
-      <h1 class="post__title">Week 6 reflection</h1>
+      <h1 class="post__title"><span class="t-en">Week 6 reflection</span><span class="t-zh">第 6 周反思</span></h1>
       <p class="post__meta"><span class="t-en">11 jan 2026</span><span class="t-zh">2026 年 1 月 11 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<h2>Image Manipulation via Array Slicing</h2>
-<h2><strong>Original Image</strong></h2>
-<p>The original image used for this experiment is Hydrangea.</p>
+<h2><span class="t-en">Image Manipulation via Array Slicing</span><span class="t-zh">用数组切片处理图像</span></h2>
+<h2><span class="t-en"><strong>Original Image</strong></span><span class="t-zh"><strong>原图</strong></span></h2>
+<p><span class="t-en">The original image used for this experiment is Hydrangea.</span><span class="t-zh">这次实验用的原图是一张绣球花。</span></p>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/flower-1024x1024.jpg" width="1024"/></figure>
-<h2>Initial Exploration (In-Class Techniques)</h2>
-<p>I first implemented the three core techniques learned in class to understand the basics of NumPy indexing and slicing.</p>
+<h2><span class="t-en">Initial Exploration (In-Class Techniques)</span><span class="t-zh">初步探索（课上学到的技巧）</span></h2>
+<p><span class="t-en">I first implemented the three core techniques learned in class to understand the basics of NumPy indexing and slicing.</span><span class="t-zh">我先实现了课上学的三种核心技巧，来理解 NumPy 索引和切片的基础。</span></p>
 <ul>
-<li><strong>Red Stripe (Partial Assignment)</strong>: By using <code>red[:150, :, 0] = 255</code>, I learned how to target a specific spatial region (the top 150 pixels) and a specific colour channel (Red) to force a maximum intensity value.</li>
+<li><span class="t-en"><strong>Red Stripe (Partial Assignment)</strong>: By using <code>red[:150, :, 0] = 255</code>, I learned how to target a specific spatial region (the top 150 pixels) and a specific colour channel (Red) to force a maximum intensity value.</span><span class="t-zh"><strong>红色条纹（局部赋值）</strong>：通过 <code>red[:150, :, 0] = 255</code>，我学会了怎样针对一个特定的空间区域（顶部 150 像素）和一个特定的颜色通道（红色），强制设成最大强度值。</span></li>
 </ul>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/redstripe-1024x1024.jpg" width="1024"/></figure>
 <ul>
-<li><strong>Mirroring (Axis Reversal)</strong>: Using <code>img[:, ::-1, ]</code> with <code>np.hstack</code>, I explored how reversing the order of elements along the horizontal axis creates a symmetrical reflection.</li>
+<li><span class="t-en"><strong>Mirroring (Axis Reversal)</strong>: Using <code>img[:, ::-1, ]</code> with <code>np.hstack</code>, I explored how reversing the order of elements along the horizontal axis creates a symmetrical reflection.</span><span class="t-zh"><strong>镜像（轴反转）</strong>：用 <code>img[:, ::-1, ]</code> 配合 <code>np.hstack</code>，我探索了把元素沿水平轴反转顺序是怎样形成对称倒影的。</span></li>
 </ul>
 <figure><img alt="" height="512" loading="lazy" src="../assets/archive/2026/01/mirror-1024x512.jpg" width="1024"/></figure>
 <ul>
-<li><strong>Channel Remix (Axis Permutation)</strong>: Using <code>img[..., [1, 2, 0]]</code>, I learned how to reorder the entire color depth, effectively swapping Red, Green, and Blue roles to create a surreal color palette.</li>
+<li><span class="t-en"><strong>Channel Remix (Axis Permutation)</strong>: Using <code>img[..., [1, 2, 0]]</code>, I learned how to reorder the entire color depth, effectively swapping Red, Green, and Blue roles to create a surreal color palette.</span><span class="t-zh"><strong>通道重组（轴置换）</strong>：用 <code>img[..., [1, 2, 0]]</code>，我学会了怎样重新排列整个颜色深度，相当于交换红、绿、蓝的角色，做出一种超现实的配色。</span></li>
 </ul>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/remix-1024x1024.jpg" width="1024"/></figure>
-<h2><strong>New Manipulated Versions</strong></h2>
-<p>In this session, I moved beyond basic mirroring and colour swapping to explore how NumPy slicing can create complex visual textures like glitches and structural deconstructions.</p>
-<h3><strong>Effect 1: Random Strata Glitch </strong></h3>
-<p>This effect simulates a digital signal “snap” where sections of the image are shifted horizontally.</p>
+<h2><span class="t-en"><strong>New Manipulated Versions</strong></span><span class="t-zh"><strong>新的处理版本</strong></span></h2>
+<p><span class="t-en">In this session, I moved beyond basic mirroring and colour swapping to explore how NumPy slicing can create complex visual textures like glitches and structural deconstructions.</span><span class="t-zh">在这节课上，我不再局限于基础的镜像和换色，而是探索 NumPy 切片怎样做出故障效果和结构解构这样复杂的视觉纹理。</span></p>
+<h3><span class="t-en"><strong>Effect 1: Random Strata Glitch </strong></span><span class="t-zh"><strong>效果 1：随机分层故障</strong></span></h3>
+<p><span class="t-en">This effect simulates a digital signal “snap” where sections of the image are shifted horizontally.</span><span class="t-zh">这个效果模拟数字信号 “断裂”，图像的某些部分被水平错位。</span></p>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/glitch_strata-1024x1024.jpg" width="1024"/></figure>
 <ul>
-<li><strong>Code Logic</strong>:Python<code>strata = img.copy() for _ in range(15): y_start = np.random.randint(0, h-50) y_end = y_start + np.random.randint(10, 60) shift = np.random.randint(-100, 100) strata[y_start:y_end] = np.roll(strata[y_start:y_end], shift, axis=1)</code></li>
-<li><strong>Manipulation</strong>: I used randomised slicing on the vertical axis (<code>y_start:y_end</code>) and applied <code>np.roll</code> to shift those specific pixel rows.</li>
-<li><strong>Why</strong>: It creates a sense of “digital decay,” breaking the organic continuity of the flower.</li>
+<li><span class="t-en"><strong>Code Logic</strong>:Python<code>strata = img.copy() for _ in range(15): y_start = np.random.randint(0, h-50) y_end = y_start + np.random.randint(10, 60) shift = np.random.randint(-100, 100) strata[y_start:y_end] = np.roll(strata[y_start:y_end], shift, axis=1)</code></span><span class="t-zh"><strong>代码逻辑</strong>：Python<code>strata = img.copy() for _ in range(15): y_start = np.random.randint(0, h-50) y_end = y_start + np.random.randint(10, 60) shift = np.random.randint(-100, 100) strata[y_start:y_end] = np.roll(strata[y_start:y_end], shift, axis=1)</code></span></li>
+<li><span class="t-en"><strong>Manipulation</strong>: I used randomised slicing on the vertical axis (<code>y_start:y_end</code>) and applied <code>np.roll</code> to shift those specific pixel rows.</span><span class="t-zh"><strong>处理方式</strong>：我在垂直轴上做随机切片（<code>y_start:y_end</code>），再用 <code>np.roll</code> 平移这些特定的像素行。</span></li>
+<li><span class="t-en"><strong>Why</strong>: It creates a sense of “digital decay,” breaking the organic continuity of the flower.</span><span class="t-zh"><strong>原因</strong>：它营造出一种 “数字衰变” 的感觉，打破了花朵有机的连续性。</span></li>
 </ul>
-<h3><strong>Effect 2: Chromatic Vibration </strong></h3>
+<h3><span class="t-en"><strong>Effect 2: Chromatic Vibration </strong></span><span class="t-zh"><strong>效果 2：色彩振动</strong></span></h3>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/chromatic_shift-1024x1024.jpg" width="1024"/></figure>
-<p>This manipulation creates a “ghosting” effect by misaligning the RGB color channels.</p>
+<p><span class="t-en">This manipulation creates a “ghosting” effect by misaligning the RGB color channels.</span><span class="t-zh">这个处理通过错开 RGB 颜色通道，做出一种 “重影” 效果。</span></p>
 <ul>
-<li><strong>Code Logic</strong>:Python<code>vibrate = np.zeros_like(img) vibrate[:-30, :, 0] = img[30:, :, 0] # Red channel shift up vibrate[:, :, 1] = img[:, :, 1] # Green stays vibrate[30:, :, 2] = img[:-30, :, 2] # Blue channel shift down</code></li>
-<li><strong>Manipulation</strong>: I sliced the height of individual color channels differently. By shifting the Red channel up and the Blue channel down, the image appears to vibrate.</li>
-<li><strong>Why</strong>: It explores the concept of “Chromatic Aberration,” making a static 2D image feel energetic and multi-dimensional.</li>
+<li><span class="t-en"><strong>Code Logic</strong>:Python<code>vibrate = np.zeros_like(img) vibrate[:-30, :, 0] = img[30:, :, 0] # Red channel shift up vibrate[:, :, 1] = img[:, :, 1] # Green stays vibrate[30:, :, 2] = img[:-30, :, 2] # Blue channel shift down</code></span><span class="t-zh"><strong>代码逻辑</strong>：Python<code>vibrate = np.zeros_like(img) vibrate[:-30, :, 0] = img[30:, :, 0] # Red channel shift up vibrate[:, :, 1] = img[:, :, 1] # Green stays vibrate[30:, :, 2] = img[:-30, :, 2] # Blue channel shift down</code></span></li>
+<li><span class="t-en"><strong>Manipulation</strong>: I sliced the height of individual color channels differently. By shifting the Red channel up and the Blue channel down, the image appears to vibrate.</span><span class="t-zh"><strong>处理方式</strong>：我对各个颜色通道的高度做了不同的切片。把红色通道往上移、蓝色通道往下移，图像看起来就像在振动。</span></li>
+<li><span class="t-en"><strong>Why</strong>: It explores the concept of “Chromatic Aberration,” making a static 2D image feel energetic and multi-dimensional.</span><span class="t-zh"><strong>原因</strong>：它探索了 “色差” 的概念，让一张静态的 2D 图像显得有能量、有多维感。</span></li>
 </ul>
-<h3><strong>Effect 3: Pixel Weave &amp; Scanline</strong></h3>
-<p>This effect combines vertical slicing with array inversion to create a woven texture.</p>
+<h3><span class="t-en"><strong>Effect 3: Pixel Weave &amp; Scanline</strong></span><span class="t-zh"><strong>效果 3：像素编织与扫描线</strong></span></h3>
+<p><span class="t-en">This effect combines vertical slicing with array inversion to create a woven texture.</span><span class="t-zh">这个效果把垂直切片和数组反转结合起来，做出一种编织的纹理。</span></p>
 <figure><img alt="" height="1024" loading="lazy" src="../assets/archive/2026/01/digital_weave-1024x1024.jpg" width="1024"/></figure>
 <ul>
-<li><strong>Code Logic</strong>:Python<code>weave = img.copy() weave[::2, :] = weave[::2, ::-1] # Reverse every even row weave[:, ::15, :] = 0 # Add black vertical scanlines</code></li>
-<li><strong>Manipulation</strong>: I used step-slicing (<code>::2</code>) to target every second row and reversed its horizontal order (<code>::-1</code>). Then, I used step-slicing on the width (<code>::15</code>) to “zero out” (blacken) specific columns.</li>
-<li><strong>Why</strong>: It gives the image a “lo-fi” CRT monitor aesthetic, transforming the photograph into a digital pattern.</li>
+<li><span class="t-en"><strong>Code Logic</strong>:Python<code>weave = img.copy() weave[::2, :] = weave[::2, ::-1] # Reverse every even row weave[:, ::15, :] = 0 # Add black vertical scanlines</code></span><span class="t-zh"><strong>代码逻辑</strong>：Python<code>weave = img.copy() weave[::2, :] = weave[::2, ::-1] # Reverse every even row weave[:, ::15, :] = 0 # Add black vertical scanlines</code></span></li>
+<li><span class="t-en"><strong>Manipulation</strong>: I used step-slicing (<code>::2</code>) to target every second row and reversed its horizontal order (<code>::-1</code>). Then, I used step-slicing on the width (<code>::15</code>) to “zero out” (blacken) specific columns.</span><span class="t-zh"><strong>处理方式</strong>：我用步长切片（<code>::2</code>）选中每隔一行，并反转它的水平顺序（<code>::-1</code>）。然后在宽度上用步长切片（<code>::15</code>）把特定的列 “清零”（变黑）。</span></li>
+<li><span class="t-en"><strong>Why</strong>: It gives the image a “lo-fi” CRT monitor aesthetic, transforming the photograph into a digital pattern.</span><span class="t-zh"><strong>原因</strong>：它让图像有一种 “低保真” 的 CRT 显示器美感，把照片变成了一种数字图案。</span></li>
 </ul>
-<h2>What I Learned</h2>
-<p>Through these manipulations, I gained a deeper understanding of how images are structured as 3D tensors (Height, Width, Channel):</p>
+<h2><span class="t-en">What I Learned</span><span class="t-zh">我学到了什么</span></h2>
+<p><span class="t-en">Through these manipulations, I gained a deeper understanding of how images are structured as 3D tensors (Height, Width, Channel):</span><span class="t-zh">通过这些处理，我更深入地理解了图像是怎样作为 3D 张量（高度、宽度、通道）来组织的：</span></p>
 <ol>
-<li><strong>Slicing as a Creative Tool</strong>: I realised that slicing isn’t just for cropping, it’s a “digital scalpel.” By selecting specific ranges like <code>[::2]</code> or <code>[y_start:y_end]</code>, I can isolate and transform specific structural parts of the data.</li>
-<li><strong>Colour Channel Independence</strong>: Learning that <code>img[:, :, 0]</code> represents all the red data allowed me to manipulate “colour” as a physical layer, independent of the image’s shape.</li>
-<li><strong>Data as Pattern</strong>: By using <code>np.roll</code> and <code>np.flip</code>, I learned that “glitch art” is essentially just mathematical re-ordering of arrays. It changed my perspective on how digital errors can be intentional artistic choices.</li>
+<li><span class="t-en"><strong>Slicing as a Creative Tool</strong>: I realised that slicing isn’t just for cropping, it’s a “digital scalpel.” By selecting specific ranges like <code>[::2]</code> or <code>[y_start:y_end]</code>, I can isolate and transform specific structural parts of the data.</span><span class="t-zh"><strong>切片是一种创作工具</strong>：我意识到切片不只是用来裁剪的，它是一把 “数字手术刀”。通过选取 <code>[::2]</code> 或 <code>[y_start:y_end]</code> 这样特定的范围，我可以单独挑出并变换数据中特定的结构部分。</span></li>
+<li><span class="t-en"><strong>Colour Channel Independence</strong>: Learning that <code>img[:, :, 0]</code> represents all the red data allowed me to manipulate “colour” as a physical layer, independent of the image’s shape.</span><span class="t-zh"><strong>颜色通道的独立性</strong>：知道 <code>img[:, :, 0]</code> 代表全部的红色数据后，我可以把 “颜色” 当作一个独立于图像形状的物理图层来处理。</span></li>
+<li><span class="t-en"><strong>Data as Pattern</strong>: By using <code>np.roll</code> and <code>np.flip</code>, I learned that “glitch art” is essentially just mathematical re-ordering of arrays. It changed my perspective on how digital errors can be intentional artistic choices.</span><span class="t-zh"><strong>数据即图案</strong>：通过 <code>np.roll</code> 和 <code>np.flip</code>，我认识到 “故障艺术” 本质上只是对数组的数学重排。它改变了我的看法：数字错误也可以是有意为之的艺术选择。</span></li>
 </ol>
-    </article>
-    <nav class="post-nav"><a class="post-nav__item" href="week-5-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Week 5 reflection</span></a><a class="post-nav__item post-nav__item--next" href="week-8-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Week 8 reflection</span></a></nav>
+</article>
+    <nav class="post-nav"><a class="post-nav__item" href="week-5-reflection.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Week 5 reflection</span><span class="t-zh">第 5 周反思</span></span></a><a class="post-nav__item post-nav__item--next" href="week-8-reflection.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Week 8 reflection</span><span class="t-zh">第 8 周反思</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

@@ -1,1 +1,1 @@
-const PROJECTS=[];
+const PROJECTS=[{group:"undergrad",date:"2026-05",title:{en:"MBTI Flowers: An Interactive Garden",zh:"MBTI 花园：会回应情绪的投影装置"},desc:{en:"A projection installation where four flowers, each with its own personality, bloom, wither, tense up or rest depending on how you move a handheld sensor.",zh:"一个投影装置：四朵各有性格的花，会根据你挥动手持传感器的方式绽放、枯萎、紧张或安静下来。"},tags:{en:"touchdesigner · arduino · projection · year 2",zh:"TouchDesigner · Arduino · 投影 · 二年级"},cover:"assets/posts/play/projection-final.webp",link:"archive/mbti-flowers-concept-and-framing.html"}];

@@ -39,15 +39,14 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y1/pme"><span class="t-en">year 1 · pervasive media exploration</span><span class="t-zh">一年级 · 泛在媒体探索</span></a></p>
-      <h1 class="post__title">Raspberry pi and Ultrasonic sensor</h1>
+      <h1 class="post__title"><span class="t-en">Raspberry pi and Ultrasonic sensor</span><span class="t-zh">树莓派与超声波传感器</span></h1>
       <p class="post__meta"><span class="t-en">26 apr 2025</span><span class="t-zh">2025 年 4 月 26 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>This week, I experimented with the interactive_sensor.py script that uses an ultrasonic distance sensor and Pygame to create a dynamic glitch art effect. I modified the script in several ways to better understand how distance measurements influence the visual output and to get more familiar with Python and GPIO operations on Raspberry Pi.</p>
-<p>I tested the following modifications:</p>
+<p><span class="t-en">This week, I experimented with the interactive_sensor.py script that uses an ultrasonic distance sensor and Pygame to create a dynamic glitch art effect. I modified the script in several ways to better understand how distance measurements influence the visual output and to get more familiar with Python and GPIO operations on Raspberry Pi.</span><span class="t-zh">这周我试验了 interactive_sensor.py 这个脚本，它用一个超声波测距传感器和 Pygame 做出动态的故障艺术效果。我从几个方面修改了脚本，以便更好地理解距离测量怎样影响视觉输出，也更熟悉 Python 和树莓派上的 GPIO 操作。</span></p>
+<p><span class="t-en">I tested the following modifications:</span><span class="t-zh">我测试了以下修改：</span></p>
 <ul>
-<li>Changed clock.tick() to different frame rates (1 FPS and 100 FPS) to observe how speed impacts the visuals.</li>
+<li><span class="t-en">Changed clock.tick() to different frame rates (1 FPS and 100 FPS) to observe how speed impacts the visuals.</span><span class="t-zh">把 clock.tick() 改成不同的帧率（1 FPS 和 100 FPS），观察速度怎样影响画面。</span></li>
 </ul>
 <figure class="gallery">
 <figure><img alt="" height="276" loading="lazy" src="../assets/archive/2025/04/e17baf2c-af86-407d-a9f5-f074868fd5c1.jpg" width="831"/></figure>
@@ -56,80 +55,81 @@
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/04/85f365ba-50ba-4150-9f74-90b457fece50.mp4"></video></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/04/c35cb142-13e8-4ff1-820b-b05235aac8d1.mp4"></video></figure>
 <ul>
-<li>Wrote a custom function colourmove(COLOUR) to change the color dynamically depending on distance ranges.</li>
+<li><span class="t-en">Wrote a custom function colourmove(COLOUR) to change the color dynamically depending on distance ranges.</span><span class="t-zh">写了一个自定义函数 colourmove(COLOUR)，根据距离范围动态改变颜色。</span></li>
 </ul>
 <figure><img alt="" height="768" loading="lazy" src="../assets/archive/2025/04/7096c005-cd7d-40b4-930b-2659a85abe50-1024x768.jpg" width="1024"/></figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/04/0b45ffd0-578b-4840-a6a3-fc164927e6af.mp4"></video></figure>
 <ul>
-<li>Adjusted the circle size calculation formulas:</li>
+<li><span class="t-en">Adjusted the circle size calculation formulas:</span><span class="t-zh">调整了圆形大小的计算公式：</span></li>
 </ul>
-<p>    300 – distance * 5</p>
-<p>    300 – distance * 10</p>
-<p>    30 – distance * 3</p>
+<p><span class="t-en">300 – distance * 5</span><span class="t-zh">300 – distance * 5</span></p>
+<p><span class="t-en">300 – distance * 10</span><span class="t-zh">300 – distance * 10</span></p>
+<p><span class="t-en">30 – distance * 3</span><span class="t-zh">30 – distance * 3</span></p>
 <figure><img alt="" height="576" loading="lazy" src="../assets/archive/2025/04/IMG_0683-1024x576.jpg" width="1024"/></figure>
 <ul>
-<li>Modified the glitch effect’s randomness by changing the shift values in glitch_surface().</li>
+<li><span class="t-en">Modified the glitch effect’s randomness by changing the shift values in glitch_surface().</span><span class="t-zh">通过修改 glitch_surface() 里的 shift 值，改变故障效果的随机性。</span></li>
 </ul>
-<p>    Example: shift = random.randint(-20, 200) for a stronger glitch.</p>
-<p>    Also adjusted the row selection range: random.randint(0, HEIGHT-20).</p>
+<p><span class="t-en">Example: shift = random.randint(-20, 200) for a stronger glitch.</span><span class="t-zh">例如：shift = random.randint(-20, 200)，故障效果更强。</span></p>
+<p><span class="t-en">Also adjusted the row selection range: random.randint(0, HEIGHT-20).</span><span class="t-zh">还调整了行的选取范围：random.randint(0, HEIGHT-20)。</span></p>
 <figure class="gallery">
 <figure><img alt="" height="348" loading="lazy" src="../assets/archive/2025/04/5b6afe91-ed15-43e1-bcc7-43f4ce12657d-1024x348.jpg" width="1024"/></figure>
 <figure><img alt="" height="333" loading="lazy" src="../assets/archive/2025/04/54943506-bd6a-4315-8a25-d0a2851db2a6-1024x333.jpg" width="1024"/></figure>
 </figure>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/04/198_1745677707.mp4"></video></figure>
-<h3><strong>What I Learned</strong></h3>
+<h3><span class="t-en"><strong>What I Learned</strong></span><span class="t-zh"><strong>我学到了什么</strong></span></h3>
 <ul>
-<li><strong>Frame rate control</strong>: By changing clock.tick(), I learned that higher FPS (like 100) made the glitch effect smoother but less noticeable, while very low FPS (like 1) made the screen updates extremely slow and choppy.</li>
-<li><strong>Distance-based color control</strong>: Creating the colourmove() function taught me how to map sensor input to visual output through if-else conditions.</li>
-<li><strong>Circle size mapping</strong>: I understood how the visual elements can scale non-linearly with sensor distance. For example, using distance * 10 made the circle shrink much faster compared to distance * 3.</li>
-<li><strong>Glitch randomness</strong>: Increasing the shift value in the glitch function created more chaotic and dramatic visual disruptions, while smaller shift ranges kept the visuals more subtle.</li>
+<li><span class="t-en"><strong>Frame rate control</strong>: By changing clock.tick(), I learned that higher FPS (like 100) made the glitch effect smoother but less noticeable, while very low FPS (like 1) made the screen updates extremely slow and choppy.</span><span class="t-zh"><strong>帧率控制</strong>：通过修改 clock.tick()，我发现更高的帧率（比如 100）让故障效果更流畅但不那么明显，而很低的帧率（比如 1）让屏幕更新极其缓慢、卡顿。</span></li>
+<li><span class="t-en"><strong>Distance-based color control</strong>: Creating the colourmove() function taught me how to map sensor input to visual output through if-else conditions.</span><span class="t-zh"><strong>基于距离的颜色控制</strong>：写 colourmove() 函数让我学会了怎样用 if-else 条件把传感器输入映射到视觉输出上。</span></li>
+<li><span class="t-en"><strong>Circle size mapping</strong>: I understood how the visual elements can scale non-linearly with sensor distance. For example, using distance * 10 made the circle shrink much faster compared to distance * 3.</span><span class="t-zh"><strong>圆形大小映射</strong>：我理解了视觉元素可以随传感器距离非线性地缩放。比如用 distance * 10 时，圆缩小的速度比 distance * 3 快得多。</span></li>
+<li><span class="t-en"><strong>Glitch randomness</strong>: Increasing the shift value in the glitch function created more chaotic and dramatic visual disruptions, while smaller shift ranges kept the visuals more subtle.</span><span class="t-zh"><strong>故障的随机性</strong>：加大故障函数里的 shift 值，会带来更混乱、更戏剧化的画面破坏，而较小的 shift 范围让画面变化更细微。</span></li>
 </ul>
 <figure><video controls="" playsinline="" preload="metadata" src="../assets/archive/2025/04/200_1745679935.mp4"></video></figure>
-<h3><strong>Observations</strong></h3>
+<h3><span class="t-en"><strong>Observations</strong></span><span class="t-zh"><strong>观察结果</strong></span></h3>
 <ul>
-<li><strong>Very Close Distance (2–10 cm)</strong>:
+<li><strong><span class="t-en">Very Close Distance (2–10 cm)</span><span class="t-zh">很近的距离（2–10 厘米）</span></strong>:
 <ul>
-<li>High glitch intensity.</li>
-<li>Color switched frequently (based on colourmove() function).</li>
-<li>Circle size became very large or even reached the maximum.</li>
+<li><span class="t-en">High glitch intensity.</span><span class="t-zh">故障强度很高。</span></li>
+<li><span class="t-en">Color switched frequently (based on colourmove() function).</span><span class="t-zh">颜色频繁切换（根据 colourmove() 函数）。</span></li>
+<li><span class="t-en">Circle size became very large or even reached the maximum.</span><span class="t-zh">圆变得很大，甚至达到最大值。</span></li>
 </ul>
 </li>
-<li><strong>Medium Distance (10–50 cm)</strong>:
+<li><strong><span class="t-en">Medium Distance (10–50 cm)</span><span class="t-zh">中等距离（10–50 厘米）</span></strong>:
 <ul>
-<li>Moderate glitch effects.</li>
-<li>Colors changed less often.</li>
-<li>Circle sizes were medium.</li>
+<li><span class="t-en">Moderate glitch effects.</span><span class="t-zh">故障效果适中。</span></li>
+<li><span class="t-en">Colors changed less often.</span><span class="t-zh">颜色变化没那么频繁。</span></li>
+<li><span class="t-en">Circle sizes were medium.</span><span class="t-zh">圆的大小中等。</span></li>
 </ul>
 </li>
-<li><strong>Far Distance (50–400 cm)</strong>:
+<li><strong><span class="t-en">Far Distance (50–400 cm)</span><span class="t-zh">较远的距离（50–400 厘米）</span></strong>:
 <ul>
-<li>Minimal to almost no glitching.</li>
-<li>Color defaulted to white (as per original code).</li>
-<li>Circles became very small.</li>
+<li><span class="t-en">Minimal to almost no glitching.</span><span class="t-zh">几乎没有故障。</span></li>
+<li><span class="t-en">Color defaulted to white (as per original code).</span><span class="t-zh">颜色默认为白色（按原始代码）。</span></li>
+<li><span class="t-en">Circles became very small.</span><span class="t-zh">圆变得很小。</span></li>
 </ul>
 </li>
 </ul>
-<h3><strong>Questions Answered</strong></h3>
+<h3><span class="t-en"><strong>Questions Answered</strong></span><span class="t-zh"><strong>问题解答</strong></span></h3>
 <ol>
-<li><strong>What happens if intensity is negative?</strong> </li>
+<li><span class="t-en"><strong>What happens if intensity is negative?</strong></span><span class="t-zh"><strong>如果 intensity 是负数会怎样？</strong></span></li>
 </ol>
-<p>If intensity becomes negative (without the max(1, …) safeguard), the glitch function would either crash (due to invalid loop count) or cause no glitch effects, because the range in for loop would be invalid.</p>
-<p>2. <strong>How does the glitch effect change with distance?</strong> </p>
+<p><span class="t-en">If intensity becomes negative (without the max(1, …) safeguard), the glitch function would either crash (due to invalid loop count) or cause no glitch effects, because the range in for loop would be invalid.</span><span class="t-zh">如果 intensity 变成负数（没有 max(1, …) 这层保护），故障函数要么会崩溃（因为循环次数无效），要么不产生任何故障效果，因为 for 循环里的 range 是无效的。</span></p>
+<p><span class="t-en">2. <strong>How does the glitch effect change with distance?</strong></span><span class="t-zh">2. <strong>故障效果怎样随距离变化？</strong></span></p>
 <ol>
 </ol>
-<p>The closer the object, the higher the intensity of the glitch effect (more row shifts happen), resulting in a more chaotic, “broken” appearance. As distance increases, glitch effects become milder and the image stabilizes.</p>
-<h3>Reflection</h3>
-<p>This project has truly enabled me to understand how to convert real-time inputs from the physical world, such as distance, into visual changes in the digital world. At the same time, I have gained more solid practical experience in setting up GPIO pins, reading sensor data, and presenting this data in creative ways.</p>
-<p>In the future, I intend to further expand this project. For example, I want to add sound effects based on distance changes, or make multiple different shapes appear on the screen and change as objects move.</p>
-<p><strong>interactive_sensor.py script</strong>:</p>
-<object></object><a href="../assets/archive/2025/04/interactive-sensor.pdf" target="_blank">interactive sensor</a><a href="../assets/archive/2025/04/interactive-sensor.pdf" target="_blank">Download</a>
+<p><span class="t-en">The closer the object, the higher the intensity of the glitch effect (more row shifts happen), resulting in a more chaotic, “broken” appearance. As distance increases, glitch effects become milder and the image stabilizes.</span><span class="t-zh">物体越近，故障效果的强度越高（发生更多行偏移），画面看起来更混乱、更 “破碎”。随着距离增加，故障效果变得温和，图像趋于稳定。</span></p>
+<h3><span class="t-en">Reflection</span><span class="t-zh">反思</span></h3>
+<p><span class="t-en">This project has truly enabled me to understand how to convert real-time inputs from the physical world, such as distance, into visual changes in the digital world. At the same time, I have gained more solid practical experience in setting up GPIO pins, reading sensor data, and presenting this data in creative ways.</span><span class="t-zh">这个项目真正让我理解了怎样把来自物理世界的实时输入（比如距离）转换成数字世界里的视觉变化。同时，我在设置 GPIO 引脚、读取传感器数据，以及用有创意的方式呈现这些数据方面，积累了更扎实的实践经验。</span></p>
+<p><span class="t-en">In the future, I intend to further expand this project. For example, I want to add sound effects based on distance changes, or make multiple different shapes appear on the screen and change as objects move.</span><span class="t-zh">以后我打算进一步扩展这个项目。比如根据距离变化加入音效，或者让屏幕上出现多种不同的形状，随着物体移动而变化。</span></p>
+<p><span class="t-en"><strong>interactive_sensor.py script</strong>:</span><span class="t-zh"><strong>interactive_sensor.py 脚本</strong>：</span></p>
+<object></object><a href="../assets/archive/2025/04/interactive-sensor.pdf" target="_blank"><span class="t-en">interactive sensor</span><span class="t-zh">interactive sensor</span></a><a href="../assets/archive/2025/04/interactive-sensor.pdf" target="_blank"><span class="t-en">Download</span><span class="t-zh">下载</span></a>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="lighting-an-led.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">Lighting an LED</span></a><a class="post-nav__item post-nav__item--next" href="electronics-and-computer-science-department.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Electronics and Computer Science Department</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="lighting-an-led.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">Lighting an LED</span><span class="t-zh">点亮一颗 LED</span></span></a><a class="post-nav__item post-nav__item--next" href="electronics-and-computer-science-department.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Electronics and Computer Science Department</span><span class="t-zh">电子与计算机科学系</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

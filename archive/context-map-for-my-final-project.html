@@ -39,116 +39,99 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
-      <h1 class="post__title">Context Map: A Whole-Home Smart System for Dogs</h1>
+      <h1 class="post__title"><span class="t-en">Context Map: A Whole-Home Smart System for Dogs</span><span class="t-zh">背景地图：一个面向狗的全屋智能系统</span></h1>
       <p class="post__meta"><span class="t-en">development portfolio · 02</span><span class="t-zh">开发作品集 · 02</span></p>
-      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
     </div>
     <article class="prose">
-<p>This context map places my final project in the wider world around it: the industry, the technology, the people with a say in it, and the risks that could stop it. I built it on a board in the same way as my TeleAgriCulture context map last year, one frame for each part, and then answered the worksheet questions underneath.</p>
-
-<h3>1. Project in one sentence</h3>
-<p><b>This project is for families who live with a dog and helps them notice early changes in their dog’s health and daily routine by combining data from smart bowls, a bed, a camera and a collar into one calm alert, analysed at home on a Raspberry Pi.</b></p>
-
-<h3>2. Context map</h3>
-<h4>Project core</h4>
-<figure><img src="../assets/posts/fp1/cm-core.webp" alt="Sticky-note diagram with the project in the centre, creative aspects on the left and deliverables on the right" loading="lazy" width="1600" height="1159"/><figcaption>The project at the centre, with its creative aspects and deliverables.</figcaption></figure>
-<p>The creative side is not the hardware itself. It is the decision to hide sensing inside things a dog already uses, to turn a stream of data into one calm message, and to design every part around how a dog sees, smells and hears. The deliverables are the parts I can actually hand in: the hub, the app, the local AI and the product designs.</p>
-
-<h4>Industry and sector</h4>
-<figure><img src="../assets/posts/fp1/cm-industry.webp" alt="Four blue sticky notes for pet tech, smart home, animal health and UX design, with a yellow SDG 3 note" loading="lazy" width="1600" height="790"/><figcaption>The sectors the project sits between.</figcaption></figure>
-<p>The project sits where four areas meet. Pet tech already makes connected bowls, cameras and trackers. Smart home technology shows how sensors can disappear into furniture. Animal health gives the reason for the whole system, and UX and product design is my own field. SDG 3, Good Health and Well-being, frames the purpose.</p>
-
-<h4>Technical landscape</h4>
-<figure><img src="../assets/posts/fp1/cm-tech.webp" alt="Green sticky notes grouped into sensing, hub and AI, and interface, with orange notes for constraints" loading="lazy" width="1600" height="1077"/><figcaption>The technologies involved, and the constraints around them in orange.</figcaption></figure>
-<p>The orange column matters most. Most of the technology is available, but getting data out of commercial devices, powering them, keeping them safe for a dog and checking the AI model’s licence are all things that could block the plan.</p>
-
-<h4>Relevant precedents</h4>
-<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-prec.webp" alt="Two green best-case notes for Tractive and Sure Petcare, and two red worst-case notes for Petnet and Whistle" loading="lazy" width="1232" height="1124"/><figcaption>Best and worst cases from the pet tech industry.</figcaption></figure>
-<p><b>Best case.</b> <a href="https://tractive.com/en/pd/gps-tracker-dog" target="_blank" rel="noopener">Tractive</a> learns each dog’s own baseline and only alerts on longer changes, which is the approach I want for my AI. <a href="https://www.surepetcare.com/" target="_blank" rel="noopener">Sure Petcare</a> connects bowls, a fountain and a pet flap through one hub, which is the closest thing to a whole-home system on the market.</p>
-<p><b>Worst case.</b> In February 2020, Petnet’s SmartFeeders went through a week-long outage in which the feeders appeared offline, and owners struggled to get answers from the company (TechCrunch, 2020). In 2025, after Tractive bought Whistle, every Whistle tracker stopped working on 31 August, because the servers behind them were switched off (Engadget, 2025). Both failures had the same cause. The device depended on a company’s server, and when the server went, the animal lost the service. This is the strongest argument for my local Raspberry Pi hub. It turns “keep data at home” from a privacy preference into a safety requirement.</p>
-
-<h4>Stakeholder hierarchy</h4>
-<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-stake.webp" alt="Three concentric rings labelled core, direct and indirect, with stakeholders on sticky notes" loading="lazy" width="1600" height="1650"/><figcaption>Stakeholders from the core decision-makers outwards.</figcaption></figure>
-<p>The core is the people who decide: me, the main carer in my family, and my supervisor and the university. The direct ring holds those who shape the outcome without deciding it, including my dog, the device makers, the vet and an ethics review. The indirect ring holds the rest of the household and the wider market.</p>
-
-<h4>Power structures</h4>
-<figure><img src="../assets/posts/fp1/cm-power.webp" alt="Two-by-two grid of power against how affected each group is, with the dog in the low power, most affected corner" loading="lazy" width="1600" height="1192"/><figcaption>Who has power, and who lives with the result.</figcaption></figure>
-<p>This frame showed the main tension of the project. The dog is the most affected by every decision and has no say at all. The device makers have a lot of power, because they own the data and the servers, but they feel almost none of the outcome. My design has to speak for the dog, and it has to reduce the power of the device makers over the family’s data.</p>
-
-<h4>Audience ranking</h4>
-<figure><img src="../assets/posts/fp1/cm-aud.webp" alt="Green sticky notes in three rows: primary audience, secondary audience and non-audience" loading="lazy" width="1600" height="1455"/><figcaption>Primary, secondary and non-audience.</figcaption></figure>
-
-<h4>Ethical and regulatory considerations</h4>
-<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-ethics.webp" alt="Six orange sticky notes on animal welfare, ethics review, data protection, medical claims, safety and licences" loading="lazy" width="1512" height="1056"/><figcaption>The ethical and legal checks the project has to pass.</figcaption></figure>
-
-<h4>Cultural and social tensions, constraints and sustainability</h4>
+<p><span class="t-en">This context map places my final project in the wider world around it: the industry, the technology, the people with a say in it, and the risks that could stop it. I built it on a board in the same way as my TeleAgriCulture context map last year, one frame for each part, and then answered the worksheet questions underneath.</span><span class="t-zh">这张背景地图把我的毕业项目放到它周围更大的世界里：行业、技术、有发言权的人，以及可能让它停下来的风险。我像去年做 TeleAgriCulture 背景地图那样，在一块白板上为每一部分做一个框架，然后在下面回答练习表上的问题。</span></p>
+<h3><span class="t-en">1. Project in one sentence</span><span class="t-zh">1. 一句话概括项目</span></h3>
+<p><span class="t-en"><b>This project is for families who live with a dog and helps them notice early changes in their dog’s health and daily routine by combining data from smart bowls, a bed, a camera and a collar into one calm alert, analysed at home on a Raspberry Pi.</b></span><span class="t-zh"><b>这个项目面向养狗的家庭，把智能碗、狗窝、摄像头和项圈的数据合成一条平静的提醒，在家里的树莓派上分析，帮助他们察觉狗在健康和日常作息上的早期变化。</b></span></p>
+<h3><span class="t-en">2. Context map</span><span class="t-zh">2. 背景地图</span></h3>
+<h4><span class="t-en">Project core</span><span class="t-zh">项目核心</span></h4>
+<figure><img alt="Sticky-note diagram with the project in the centre, creative aspects on the left and deliverables on the right" height="1159" loading="lazy" src="../assets/posts/fp1/cm-core.webp" width="1600"/><figcaption><span class="t-en">The project at the centre, with its creative aspects and deliverables.</span><span class="t-zh">处在中心的项目，以及它的创意层面和交付成果。</span></figcaption></figure>
+<p><span class="t-en">The creative side is not the hardware itself. It is the decision to hide sensing inside things a dog already uses, to turn a stream of data into one calm message, and to design every part around how a dog sees, smells and hears. The deliverables are the parts I can actually hand in: the hub, the app, the local AI and the product designs.</span><span class="t-zh">创意的部分不在硬件本身，而在于这些决定：把感知藏进狗本来就在用的东西里，把一连串数据变成一条平静的消息，以及围绕狗怎样看、怎样闻、怎样听来设计每一个部分。交付成果是我真正能交上去的部分：中枢、应用、本地 AI 和产品设计。</span></p>
+<h4><span class="t-en">Industry and sector</span><span class="t-zh">行业与领域</span></h4>
+<figure><img alt="Four blue sticky notes for pet tech, smart home, animal health and UX design, with a yellow SDG 3 note" height="790" loading="lazy" src="../assets/posts/fp1/cm-industry.webp" width="1600"/><figcaption><span class="t-en">The sectors the project sits between.</span><span class="t-zh">项目所处的几个领域之间。</span></figcaption></figure>
+<p><span class="t-en">The project sits where four areas meet. Pet tech already makes connected bowls, cameras and trackers. Smart home technology shows how sensors can disappear into furniture. Animal health gives the reason for the whole system, and UX and product design is my own field. SDG 3, Good Health and Well-being, frames the purpose.</span><span class="t-zh">这个项目处在四个领域的交汇处。宠物科技已经在做联网的碗、摄像头和追踪器。智能家居技术展示了传感器怎样隐身于家具之中。动物健康提供了整个系统存在的理由，而 UX 和产品设计是我自己的领域。SDG 3：良好健康与福祉，框定了项目的目的。</span></p>
+<h4><span class="t-en">Technical landscape</span><span class="t-zh">技术版图</span></h4>
+<figure><img alt="Green sticky notes grouped into sensing, hub and AI, and interface, with orange notes for constraints" height="1077" loading="lazy" src="../assets/posts/fp1/cm-tech.webp" width="1600"/><figcaption><span class="t-en">The technologies involved, and the constraints around them in orange.</span><span class="t-zh">涉及的技术，以及橙色标出的相关限制。</span></figcaption></figure>
+<p><span class="t-en">The orange column matters most. Most of the technology is available, but getting data out of commercial devices, powering them, keeping them safe for a dog and checking the AI model’s licence are all things that could block the plan.</span><span class="t-zh">橙色那一列最重要。大部分技术都是现成的，但从商业设备里取出数据、给设备供电、保证它们对狗安全，以及确认 AI 模型的许可，这些都可能阻碍计划。</span></p>
+<h4><span class="t-en">Relevant precedents</span><span class="t-zh">相关先例</span></h4>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img alt="Two green best-case notes for Tractive and Sure Petcare, and two red worst-case notes for Petnet and Whistle" height="1124" loading="lazy" src="../assets/posts/fp1/cm-prec.webp" width="1232"/><figcaption><span class="t-en">Best and worst cases from the pet tech industry.</span><span class="t-zh">宠物科技行业里最好和最坏的案例。</span></figcaption></figure>
+<p><span class="t-en"><b>Best case.</b> <a href="https://tractive.com/en/pd/gps-tracker-dog" rel="noopener" target="_blank">Tractive</a> learns each dog’s own baseline and only alerts on longer changes, which is the approach I want for my AI. <a href="https://www.surepetcare.com/" rel="noopener" target="_blank">Sure Petcare</a> connects bowls, a fountain and a pet flap through one hub, which is the closest thing to a whole-home system on the market.</span><span class="t-zh"><b>最好的案例。</b><a href="https://tractive.com/en/pd/gps-tracker-dog" rel="noopener" target="_blank">Tractive</a> 会学习每只狗自己的基线，只在较长时间的变化上发出提醒，这正是我想让我的 AI 采用的方式。<a href="https://www.surepetcare.com/" rel="noopener" target="_blank">Sure Petcare</a> 通过一个中枢把碗、饮水机和宠物门连起来，是市面上最接近全屋系统的产品。</span></p>
+<p><span class="t-en"><b>Worst case.</b> In February 2020, Petnet’s SmartFeeders went through a week-long outage in which the feeders appeared offline, and owners struggled to get answers from the company (TechCrunch, 2020). In 2025, after Tractive bought Whistle, every Whistle tracker stopped working on 31 August, because the servers behind them were switched off (Engadget, 2025). Both failures had the same cause. The device depended on a company’s server, and when the server went, the animal lost the service. This is the strongest argument for my local Raspberry Pi hub. It turns “keep data at home” from a privacy preference into a safety requirement.</span><span class="t-zh"><b>最坏的案例。</b>2020 年 2 月，Petnet 的 SmartFeeder 经历了长达一周的故障，喂食器显示离线，主人很难从公司那里得到答复（TechCrunch, 2020）。2025 年，Tractive 收购 Whistle 之后，所有 Whistle 追踪器在 8 月 31 日停止工作，因为背后的服务器被关掉了（Engadget, 2025）。两次失败的原因是一样的：设备依赖一家公司的服务器，服务器一没了，动物就失去了服务。这是支持我用本地树莓派中枢最有力的理由。它把 “数据留在家里” 从一种隐私偏好，变成了一项安全要求。</span></p>
+<h4><span class="t-en">Stakeholder hierarchy</span><span class="t-zh">利益相关者层级</span></h4>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img alt="Three concentric rings labelled core, direct and indirect, with stakeholders on sticky notes" height="1650" loading="lazy" src="../assets/posts/fp1/cm-stake.webp" width="1600"/><figcaption><span class="t-en">Stakeholders from the core decision-makers outwards.</span><span class="t-zh">从核心决策者向外排列的利益相关者。</span></figcaption></figure>
+<p><span class="t-en">The core is the people who decide: me, the main carer in my family, and my supervisor and the university. The direct ring holds those who shape the outcome without deciding it, including my dog, the device makers, the vet and an ethics review. The indirect ring holds the rest of the household and the wider market.</span><span class="t-zh">核心是做决定的人：我、我家里的主要照顾者，以及我的导师和学校。直接圈是影响结果但不做决定的人，包括我的狗、设备制造商、兽医和伦理审查。间接圈是家里的其他人和更大的市场。</span></p>
+<h4><span class="t-en">Power structures</span><span class="t-zh">权力结构</span></h4>
+<figure><img alt="Two-by-two grid of power against how affected each group is, with the dog in the low power, most affected corner" height="1192" loading="lazy" src="../assets/posts/fp1/cm-power.webp" width="1600"/><figcaption><span class="t-en">Who has power, and who lives with the result.</span><span class="t-zh">谁有权力，谁承受结果。</span></figcaption></figure>
+<p><span class="t-en">This frame showed the main tension of the project. The dog is the most affected by every decision and has no say at all. The device makers have a lot of power, because they own the data and the servers, but they feel almost none of the outcome. My design has to speak for the dog, and it has to reduce the power of the device makers over the family’s data.</span><span class="t-zh">这个框架揭示了项目的主要张力。狗受每一个决定的影响最大，却完全没有发言权。设备制造商权力很大，因为他们掌握着数据和服务器，却几乎感受不到结果。我的设计必须为狗发声，并且要削弱设备制造商对家庭数据的控制。</span></p>
+<h4><span class="t-en">Audience ranking</span><span class="t-zh">受众排序</span></h4>
+<figure><img alt="Green sticky notes in three rows: primary audience, secondary audience and non-audience" height="1455" loading="lazy" src="../assets/posts/fp1/cm-aud.webp" width="1600"/><figcaption><span class="t-en">Primary, secondary and non-audience.</span><span class="t-zh">主要受众、次要受众和非目标受众。</span></figcaption></figure>
+<h4><span class="t-en">Ethical and regulatory considerations</span><span class="t-zh">伦理与法规方面的考虑</span></h4>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img alt="Six orange sticky notes on animal welfare, ethics review, data protection, medical claims, safety and licences" height="1056" loading="lazy" src="../assets/posts/fp1/cm-ethics.webp" width="1512"/><figcaption><span class="t-en">The ethical and legal checks the project has to pass.</span><span class="t-zh">项目必须通过的伦理和法律检查。</span></figcaption></figure>
+<h4><span class="t-en">Cultural and social tensions, constraints and sustainability</span><span class="t-zh">文化与社会张力、限制与可持续性</span></h4>
 <ul>
-<li><b>Cultural and social tensions:</b> pets are treated as family, so health data carries emotion. There is also a tension between caring and watching. A camera that checks on a dog also watches the people at home.</li>
-<li><b>Institutional constraints:</b> one academic year, a student budget, university ethics rules, and the limits of what commercial devices let me access.</li>
-<li><b>Sustainability and ethics:</b> the Whistle case shows how connected devices become electronic waste when a service ends. A local hub, replaceable parts and no required subscription help the system outlive any one company.</li>
+<li><span class="t-en"><b>Cultural and social tensions:</b> pets are treated as family, so health data carries emotion. There is also a tension between caring and watching. A camera that checks on a dog also watches the people at home.</span><span class="t-zh"><b>文化与社会张力：</b>宠物被当作家人，所以健康数据带着情感。照顾和监视之间也存在张力。一个查看狗的摄像头，也在看着家里的人。</span></li>
+<li><span class="t-en"><b>Institutional constraints:</b> one academic year, a student budget, university ethics rules, and the limits of what commercial devices let me access.</span><span class="t-zh"><b>机构限制：</b>一个学年、学生的预算、学校的伦理规定，以及商业设备允许我访问的范围。</span></li>
+<li><span class="t-en"><b>Sustainability and ethics:</b> the Whistle case shows how connected devices become electronic waste when a service ends. A local hub, replaceable parts and no required subscription help the system outlive any one company.</span><span class="t-zh"><b>可持续性与伦理：</b>Whistle 的案例说明，服务一结束，联网设备就会变成电子垃圾。本地中枢、可替换的部件和不强制订阅，有助于系统比任何一家公司活得更久。</span></li>
 </ul>
-
-<h3>3. Audiences</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>who</th><th>what they want</th><th>what frustrates or what they resist</th><th>what they will not tolerate</th></tr></thead><tbody>
-<tr><td style="white-space:nowrap">primary</td><td>the main carer, the adult who sets up the system and gets the alerts</td><td>an early warning and peace of mind when they are away</td><td>too many apps, subscriptions and notifications</td><td>false alarms at night, anything that stresses the dog, data leaving the home without them knowing</td></tr>
-<tr><td style="white-space:nowrap">secondary</td><td>the rest of the family, the vet, pet sitters</td><td>a simple status for the family, clear trends for the vet</td><td>children resist being scared, and a vet may resist an app that encourages owners to self-diagnose</td><td>–</td></tr>
-<tr><td style="white-space:nowrap">non-audience</td><td>clinics needing a diagnosis tool, kennels with many dogs, cat owners for now</td><td colspan="3">The system shows changes for one dog in one home. It is not a medical device, it is not built for many animals at once, and I can only test with a dog.</td></tr>
-</tbody></table><figcaption>The audience worksheet, filled in for my project.</figcaption></figure>
-
-<h3>4. Stakeholder snapshot</h3>
+<h3><span class="t-en">3. Audiences</span><span class="t-zh">3. 受众</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th><span class="t-en">who</span><span class="t-zh">谁</span></th><th><span class="t-en">what they want</span><span class="t-zh">他们想要什么</span></th><th><span class="t-en">what frustrates or what they resist</span><span class="t-zh">什么让他们烦恼或抗拒</span></th><th><span class="t-en">what they will not tolerate</span><span class="t-zh">他们不能容忍什么</span></th></tr></thead><tbody>
+<tr><td style="white-space:nowrap"><span class="t-en">primary</span><span class="t-zh">主要</span></td><td><span class="t-en">the main carer, the adult who sets up the system and gets the alerts</span><span class="t-zh">主要照顾者，也就是安装系统、接收提醒的那个大人</span></td><td><span class="t-en">an early warning and peace of mind when they are away</span><span class="t-zh">早期预警，以及不在家时的安心</span></td><td><span class="t-en">too many apps, subscriptions and notifications</span><span class="t-zh">太多应用、订阅和通知</span></td><td><span class="t-en">false alarms at night, anything that stresses the dog, data leaving the home without them knowing</span><span class="t-zh">半夜的误报、任何让狗紧张的东西、数据在他们不知情的情况下离开家</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">secondary</span><span class="t-zh">次要</span></td><td><span class="t-en">the rest of the family, the vet, pet sitters</span><span class="t-zh">家里的其他人、兽医、宠物托管员</span></td><td><span class="t-en">a simple status for the family, clear trends for the vet</span><span class="t-zh">给家人的简单状态，给兽医的清楚趋势</span></td><td><span class="t-en">children resist being scared, and a vet may resist an app that encourages owners to self-diagnose</span><span class="t-zh">孩子抗拒被吓到，兽医可能抗拒鼓励主人自我诊断的应用</span></td><td>–</td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">non-audience</span><span class="t-zh">非目标受众</span></td><td><span class="t-en">clinics needing a diagnosis tool, kennels with many dogs, cat owners for now</span><span class="t-zh">需要诊断工具的诊所、养很多狗的寄养所、暂时不包括养猫的人</span></td><td colspan="3"><span class="t-en">The system shows changes for one dog in one home. It is not a medical device, it is not built for many animals at once, and I can only test with a dog.</span><span class="t-zh">这个系统显示的是一个家里一只狗的变化。它不是医疗器械，不是为同时照看很多动物设计的，而且我只能用狗来测试。</span></td></tr>
+</tbody></table><figcaption><span class="t-en">The audience worksheet, filled in for my project.</span><span class="t-zh">为我的项目填写的受众练习表。</span></figcaption></figure>
+<h3><span class="t-en">4. Stakeholder snapshot</span><span class="t-zh">4. 利益相关者速览</span></h3>
 <ul>
-<li><b>Me:</b> designer and developer, responsible for scope and every design decision.</li>
-<li><b>My supervisor and the university:</b> set the deadlines, the marking criteria and the ethics rules.</li>
-<li><b>The main carer in my family:</b> the first real user, and the one who decides whether the devices stay in the home.</li>
-<li><b>My dog:</b> the only user of the hardware, with no voice except its behaviour.</li>
-<li><b>Device makers:</b> control which data I can access.</li>
-<li><b>A vet:</b> can tell me which changes really matter.</li>
+<li><span class="t-en"><b>Me:</b> designer and developer, responsible for scope and every design decision.</span><span class="t-zh"><b>我：</b>设计者和开发者，负责范围和每一个设计决定。</span></li>
+<li><span class="t-en"><b>My supervisor and the university:</b> set the deadlines, the marking criteria and the ethics rules.</span><span class="t-zh"><b>我的导师和学校：</b>设定截止日期、评分标准和伦理规定。</span></li>
+<li><span class="t-en"><b>The main carer in my family:</b> the first real user, and the one who decides whether the devices stay in the home.</span><span class="t-zh"><b>我家里的主要照顾者：</b>第一个真实用户，也是决定这些设备是否留在家里的人。</span></li>
+<li><span class="t-en"><b>My dog:</b> the only user of the hardware, with no voice except its behaviour.</span><span class="t-zh"><b>我的狗：</b>硬件唯一的使用者，除了行为之外没有别的声音。</span></li>
+<li><span class="t-en"><b>Device makers:</b> control which data I can access.</span><span class="t-zh"><b>设备制造商：</b>控制我能访问哪些数据。</span></li>
+<li><span class="t-en"><b>A vet:</b> can tell me which changes really matter.</span><span class="t-zh"><b>兽医：</b>能告诉我哪些变化真正重要。</span></li>
 </ul>
-
-<h3>5. Risk radar</h3>
-<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-risk.webp" alt="Four sticky notes: technical and time risk in red marked high, adoption and ethical risk in yellow marked medium" loading="lazy" width="1600" height="1328"/><figcaption>My risk register. Red is high, yellow is medium.</figcaption></figure>
+<h3><span class="t-en">5. Risk radar</span><span class="t-zh">5. 风险雷达</span></h3>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img alt="Four sticky notes: technical and time risk in red marked high, adoption and ethical risk in yellow marked medium" height="1328" loading="lazy" src="../assets/posts/fp1/cm-risk.webp" width="1600"/><figcaption><span class="t-en">My risk register. Red is high, yellow is medium.</span><span class="t-zh">我的风险登记表。红色为高风险，黄色为中风险。</span></figcaption></figure>
 <ul>
-<li><b>Technical risk (high):</b> combining data from different commercial devices, and reading accurate data from a dog that moves.</li>
-<li><b>Adoption risk (medium):</b> families may stop reading alerts if there are too many, and many people expect pet apps to be free.</li>
-<li><b>Ethical risk (medium):</b> the privacy of family video, and alerts that cause false worry or false reassurance.</li>
-<li><b>Time and scope risk (high):</b> hardware, AI and an app in one academic year.</li>
+<li><span class="t-en"><b>Technical risk (high):</b> combining data from different commercial devices, and reading accurate data from a dog that moves.</span><span class="t-zh"><b>技术风险（高）：</b>把不同商业设备的数据组合起来，以及从一只会动的狗身上读取准确的数据。</span></li>
+<li><span class="t-en"><b>Adoption risk (medium):</b> families may stop reading alerts if there are too many, and many people expect pet apps to be free.</span><span class="t-zh"><b>采用风险（中）：</b>提醒太多的话，家人可能就不看了，而且很多人觉得宠物应用应该免费。</span></li>
+<li><span class="t-en"><b>Ethical risk (medium):</b> the privacy of family video, and alerts that cause false worry or false reassurance.</span><span class="t-zh"><b>伦理风险（中）：</b>家庭视频的隐私，以及引起虚假担忧或虚假安心的提醒。</span></li>
+<li><span class="t-en"><b>Time and scope risk (high):</b> hardware, AI and an app in one academic year.</span><span class="t-zh"><b>时间与范围风险（高）：</b>一个学年里要做硬件、AI 和一个应用。</span></li>
 </ul>
-
-<h3>6. Assumptions check</h3>
-<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="../assets/posts/fp1/cm-assume.webp" alt="Five green sticky notes, each with an assumption and its risk level" loading="lazy" width="1600" height="1043"/><figcaption>The five assumptions the project rests on, ranked by risk.</figcaption></figure>
+<h3><span class="t-en">6. Assumptions check</span><span class="t-zh">6. 假设检查</span></h3>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img alt="Five green sticky notes, each with an assumption and its risk level" height="1043" loading="lazy" src="../assets/posts/fp1/cm-assume.webp" width="1600"/><figcaption><span class="t-en">The five assumptions the project rests on, ranked by risk.</span><span class="t-zh">项目所依赖的五个假设，按风险排序。</span></figcaption></figure>
 <ol>
-<li><b>Data from different devices can be read and combined. High.</b> If the makers do not allow access, the whole-home idea fails. This is the first thing I need to test.</li>
-<li><b>My dog will use new bowls and a new bed normally. High.</b> If the dog avoids them, the data is useless and the dog is stressed.</li>
-<li><b>A Raspberry Pi can run the AI fast enough. Medium.</b> A smaller model or simpler rules could replace a large model if needed.</li>
-<li><b>Families prefer one calm alert to live data. Medium.</b> This comes from my own experience and needs to be checked with real families.</li>
-<li><b>Owners value keeping data at home. Low.</b> The Petnet and Whistle cases already give a strong reason for it.</li>
+<li><span class="t-en"><b>Data from different devices can be read and combined. High.</b> If the makers do not allow access, the whole-home idea fails. This is the first thing I need to test.</span><span class="t-zh"><b>不同设备的数据可以被读取并组合。高。</b>如果厂商不允许访问，全屋的想法就会失败。这是我最先需要测试的事。</span></li>
+<li><span class="t-en"><b>My dog will use new bowls and a new bed normally. High.</b> If the dog avoids them, the data is useless and the dog is stressed.</span><span class="t-zh"><b>我的狗会正常使用新的碗和新的狗窝。高。</b>如果狗回避它们，数据就没用，狗也会有压力。</span></li>
+<li><span class="t-en"><b>A Raspberry Pi can run the AI fast enough. Medium.</b> A smaller model or simpler rules could replace a large model if needed.</span><span class="t-zh"><b>树莓派能足够快地运行 AI。中。</b>如果需要，可以用更小的模型或更简单的规则代替大模型。</span></li>
+<li><span class="t-en"><b>Families prefer one calm alert to live data. Medium.</b> This comes from my own experience and needs to be checked with real families.</span><span class="t-zh"><b>家人更喜欢一条平静的提醒，而不是实时数据。中。</b>这来自我自己的经验，需要和真实的家庭确认。</span></li>
+<li><span class="t-en"><b>Owners value keeping data at home. Low.</b> The Petnet and Whistle cases already give a strong reason for it.</span><span class="t-zh"><b>主人重视把数据留在家里。低。</b>Petnet 和 Whistle 的案例已经给出了很有力的理由。</span></li>
 </ol>
-
-<h3>7. One real-world action</h3>
+<h3><span class="t-en">7. One real-world action</span><span class="t-zh">7. 一个现实中的行动</span></h3>
 <ul>
-<li><b>Who will I speak to?</b> My family in China, who look after our dog every day.</li>
-<li><b>What will I show or ask?</b> I will show them the one-sentence summary and the project core frame, and ask two questions: which three things they would want to know about the dog every day, and at what times an alert would be welcome rather than annoying.</li>
-<li><b>When?</b> On our weekend video call.</li>
+<li><span class="t-en"><b>Who will I speak to?</b> My family in China, who look after our dog every day.</span><span class="t-zh"><b>我会和谁谈？</b>我在中国的家人，他们每天照顾我们的狗。</span></li>
+<li><span class="t-en"><b>What will I show or ask?</b> I will show them the one-sentence summary and the project core frame, and ask two questions: which three things they would want to know about the dog every day, and at what times an alert would be welcome rather than annoying.</span><span class="t-zh"><b>我会展示什么、问什么？</b>我会给他们看那句一句话概括和项目核心框架，并问两个问题：他们每天最想知道狗的哪三件事，以及在什么时候收到提醒会让人欢迎而不是厌烦。</span></li>
+<li><span class="t-en"><b>When?</b> On our weekend video call.</span><span class="t-zh"><b>什么时候？</b>在我们周末的视频通话上。</span></li>
 </ul>
-
-<h3>8. Reflection</h3>
-<p><b>What changed about my thinking?</b> I had treated the local Raspberry Pi as a privacy feature. The precedents changed that. Petnet and Whistle show that when a pet device depends on a company’s server, the animal is the one who loses out when the server fails. Local processing is now a core requirement.</p>
-<p><b>What am I less confident about?</b> Whether commercial devices will let me read their data at all, and whether I can finish hardware, AI and an app in one year. Both are high risks, and both point towards narrowing the scope early.</p>
-<p><b>What am I more confident about?</b> The gap in the market. Every product I mapped watches one object or one behaviour, and none combines the bowls, bed, camera and collar into one view of the dog’s day.</p>
-
-<h3>Bibliography</h3>
+<h3><span class="t-en">8. Reflection</span><span class="t-zh">8. 反思</span></h3>
+<p><span class="t-en"><b>What changed about my thinking?</b> I had treated the local Raspberry Pi as a privacy feature. The precedents changed that. Petnet and Whistle show that when a pet device depends on a company’s server, the animal is the one who loses out when the server fails. Local processing is now a core requirement.</span><span class="t-zh"><b>我的想法有什么改变？</b>我之前把本地树莓派当作一个隐私功能。这些先例改变了这一点。Petnet 和 Whistle 表明，当一个宠物设备依赖公司的服务器时，服务器一出问题，吃亏的是动物。本地处理现在是一项核心要求。</span></p>
+<p><span class="t-en"><b>What am I less confident about?</b> Whether commercial devices will let me read their data at all, and whether I can finish hardware, AI and an app in one year. Both are high risks, and both point towards narrowing the scope early.</span><span class="t-zh"><b>我对什么更没把握了？</b>商业设备到底会不会让我读取它们的数据，以及我能不能在一年里完成硬件、AI 和一个应用。两者都是高风险，也都指向一个方向：尽早缩小范围。</span></p>
+<p><span class="t-en"><b>What am I more confident about?</b> The gap in the market. Every product I mapped watches one object or one behaviour, and none combines the bowls, bed, camera and collar into one view of the dog’s day.</span><span class="t-zh"><b>我对什么更有信心了？</b>市场上的空白。我梳理的每一款产品都只关注一个物件或一种行为，没有一款把碗、狗窝、摄像头和项圈合成一张关于狗一天的完整图景。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
 <ul>
-<li>Engadget (2025) <em>Whistle pet trackers are shutting down next month</em>. Available at: <a href="https://www.engadget.com/wearables/whistle-pet-trackers-are-shutting-down-next-month-212828325.html" target="_blank" rel="noopener">https://www.engadget.com/wearables/whistle-pet-trackers-are-shutting-down-next-month-212828325.html</a> (Accessed: 26 October 2026).</li>
-<li>Sure Petcare (n.d.) <em>Sure Petcare</em>. Available at: <a href="https://www.surepetcare.com/" target="_blank" rel="noopener">https://www.surepetcare.com/</a> (Accessed: 26 October 2026).</li>
-<li>TechCrunch (2020) <em>Petnet’s smart pet feeder system is back after a week-long outage, but customers are still waiting for answers</em>. Available at: <a href="https://techcrunch.com/2020/02/24/petnets-smart-pet-feeder-system-is-back-after-a-week-long-outage-but-customers-are-still-waiting-for-answers" target="_blank" rel="noopener">https://techcrunch.com/2020/02/24/petnets-smart-pet-feeder-system-is-back-after-a-week-long-outage-but-customers-are-still-waiting-for-answers</a> (Accessed: 26 October 2026).</li>
-<li>Tractive (n.d.) <em>Dog GPS and health tracker</em>. Available at: <a href="https://tractive.com/en/pd/gps-tracker-dog" target="_blank" rel="noopener">https://tractive.com/en/pd/gps-tracker-dog</a> (Accessed: 26 October 2026).</li>
+<li>Engadget (2025) <em>Whistle pet trackers are shutting down next month</em>. Available at: <a href="https://www.engadget.com/wearables/whistle-pet-trackers-are-shutting-down-next-month-212828325.html" rel="noopener" target="_blank">https://www.engadget.com/wearables/whistle-pet-trackers-are-shutting-down-next-month-212828325.html</a> (Accessed: 26 October 2026).</li>
+<li>Sure Petcare (n.d.) <em>Sure Petcare</em>. Available at: <a href="https://www.surepetcare.com/" rel="noopener" target="_blank">https://www.surepetcare.com/</a> (Accessed: 26 October 2026).</li>
+<li>TechCrunch (2020) <em>Petnet’s smart pet feeder system is back after a week-long outage, but customers are still waiting for answers</em>. Available at: <a href="https://techcrunch.com/2020/02/24/petnets-smart-pet-feeder-system-is-back-after-a-week-long-outage-but-customers-are-still-waiting-for-answers" rel="noopener" target="_blank">https://techcrunch.com/2020/02/24/petnets-smart-pet-feeder-system-is-back-after-a-week-long-outage-but-customers-are-still-waiting-for-answers</a> (Accessed: 26 October 2026).</li>
+<li>Tractive (n.d.) <em>Dog GPS and health tracker</em>. Available at: <a href="https://tractive.com/en/pd/gps-tracker-dog" rel="noopener" target="_blank">https://tractive.com/en/pd/gps-tracker-dog</a> (Accessed: 26 October 2026).</li>
 </ul>
-    </article>
+</article>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

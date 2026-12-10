@@ -39,13 +39,12 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/ci"><span class="t-en">year 2 · creative industries</span><span class="t-zh">二年级 · 创意产业</span></a></p>
-      <h1 class="post__title">Technical Process</h1>
+      <h1 class="post__title"><span class="t-en">Technical Process</span><span class="t-zh">技术过程</span></h1>
       <p class="post__meta"><span class="t-en">22 may 2026</span><span class="t-zh">2026 年 5 月 22 日</span></p>
-      <p class="post__note t-zh">这篇文章写于在学校的课程期间，原文是英文。</p>
     </div>
     <article class="prose">
-<p>The final stage of the TeleAgriculture project involved translating key parts of the UI/UX design system from Figma into a working React-based web prototype. After presenting our Figma prototype to Julian and discussing the concept direction, we agreed to focus on developing the Earth visualisation component as a functional interactive prototype, as it represents the core entry point of the entire system and the most important spatial interaction layer. This step was essential in moving from static design exploration to an actual interactive implementation that reflects how users would engage with the platform in practice.</p>
-<h3><strong>1. Project Structure (React Implementation)</strong></h3>
+<p><span class="t-en">The final stage of the TeleAgriculture project involved translating key parts of the UI/UX design system from Figma into a working React-based web prototype. After presenting our Figma prototype to Julian and discussing the concept direction, we agreed to focus on developing the Earth visualisation component as a functional interactive prototype, as it represents the core entry point of the entire system and the most important spatial interaction layer. This step was essential in moving from static design exploration to an actual interactive implementation that reflects how users would engage with the platform in practice.</span><span class="t-zh">TeleAgriculture 项目的最后阶段，是把 UI/UX 设计系统中的关键部分从 Figma 转化成一个能运行、基于 React 的网页原型。在向 Julian 展示我们的 Figma 原型并讨论了概念方向之后，我们决定把地球可视化组件做成一个能交互的功能原型，因为它是整个系统的核心入口，也是最重要的空间交互层。这一步对于从静态的设计探索走向真正的交互实现至关重要，能反映出用户在实际中会怎样使用这个平台。</span></p>
+<h3><span class="t-en"><strong>1. Project Structure (React Implementation)</strong></span><span class="t-zh"><strong>1. 项目结构（React 实现）</strong></span></h3>
 <pre><code>globe-app/
 │
 ├── src/
@@ -95,130 +94,130 @@
     CountryPage (Data Dashboard)
         ↓
     data.js (Mock dataset feeding UI)</code></pre>
-<p>The React prototype was organised into a clear and modular file structure to support scalability and separation of concerns. Each file was responsible for a specific part of the TeleAgriculture Earth visualisation system:</p>
+<p><span class="t-en">The React prototype was organised into a clear and modular file structure to support scalability and separation of concerns. Each file was responsible for a specific part of the TeleAgriculture Earth visualisation system:</span><span class="t-zh">React 原型采用了清晰的模块化文件结构，以支持可扩展性和关注点分离。每个文件负责 TeleAgriculture 地球可视化系统的一个特定部分：</span></p>
 <ul>
-<li><strong>App.jsx</strong><br/>Acts as the root component of the application. It manages the overall routing logic and controls the switching between the Globe view and Country-level detail pages. It also handles global state for selected geographic regions.</li>
-<li><strong>GlobeView.js</strong><br/>This is the core visualisation component of the project. It renders the interactive Earth interface, including the 3D/visual globe representation and clickable country or region nodes. It represents the main entry point of the system’s spatial exploration flow.</li>
-<li><strong>CountryPage.js</strong><br/>Responsible for the drill-down interaction layer. When a user selects a country from the globe, this component displays detailed environmental and agricultural data for that region, continuing the hierarchical data structure (World → Country → City → Data).</li>
-<li><strong>data.js</strong><br/>Contains structured mock datasets used throughout the application. This includes geographic information, sensor values, and environmental metrics. It acts as a temporary data layer simulating real TeleAgriculture database integration.</li>
-<li><strong>index.css</strong><br/>Defines the global styling system for the prototype. It includes layout rules, colour definitions aligned with the TeleAgriculture design system, and responsive UI styling for both globe and dashboard components.</li>
-<li><strong>App.test.js</strong><br/>Provides basic testing scaffolding for the application. Although minimal, it was included to support component stability checks and future scalability for automated testing workflows.</li>
+<li><span class="t-en"><strong>App.jsx</strong><br/>Acts as the root component of the application. It manages the overall routing logic and controls the switching between the Globe view and Country-level detail pages. It also handles global state for selected geographic regions.</span><span class="t-zh"><strong>App.jsx</strong><br/>作为应用的根组件，管理整体的路由逻辑，控制地球视图和国家级详情页之间的切换，同时处理所选地理区域的全局状态。</span></li>
+<li><span class="t-en"><strong>GlobeView.js</strong><br/>This is the core visualisation component of the project. It renders the interactive Earth interface, including the 3D/visual globe representation and clickable country or region nodes. It represents the main entry point of the system’s spatial exploration flow.</span><span class="t-zh"><strong>GlobeView.js</strong><br/>这是项目的核心可视化组件。它渲染可交互的地球界面，包括 3D／可视化地球，以及可点击的国家或地区节点。它是系统空间探索流程的主入口。</span></li>
+<li><span class="t-en"><strong>CountryPage.js</strong><br/>Responsible for the drill-down interaction layer. When a user selects a country from the globe, this component displays detailed environmental and agricultural data for that region, continuing the hierarchical data structure (World → Country → City → Data).</span><span class="t-zh"><strong>CountryPage.js</strong><br/>负责逐层深入的交互层。用户在地球上选择一个国家后，这个组件会显示该地区详细的环境和农业数据，延续分层的数据结构（世界 → 国家 → 城市 → 数据）。</span></li>
+<li><span class="t-en"><strong>data.js</strong><br/>Contains structured mock datasets used throughout the application. This includes geographic information, sensor values, and environmental metrics. It acts as a temporary data layer simulating real TeleAgriculture database integration.</span><span class="t-zh"><strong>data.js</strong><br/>包含整个应用使用的结构化模拟数据集，包括地理信息、传感器数值和环境指标。它作为一个临时数据层，模拟和真实 TeleAgriculture 数据库的对接。</span></li>
+<li><span class="t-en"><strong>index.css</strong><br/>Defines the global styling system for the prototype. It includes layout rules, colour definitions aligned with the TeleAgriculture design system, and responsive UI styling for both globe and dashboard components.</span><span class="t-zh"><strong>index.css</strong><br/>定义原型的全局样式系统，包括布局规则、和 TeleAgriculture 设计系统一致的颜色定义，以及地球和仪表盘组件的响应式 UI 样式。</span></li>
+<li><span class="t-en"><strong>App.test.js</strong><br/>Provides basic testing scaffolding for the application. Although minimal, it was included to support component stability checks and future scalability for automated testing workflows.</span><span class="t-zh"><strong>App.test.js</strong><br/>为应用提供基础的测试框架。虽然很简单，但加入它是为了支持组件稳定性检查，以及未来自动化测试流程的扩展。</span></li>
 </ul>
-<h3><strong>2. Core Technologies Used</strong></h3>
-<p>The prototype was developed using the following technologies and libraries:</p>
-<h4><strong>React Ecosystem</strong></h4>
+<h3><span class="t-en"><strong>2. Core Technologies Used</strong></span><span class="t-zh"><strong>2. 使用的核心技术</strong></span></h3>
+<p><span class="t-en">The prototype was developed using the following technologies and libraries:</span><span class="t-zh">原型使用了以下技术和库：</span></p>
+<h4><span class="t-en"><strong>React Ecosystem</strong></span><span class="t-zh"><strong>React 生态</strong></span></h4>
 <ul>
-<li><strong>React.js</strong> – core framework for building UI components</li>
-<li><strong>react-router-dom</strong> – enables multi-page navigation (Globe → Country → Detail)</li>
-<li><strong>React Hooks (useState, useEffect, useRef)</strong> – state management and lifecycle control</li>
+<li><span class="t-en"><strong>React.js</strong> – core framework for building UI components</span><span class="t-zh"><strong>React.js</strong>：构建 UI 组件的核心框架</span></li>
+<li><span class="t-en"><strong>react-router-dom</strong> – enables multi-page navigation (Globe → Country → Detail)</span><span class="t-zh"><strong>react-router-dom</strong>：实现多页面导航（地球 → 国家 → 详情）</span></li>
+<li><span class="t-en"><strong>React Hooks (useState, useEffect, useRef)</strong> – state management and lifecycle control</span><span class="t-zh"><strong>React Hooks（useState、useEffect、useRef）</strong>：状态管理和生命周期控制</span></li>
 </ul>
-<h4><strong>3D Globe &amp; Visualization</strong></h4>
+<h4><span class="t-en"><strong>3D Globe &amp; Visualization</strong></span><span class="t-zh"><strong>3D 地球与可视化</strong></span></h4>
 <ul>
-<li><strong>react-globe.gl</strong>
+<li><strong><span class="t-en">react-globe.gl</span><span class="t-zh">react-globe.gl</span></strong>
 <ul>
-<li>Main library used for rendering the interactive 3D Earth</li>
-<li>Built on top of Three.js</li>
-<li>Supports polygons, markers, and HTML overlay elements</li>
-</ul>
-</li>
-<li><strong>three.js</strong>
-<ul>
-<li>Provides WebGL-based rendering engine</li>
-<li>Used for material control and lighting (MeshPhongMaterial)</li>
-<li>Enables realistic globe shading and dark environmental tone</li>
+<li><span class="t-en">Main library used for rendering the interactive 3D Earth</span><span class="t-zh">用于渲染可交互 3D 地球的主要库</span></li>
+<li><span class="t-en">Built on top of Three.js</span><span class="t-zh">基于 Three.js 构建</span></li>
+<li><span class="t-en">Supports polygons, markers, and HTML overlay elements</span><span class="t-zh">支持多边形、标记点和 HTML 叠加元素</span></li>
 </ul>
 </li>
-<li><strong>topojson-client</strong>
+<li><strong><span class="t-en">three.js</span><span class="t-zh">three.js</span></strong>
 <ul>
-<li>Used to convert TopoJSON world map data into usable GeoJSON format</li>
-<li>Enables rendering of real-world country boundaries</li>
+<li><span class="t-en">Provides WebGL-based rendering engine</span><span class="t-zh">提供基于 WebGL 的渲染引擎</span></li>
+<li><span class="t-en">Used for material control and lighting (MeshPhongMaterial)</span><span class="t-zh">用于材质控制和光照（MeshPhongMaterial）</span></li>
+<li><span class="t-en">Enables realistic globe shading and dark environmental tone</span><span class="t-zh">实现逼真的地球明暗效果和深色的环境基调</span></li>
 </ul>
 </li>
-</ul>
-<h4><strong>Data Handling</strong></h4>
+<li><strong><span class="t-en">topojson-client</span><span class="t-zh">topojson-client</span></strong>
 <ul>
-<li>Custom <code>data.js</code> file acts as a lightweight mock database</li>
-<li>Stores:
-<ul>
-<li>Country codes (AT, DE, US, etc.)</li>
-<li>City-level geolocation data (lat/lng)</li>
-<li>Hierarchical mapping structure for drill-down interaction</li>
+<li><span class="t-en">Used to convert TopoJSON world map data into usable GeoJSON format</span><span class="t-zh">用于把 TopoJSON 世界地图数据转换成可用的 GeoJSON 格式</span></li>
+<li><span class="t-en">Enables rendering of real-world country boundaries</span><span class="t-zh">实现真实世界国家边界的渲染</span></li>
 </ul>
 </li>
 </ul>
-<h3><strong>3. Interaction Logic</strong></h3>
-<p>The system implements a three-level hierarchical navigation model:</p>
-<h4><strong>Level 1: Global View (GlobeView.js)</strong></h4>
+<h4><span class="t-en"><strong>Data Handling</strong></span><span class="t-zh"><strong>数据处理</strong></span></h4>
 <ul>
-<li>Displays an interactive rotating globe</li>
-<li>Countries are rendered as polygon overlays</li>
-<li>Users can click a country to trigger a popup</li>
-<li>Uses <code>autoRotate</code> for continuous motion (ambient interaction)</li>
+<li><span class="t-en">Custom <code>data.js</code> file acts as a lightweight mock database</span><span class="t-zh">自定义的 <code>data.js</code> 文件作为一个轻量的模拟数据库</span></li>
+<li><span class="t-en">Stores:</span><span class="t-zh">存储：</span>
+<ul>
+<li><span class="t-en">Country codes (AT, DE, US, etc.)</span><span class="t-zh">国家代码（AT、DE、US 等）</span></li>
+<li><span class="t-en">City-level geolocation data (lat/lng)</span><span class="t-zh">城市级的地理位置数据（经纬度）</span></li>
+<li><span class="t-en">Hierarchical mapping structure for drill-down interaction</span><span class="t-zh">用于逐层深入交互的分层映射结构</span></li>
 </ul>
-<h4><strong>Level 2: Country View (CountryPage.js)</strong></h4>
-<ul>
-<li>Zooms into selected country using <code>pointOfView()</code></li>
-<li>Displays country boundary + city-level nodes</li>
-<li>Each city is an interactive HTML marker</li>
-<li>Clicking a city opens a data popup panel</li>
+</li>
 </ul>
-<h4><strong>Level 3: City Data Layer</strong></h4>
+<h3><span class="t-en"><strong>3. Interaction Logic</strong></span><span class="t-zh"><strong>3. 交互逻辑</strong></span></h3>
+<p><span class="t-en">The system implements a three-level hierarchical navigation model:</span><span class="t-zh">系统实现了一个三级分层导航模型：</span></p>
+<h4><span class="t-en"><strong>Level 1: Global View (GlobeView.js)</strong></span><span class="t-zh"><strong>第 1 级：全球视图（GlobeView.js）</strong></span></h4>
 <ul>
-<li>Shows environmental dataset preview (temperature, humidity, gas, etc.)</li>
-<li>Supports navigation to future “dashboard” view (planned extension)</li>
+<li><span class="t-en">Displays an interactive rotating globe</span><span class="t-zh">显示一个可交互的旋转地球</span></li>
+<li><span class="t-en">Countries are rendered as polygon overlays</span><span class="t-zh">国家以多边形叠加层的形式渲染</span></li>
+<li><span class="t-en">Users can click a country to trigger a popup</span><span class="t-zh">用户点击一个国家会触发弹窗</span></li>
+<li><span class="t-en">Uses <code>autoRotate</code> for continuous motion (ambient interaction)</span><span class="t-zh">用 <code>autoRotate</code> 实现持续运动（环境式交互）</span></li>
 </ul>
-<p>This structure directly reflects the original design concept:</p>
-<p>World → Country → City → Data</p>
-<h3><strong>4. Key Interaction Features</strong></h3>
-<h4><strong>Globe Interaction</strong></h4>
+<h4><span class="t-en"><strong>Level 2: Country View (CountryPage.js)</strong></span><span class="t-zh"><strong>第 2 级：国家视图（CountryPage.js）</strong></span></h4>
 <ul>
-<li>Clickable country polygons</li>
-<li>Animated camera transitions</li>
-<li>Auto-rotating Earth for ambient motion</li>
+<li><span class="t-en">Zooms into selected country using <code>pointOfView()</code></span><span class="t-zh">用 <code>pointOfView()</code> 放大到所选国家</span></li>
+<li><span class="t-en">Displays country boundary + city-level nodes</span><span class="t-zh">显示国家边界和城市级节点</span></li>
+<li><span class="t-en">Each city is an interactive HTML marker</span><span class="t-zh">每个城市都是一个可交互的 HTML 标记</span></li>
+<li><span class="t-en">Clicking a city opens a data popup panel</span><span class="t-zh">点击城市会打开一个数据弹窗面板</span></li>
 </ul>
-<h4><strong>City Nodes</strong></h4>
+<h4><span class="t-en"><strong>Level 3: City Data Layer</strong></span><span class="t-zh"><strong>第 3 级：城市数据层</strong></span></h4>
 <ul>
-<li>HTML-based markers rendered on globe surface</li>
-<li>Glow and pulse effects using dynamic styling</li>
-<li>Click event triggers state update (<code>setSelectedCity</code>)</li>
+<li><span class="t-en">Shows environmental dataset preview (temperature, humidity, gas, etc.)</span><span class="t-zh">显示环境数据集预览（温度、湿度、气体等）</span></li>
+<li><span class="t-en">Supports navigation to future “dashboard” view (planned extension)</span><span class="t-zh">支持跳转到未来的 “仪表盘” 视图（计划中的扩展）</span></li>
 </ul>
-<h4><strong>Popup System</strong></h4>
+<p><span class="t-en">This structure directly reflects the original design concept:</span><span class="t-zh">这个结构直接反映了最初的设计概念：</span></p>
+<p><span class="t-en">World → Country → City → Data</span><span class="t-zh">世界 → 国家 → 城市 → 数据</span></p>
+<h3><span class="t-en"><strong>4. Key Interaction Features</strong></span><span class="t-zh"><strong>4. 关键交互功能</strong></span></h3>
+<h4><span class="t-en"><strong>Globe Interaction</strong></span><span class="t-zh"><strong>地球交互</strong></span></h4>
 <ul>
-<li>Glassmorphism-style UI panels</li>
-<li>Displays contextual metadata per location</li>
-<li>Includes navigation buttons (Detail / Dashboard)</li>
+<li><span class="t-en">Clickable country polygons</span><span class="t-zh">可点击的国家多边形</span></li>
+<li><span class="t-en">Animated camera transitions</span><span class="t-zh">带动画的镜头过渡</span></li>
+<li><span class="t-en">Auto-rotating Earth for ambient motion</span><span class="t-zh">自动旋转的地球，营造环境动态感</span></li>
 </ul>
-<h4><strong>Routing System</strong></h4>
+<h4><span class="t-en"><strong>City Nodes</strong></span><span class="t-zh"><strong>城市节点</strong></span></h4>
 <ul>
-<li><code>/</code> → GlobeView (global exploration)</li>
-<li><code>/country/:code</code> → CountryPage (drill-down view)</li>
+<li><span class="t-en">HTML-based markers rendered on globe surface</span><span class="t-zh">渲染在地球表面、基于 HTML 的标记</span></li>
+<li><span class="t-en">Glow and pulse effects using dynamic styling</span><span class="t-zh">用动态样式实现的发光和脉冲效果</span></li>
+<li><span class="t-en">Click event triggers state update (<code>setSelectedCity</code>)</span><span class="t-zh">点击事件触发状态更新（<code>setSelectedCity</code>）</span></li>
 </ul>
-<h3><strong>5. Styling &amp; Visual System</strong></h3>
-<p>The visual system is controlled through CSS and inline styling:</p>
+<h4><span class="t-en"><strong>Popup System</strong></span><span class="t-zh"><strong>弹窗系统</strong></span></h4>
 <ul>
-<li>Dark ecological background: <code>#0A1A14</code></li>
-<li>Primary accent color: <code>#A8E6CF</code> (mint green glow)</li>
-<li>Glassmorphism UI panels (blur + transparency)</li>
-<li>Glowing marker animation using:
+<li><span class="t-en">Glassmorphism-style UI panels</span><span class="t-zh">毛玻璃风格的 UI 面板</span></li>
+<li><span class="t-en">Displays contextual metadata per location</span><span class="t-zh">显示每个地点的相关元数据</span></li>
+<li><span class="t-en">Includes navigation buttons (Detail / Dashboard)</span><span class="t-zh">包含导航按钮（详情／仪表盘）</span></li>
+</ul>
+<h4><span class="t-en"><strong>Routing System</strong></span><span class="t-zh"><strong>路由系统</strong></span></h4>
+<ul>
+<li><span class="t-en"><code>/</code> → GlobeView (global exploration)</span><span class="t-zh"><code>/</code> → GlobeView（全球探索）</span></li>
+<li><span class="t-en"><code>/country/:code</code> → CountryPage (drill-down view)</span><span class="t-zh"><code>/country/:code</code> → CountryPage（逐层深入视图）</span></li>
+</ul>
+<h3><span class="t-en"><strong>5. Styling &amp; Visual System</strong></span><span class="t-zh"><strong>5. 样式与视觉系统</strong></span></h3>
+<p><span class="t-en">The visual system is controlled through CSS and inline styling:</span><span class="t-zh">视觉系统通过 CSS 和内联样式控制：</span></p>
+<ul>
+<li><span class="t-en">Dark ecological background: <code>#0A1A14</code></span><span class="t-zh">深色的生态背景：<code>#0A1A14</code></span></li>
+<li><span class="t-en">Primary accent color: <code>#A8E6CF</code> (mint green glow)</span><span class="t-zh">主强调色：<code>#A8E6CF</code>（薄荷绿光晕）</span></li>
+<li><span class="t-en">Glassmorphism UI panels (blur + transparency)</span><span class="t-zh">毛玻璃 UI 面板（模糊 + 透明）</span></li>
+<li><span class="t-en">Glowing marker animation using:</span><span class="t-zh">发光标记的动画使用了：</span>
 <ul>
 <li><code>box-shadow</code></li>
 <li><code>keyframe pulse animation</code></li>
 </ul>
 </li>
-<li>Custom slider styling for time control (future expansion)</li>
+<li><span class="t-en">Custom slider styling for time control (future expansion)</span><span class="t-zh">用于时间控制的自定义滑块样式（未来扩展）</span></li>
 </ul>
-<h3><strong>6. Data Flow Logic</strong></h3>
-<p>The system follows a simple but structured data flow:</p>
+<h3><span class="t-en"><strong>6. Data Flow Logic</strong></span><span class="t-zh"><strong>6. 数据流逻辑</strong></span></h3>
+<p><span class="t-en">The system follows a simple but structured data flow:</span><span class="t-zh">系统遵循一个简单但有结构的数据流：</span></p>
 <ol>
-<li>User interacts with globe (country click)</li>
-<li>Country code is extracted via mapping table</li>
-<li>React Router navigates to <code>/country/:code</code></li>
-<li><code>CountryPage.js</code> loads relevant dataset from <code>data.js</code></li>
-<li>Cities are rendered as interactive nodes</li>
-<li>User selects city → popup displays environmental data</li>
+<li><span class="t-en">User interacts with globe (country click)</span><span class="t-zh">用户和地球互动（点击国家）</span></li>
+<li><span class="t-en">Country code is extracted via mapping table</span><span class="t-zh">通过映射表提取国家代码</span></li>
+<li><span class="t-en">React Router navigates to <code>/country/:code</code></span><span class="t-zh">React Router 跳转到 <code>/country/:code</code></span></li>
+<li><span class="t-en"><code>CountryPage.js</code> loads relevant dataset from <code>data.js</code></span><span class="t-zh"><code>CountryPage.js</code> 从 <code>data.js</code> 加载相关数据集</span></li>
+<li><span class="t-en">Cities are rendered as interactive nodes</span><span class="t-zh">城市被渲染成可交互的节点</span></li>
+<li><span class="t-en">User selects city → popup displays environmental data</span><span class="t-zh">用户选择城市 → 弹窗显示环境数据</span></li>
 </ol>
-<p>This creates a progressive disclosure system, ensuring users only see data relevant to their current zoom level.</p>
-<h3><strong>7. Key Plugins / Dependencies Summary</strong></h3>
+<p><span class="t-en">This creates a progressive disclosure system, ensuring users only see data relevant to their current zoom level.</span><span class="t-zh">这形成了一个渐进式披露的系统，确保用户只看到和当前缩放层级相关的数据。</span></p>
+<h3><span class="t-en"><strong>7. Key Plugins / Dependencies Summary</strong></span><span class="t-zh"><strong>7. 关键插件／依赖总结</strong></span></h3>
 <ul>
 <li><code>react</code></li>
 <li><code>react-dom</code></li>
@@ -227,30 +226,30 @@
 <li><code>three</code></li>
 <li><code>topojson-client</code></li>
 </ul>
-<p>These libraries together enabled:</p>
+<p><span class="t-en">These libraries together enabled:</span><span class="t-zh">这些库合在一起实现了：</span></p>
 <ul>
-<li>3D globe rendering</li>
-<li>geospatial data mapping</li>
-<li>interactive navigation system</li>
-<li>component-based routing structure</li>
+<li><span class="t-en">3D globe rendering</span><span class="t-zh">3D 地球渲染</span></li>
+<li><span class="t-en">geospatial data mapping</span><span class="t-zh">地理空间数据映射</span></li>
+<li><span class="t-en">interactive navigation system</span><span class="t-zh">交互式导航系统</span></li>
+<li><span class="t-en">component-based routing structure</span><span class="t-zh">基于组件的路由结构</span></li>
 </ul>
-<h3><strong>8. Technical Outcome</strong></h3>
-<p>The final prototype successfully demonstrates:</p>
+<h3><span class="t-en"><strong>8. Technical Outcome</strong></span><span class="t-zh"><strong>8. 技术成果</strong></span></h3>
+<p><span class="t-en">The final prototype successfully demonstrates:</span><span class="t-zh">最终原型成功展示了：</span></p>
 <ul>
-<li>A functional interactive geospatial data system</li>
-<li>A working drill-down navigation model</li>
-<li>Real-time 3D globe interaction using WebGL</li>
-<li>A scalable structure for future expansion into:
+<li><span class="t-en">A functional interactive geospatial data system</span><span class="t-zh">一个能运行的交互式地理空间数据系统</span></li>
+<li><span class="t-en">A working drill-down navigation model</span><span class="t-zh">一个可用的逐层深入导航模型</span></li>
+<li><span class="t-en">Real-time 3D globe interaction using WebGL</span><span class="t-zh">基于 WebGL 的实时 3D 地球交互</span></li>
+<li><span class="t-en">A scalable structure for future expansion into:</span><span class="t-zh">一个可扩展的结构，便于将来扩展到：</span>
 <ul>
-<li>dashboard analytics</li>
-<li>live sensor data integration</li>
-<li>agricultural IoT system visualization</li>
+<li><span class="t-en">dashboard analytics</span><span class="t-zh">仪表盘分析</span></li>
+<li><span class="t-en">live sensor data integration</span><span class="t-zh">实时传感器数据接入</span></li>
+<li><span class="t-en">agricultural IoT system visualization</span><span class="t-zh">农业物联网系统可视化</span></li>
 </ul>
 </li>
 </ul>
-<p>This technical stage bridges the gap between conceptual UI design (Figma) and a working interactive prototype, validating the feasibility of the TeleAgriculture spatial data model.</p>
-<h3><strong>Code Appendix</strong></h3>
-<p>App.js（routing）</p>
+<p><span class="t-en">This technical stage bridges the gap between conceptual UI design (Figma) and a working interactive prototype, validating the feasibility of the TeleAgriculture spatial data model.</span><span class="t-zh">这个技术阶段填补了概念性 UI 设计（Figma）和可运行交互原型之间的空白，验证了 TeleAgriculture 空间数据模型的可行性。</span></p>
+<h3><span class="t-en"><strong>Code Appendix</strong></span><span class="t-zh"><strong>代码附录</strong></span></h3>
+<p><span class="t-en">App.js（routing）</span><span class="t-zh">App.js（路由）</span></p>
 <pre><code>import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -267,8 +266,8 @@ export default function App() {
     &lt;/Router&gt;
   );
 }</code></pre>
-<h3>GlobeView.js</h3>
-<p>Handles global 3D earth rendering, country selection, and popup interaction using react-globe.gl and auto-rotating Three.js scene.</p>
+<h3><span class="t-en">GlobeView.js</span><span class="t-zh">GlobeView.js</span></h3>
+<p><span class="t-en">Handles global 3D earth rendering, country selection, and popup interaction using react-globe.gl and auto-rotating Three.js scene.</span><span class="t-zh">用 react-globe.gl 和自动旋转的 Three.js 场景处理全局 3D 地球渲染、国家选择和弹窗交互。</span></p>
 <figure><img alt="" height="758" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-13.51.59-1024x758.png" width="1024"/></figure>
 <pre><code>import React, { useEffect, useState, useRef } from "react";
 import Globe from "react-globe.gl";
@@ -579,8 +578,8 @@ const GlobeView = () =&gt; {
 };
 
 export default GlobeView;</code></pre>
-<h3>CountryPage.js</h3>
-<p>Implements hierarchical zoom-in system with city-level interactive nodes and contextual data popup.</p>
+<h3><span class="t-en">CountryPage.js</span><span class="t-zh">CountryPage.js</span></h3>
+<p><span class="t-en">Implements hierarchical zoom-in system with city-level interactive nodes and contextual data popup.</span><span class="t-zh">实现分层放大系统，包括城市级的交互节点和相关数据弹窗。</span></p>
 <figure><img alt="" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-13.52.37-1024x607.png" width="1024"/></figure>
 <pre><code>import React, { useRef, useEffect, useState } from "react";
 import Globe from "react-globe.gl";
@@ -857,20 +856,21 @@ el.addEventListener("pointerdown", (e) =&gt; {
 };
 
 export default CountryPage;</code></pre>
-<p>Link to all the code：<a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">https://github.com/nanashireen/Creative-Industries/tree/main/src</a></p>
-<h3><strong>Summary</strong></h3>
-<p>After completing the development of the core globe visualisation system, I passed the codebase to Nana, who then continued the implementation by developing the Dashboard section of the TeleAgriculture system.</p>
-<p>My work focused primarily on building the interactive spatial layer, including the 3D globe interface, hierarchical navigation (world → country → city), and the core interaction logic using React, react-globe.gl, and Three.js. This established the structural foundation for how users explore and navigate environmental data spatially.</p>
-<p>Once this visualisation system was completed and stabilised, I handed it over to Nana so she could build upon it and design the Data Dashboard component. Her work translated the raw and spatially accessed data into more structured analytical visualisations, such as charts, metrics, and sensor summaries, which complemented the exploratory nature of the globe interface.</p>
-<p>This workflow allowed the project to develop in a clear sequence: first establishing the spatial interaction framework, and then extending it into detailed data analysis and dashboard representation, ensuring consistency across both exploration and interpretation layers of the TeleAgriculture system.</p>
-<p>The dashboard and data visualisation components were developed in parallel by Nana, who focused on translating the environmental sensor outputs into more structured analytical interfaces, including charts, summaries, and configurable data displays. Her work complemented the spatial exploration system by providing a clearer and more detailed representation of the underlying agricultural data.</p>
+<p><span class="t-en">Link to all the code：<a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">https://github.com/nanashireen/Creative-Industries/tree/main/src</a></span><span class="t-zh">全部代码链接：<a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">https://github.com/nanashireen/Creative-Industries/tree/main/src</a></span></p>
+<h3><span class="t-en"><strong>Summary</strong></span><span class="t-zh"><strong>总结</strong></span></h3>
+<p><span class="t-en">After completing the development of the core globe visualisation system, I passed the codebase to Nana, who then continued the implementation by developing the Dashboard section of the TeleAgriculture system.</span><span class="t-zh">完成核心的地球可视化系统开发后，我把代码库交给了 Nana，她接着开发了 TeleAgriculture 系统的仪表盘部分。</span></p>
+<p><span class="t-en">My work focused primarily on building the interactive spatial layer, including the 3D globe interface, hierarchical navigation (world → country → city), and the core interaction logic using React, react-globe.gl, and Three.js. This established the structural foundation for how users explore and navigate environmental data spatially.</span><span class="t-zh">我的工作主要集中在搭建交互式的空间层，包括 3D 地球界面、分层导航（世界 → 国家 → 城市），以及用 React、react-globe.gl 和 Three.js 实现的核心交互逻辑。这为用户怎样在空间中探索和浏览环境数据奠定了结构基础。</span></p>
+<p><span class="t-en">Once this visualisation system was completed and stabilised, I handed it over to Nana so she could build upon it and design the Data Dashboard component. Her work translated the raw and spatially accessed data into more structured analytical visualisations, such as charts, metrics, and sensor summaries, which complemented the exploratory nature of the globe interface.</span><span class="t-zh">这个可视化系统完成并稳定之后，我把它交给 Nana，让她在此基础上设计数据仪表盘组件。她的工作把原始的、按空间访问的数据转化成更有结构的分析型可视化，比如图表、指标和传感器摘要，和地球界面的探索性质互为补充。</span></p>
+<p><span class="t-en">This workflow allowed the project to develop in a clear sequence: first establishing the spatial interaction framework, and then extending it into detailed data analysis and dashboard representation, ensuring consistency across both exploration and interpretation layers of the TeleAgriculture system.</span><span class="t-zh">这样的工作流程让项目按清楚的顺序推进：先建立空间交互框架，再把它扩展到详细的数据分析和仪表盘呈现，确保 TeleAgriculture 系统在探索层和解读层之间保持一致。</span></p>
+<p><span class="t-en">The dashboard and data visualisation components were developed in parallel by Nana, who focused on translating the environmental sensor outputs into more structured analytical interfaces, including charts, summaries, and configurable data displays. Her work complemented the spatial exploration system by providing a clearer and more detailed representation of the underlying agricultural data.</span><span class="t-zh">仪表盘和数据可视化组件由 Nana 同步开发，她专注于把环境传感器的输出转化成更有结构的分析界面，包括图表、摘要和可配置的数据展示。她的工作为空间探索系统提供了对底层农业数据更清楚、更详细的呈现，二者相辅相成。</span></p>
 </article>
-    <nav class="post-nav"><a class="post-nav__item" href="user-testing.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title">User Testing</span></a><a class="post-nav__item post-nav__item--next" href="final-outcome.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title">Final Outcome</span></a></nav>
+    <nav class="post-nav"><a class="post-nav__item" href="user-testing.html"><span class="post-nav__label"><span class="t-en">← older</span><span class="t-zh">← 上一篇</span></span><span class="post-nav__title"><span class="t-en">User Testing</span><span class="t-zh">用户测试</span></span></a><a class="post-nav__item post-nav__item--next" href="final-outcome.html"><span class="post-nav__label"><span class="t-en">newer →</span><span class="t-zh">下一篇 →</span></span><span class="post-nav__title"><span class="t-en">Final Outcome</span><span class="t-zh">最终成果</span></span></a></nav>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>

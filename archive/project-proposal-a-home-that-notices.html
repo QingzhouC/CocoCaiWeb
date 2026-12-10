@@ -39,89 +39,81 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
-      <h1 class="post__title">Project Proposal: A Home That Notices</h1>
+      <h1 class="post__title"><span class="t-en">Project Proposal: A Home That Notices</span><span class="t-zh">项目提案：一个会察觉变化的家</span></h1>
       <p class="post__meta"><span class="t-en">development portfolio · 01</span><span class="t-zh">开发作品集 · 01</span></p>
-      <p class="post__note t-zh">这是毕业项目开发作品集的一部分，原文是英文。</p>
     </div>
     <article class="prose">
-<p>This is the first proposal for my final-year project. It sets out the problem, the concept and the goals at the start of the project. I expect many details to change as I research and prototype, so this page records the starting point rather than a fixed plan.</p>
-
-<h3>The problem</h3>
-<p>My early research on <a href="quiet-signs-of-ageing-pets.html">the quiet signs of ageing pets</a> showed that the most important changes in a pet’s health are often slow. Owners see their pet every day, which makes slow change hard to notice. In one UK study, owners described real clinical signs, such as stiffness or weight change, as “just old age” and did not raise them with their vet (Wallis et al., 2023). Vets, on the other hand, only see a pet for a few minutes a year.</p>
-<p>The information that would show these changes already exists in small daily habits: how much a pet eats and drinks, how long it sleeps, and how often it gets up at night. Nobody is recording it.</p>
-<figure><img src="../assets/posts/fp1/dog-sofa.webp" alt="A brown dog curled up asleep on a sofa among cushions" loading="lazy" width="1400" height="788"/><figcaption>Pets spend most of their day on furniture like this, which makes it a natural place for sensing (Barrie, 2016).</figcaption></figure>
-
-<h3>The concept</h3>
-<p>My idea is a set of smart furniture for pets that quietly notices change. Sensors are built into things a pet already uses every day: a bed, a sofa cushion, and food and water bowls. A Raspberry Pi at home collects the data, and a local AI model learns what is normal for this particular pet. When something changes, such as sleeping much longer than usual or drinking much more, the owner receives one calm alert on their phone.</p>
+<p><span class="t-en">This is the first proposal for my final-year project. It sets out the problem, the concept and the goals at the start of the project. I expect many details to change as I research and prototype, so this page records the starting point rather than a fixed plan.</span><span class="t-zh">这是我毕业项目的第一份提案，写明了项目开始时的问题、概念和目标。我预计随着研究和原型推进，很多细节都会变，所以这一页记录的是起点，而不是一个固定的计划。</span></p>
+<h3><span class="t-en">The problem</span><span class="t-zh">问题</span></h3>
+<p><span class="t-en">My early research on <a href="quiet-signs-of-ageing-pets.html">the quiet signs of ageing pets</a> showed that the most important changes in a pet’s health are often slow. Owners see their pet every day, which makes slow change hard to notice. In one UK study, owners described real clinical signs, such as stiffness or weight change, as “just old age” and did not raise them with their vet (Wallis et al., 2023). Vets, on the other hand, only see a pet for a few minutes a year.</span><span class="t-zh">我早期关于<a href="quiet-signs-of-ageing-pets.html">宠物衰老的无声信号</a>的研究显示，宠物健康上最重要的变化往往是缓慢的。主人每天都见到自己的宠物，这让缓慢的变化很难被察觉。在英国的一项研究中，主人把僵硬或体重变化这些真实的临床症状说成 “只是老了”，也没有告诉兽医（Wallis et al., 2023）。而兽医一年只能见到宠物几分钟。</span></p>
+<p><span class="t-en">The information that would show these changes already exists in small daily habits: how much a pet eats and drinks, how long it sleeps, and how often it gets up at night. Nobody is recording it.</span><span class="t-zh">能显示这些变化的信息其实已经存在于小小的日常习惯里：宠物吃了多少、喝了多少、睡了多久、夜里起来几次。只是没有人在记录。</span></p>
+<figure><img alt="A brown dog curled up asleep on a sofa among cushions" height="788" loading="lazy" src="../assets/posts/fp1/dog-sofa.webp" width="1400"/><figcaption><span class="t-en">Pets spend most of their day on furniture like this, which makes it a natural place for sensing (Barrie, 2016).</span><span class="t-zh">宠物一天中大部分时间都待在这样的家具上，所以这里自然适合做感知（Barrie, 2016）。</span></figcaption></figure>
+<h3><span class="t-en">The concept</span><span class="t-zh">概念</span></h3>
+<p><span class="t-en">My idea is a set of smart furniture for pets that quietly notices change. Sensors are built into things a pet already uses every day: a bed, a sofa cushion, and food and water bowls. A Raspberry Pi at home collects the data, and a local AI model learns what is normal for this particular pet. When something changes, such as sleeping much longer than usual or drinking much more, the owner receives one calm alert on their phone.</span><span class="t-zh">我的想法是一套能安静地察觉变化的宠物智能家具。传感器内置在宠物每天本来就会用的东西里：狗窝、沙发垫，以及食碗和水碗。家里的一台树莓派收集数据，一个本地 AI 模型学习这只宠物的 “正常” 是什么样的。当有东西变了，比如睡得比平时久很多，或者喝水多了很多，主人会在手机上收到一条平静的提醒。</span></p>
 <figure class="fig-wide"><ol class="pipe pipe--4">
-<li class="pipe__step"><span class="pipe__n">01 · sense</span><b>smart furniture</b><span class="pipe__what">a bed, a sofa cushion and food and water bowls record rest, getting up, eating and drinking</span><span class="pipe__out">raw readings</span></li>
-<li class="pipe__step"><span class="pipe__n">02 · collect</span><b>Raspberry Pi hub</b><span class="pipe__what">gathers the data from every piece of furniture, inside the home</span><span class="pipe__out">one daily record</span></li>
-<li class="pipe__step"><span class="pipe__n">03 · compare</span><b>local AI</b><span class="pipe__what">learns this pet’s normal and asks whether today is unusual</span><span class="pipe__out">change or no change</span></li>
-<li class="pipe__step"><span class="pipe__n">04 · tell</span><b>owner’s phone</b><span class="pipe__what">nothing on a normal day, one calm message when something changes</span><span class="pipe__out">one alert</span></li>
-</ol><figcaption>The first concept, from furniture to a single alert.</figcaption></figure>
-<p>I chose furniture rather than a wearable because a pet does not have to wear or accept anything new, and because a bed or sofa is where a pet spends most of its day. At this stage I am thinking of both cats and dogs.</p>
-<p>The project sits under SDG 3, Good Health and Well-being. Knowing how a pet is doing reduces the worry owners feel when they are away, and an early alert can lead to an earlier visit to the vet.</p>
-
-<h3>Who it is for</h3>
-<p>Pet owners who are out for much of the day, especially those whose pets are getting older. The pet is the user of the furniture, and the owner is the user of the app.</p>
-
-<h3>Goals</h3>
-<figure class="ccfig"><table class="spec"><thead><tr><th></th><th>goal</th><th>why it matters</th></tr></thead><tbody>
-<tr><td style="white-space:nowrap">project</td><td>notice changes in eating, drinking, sleep and activity</td><td>these daily habits show slow change before it is visible</td></tr>
-<tr><td style="white-space:nowrap">project</td><td>compare each pet with its own normal</td><td>a general rule misses what is unusual for one pet</td></tr>
-<tr><td style="white-space:nowrap">project</td><td>one calm alert, not a dashboard</td><td>owners should not have to read charts to know something is wrong</td></tr>
-<tr><td style="white-space:nowrap">project</td><td>data stays at home</td><td>data about a pet and its home should not depend on a company’s server</td></tr>
-<tr><td style="white-space:nowrap">learning</td><td>sensors and a Raspberry Pi</td><td>new to me, and the base of the whole system</td></tr>
-<tr><td style="white-space:nowrap">learning</td><td>running an AI model locally</td><td>needed to keep data at home</td></tr>
-<tr><td style="white-space:nowrap">learning</td><td>building an app in React</td><td>turns my Figma designs into something that works</td></tr>
-<tr><td style="white-space:nowrap">learning</td><td>prototyping and testing in Figma</td><td>lets owners try the alerts before anything is built</td></tr>
-</tbody></table><figcaption>What the project should do, and what I want to learn by making it.</figcaption></figure>
-<p>The project goals describe what the system should do. The learning goals are the skills I have not used together before, which this project gives me a reason to learn.</p>
-<p><b>How I will know it works.</b> These are first targets that I will refine later.</p>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">01 · sense</span><b>smart furniture</b><span class="pipe__what">a bed, a sofa cushion and food and water bowls record rest, getting up, eating and drinking</span><span class="pipe__out">raw readings</span></span><span class="t-zh"><span class="pipe__n">01 · 感知</span><b>智能家具</b><span class="pipe__what">狗窝、沙发垫、食碗和水碗记录休息、起身、进食和饮水</span><span class="pipe__out">原始读数</span></span></li>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">02 · collect</span><b>Raspberry Pi hub</b><span class="pipe__what">gathers the data from every piece of furniture, inside the home</span><span class="pipe__out">one daily record</span></span><span class="t-zh"><span class="pipe__n">02 · 收集</span><b>树莓派中枢</b><span class="pipe__what">在家里收集每一件家具的数据</span><span class="pipe__out">一份每日记录</span></span></li>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">03 · compare</span><b>local AI</b><span class="pipe__what">learns this pet’s normal and asks whether today is unusual</span><span class="pipe__out">change or no change</span></span><span class="t-zh"><span class="pipe__n">03 · 比较</span><b>本地 AI</b><span class="pipe__what">学习这只宠物的正常状态，判断今天是否异常</span><span class="pipe__out">有变化或没变化</span></span></li>
+<li class="pipe__step"><span class="t-en"><span class="pipe__n">04 · tell</span><b>owner’s phone</b><span class="pipe__what">nothing on a normal day, one calm message when something changes</span><span class="pipe__out">one alert</span></span><span class="t-zh"><span class="pipe__n">04 · 告知</span><b>主人的手机</b><span class="pipe__what">正常的日子什么都不发，有变化时发一条平静的消息</span><span class="pipe__out">一条提醒</span></span></li>
+</ol><figcaption><span class="t-en">The first concept, from furniture to a single alert.</span><span class="t-zh">最初的概念：从家具到一条提醒。</span></figcaption></figure>
+<p><span class="t-en">I chose furniture rather than a wearable because a pet does not have to wear or accept anything new, and because a bed or sofa is where a pet spends most of its day. At this stage I am thinking of both cats and dogs.</span><span class="t-zh">我选择家具而不是可穿戴设备，是因为宠物不需要穿戴或接受任何新东西，而且狗窝或沙发是宠物一天中待得最久的地方。现阶段我同时考虑猫和狗。</span></p>
+<p><span class="t-en">The project sits under SDG 3, Good Health and Well-being. Knowing how a pet is doing reduces the worry owners feel when they are away, and an early alert can lead to an earlier visit to the vet.</span><span class="t-zh">这个项目属于 SDG 3：良好健康与福祉。知道宠物过得怎么样，能减轻主人不在家时的担心，而一条早期提醒可能让人更早去看兽医。</span></p>
+<h3><span class="t-en">Who it is for</span><span class="t-zh">面向谁</span></h3>
+<p><span class="t-en">Pet owners who are out for much of the day, especially those whose pets are getting older. The pet is the user of the furniture, and the owner is the user of the app.</span><span class="t-zh">白天大部分时间不在家的宠物主人，尤其是宠物正在变老的主人。宠物是家具的使用者，主人是应用的使用者。</span></p>
+<h3><span class="t-en">Goals</span><span class="t-zh">目标</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th></th><th><span class="t-en">goal</span><span class="t-zh">目标</span></th><th><span class="t-en">why it matters</span><span class="t-zh">为什么重要</span></th></tr></thead><tbody>
+<tr><td style="white-space:nowrap"><span class="t-en">project</span><span class="t-zh">项目</span></td><td><span class="t-en">notice changes in eating, drinking, sleep and activity</span><span class="t-zh">察觉进食、饮水、睡眠和活动上的变化</span></td><td><span class="t-en">these daily habits show slow change before it is visible</span><span class="t-zh">这些日常习惯能在变化变得肉眼可见之前就显示出缓慢的改变</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">project</span><span class="t-zh">项目</span></td><td><span class="t-en">compare each pet with its own normal</span><span class="t-zh">把每只宠物和它自己的正常状态比较</span></td><td><span class="t-en">a general rule misses what is unusual for one pet</span><span class="t-zh">通用规则会漏掉对某一只宠物来说不寻常的情况</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">project</span><span class="t-zh">项目</span></td><td><span class="t-en">one calm alert, not a dashboard</span><span class="t-zh">一条平静的提醒，而不是一个仪表盘</span></td><td><span class="t-en">owners should not have to read charts to know something is wrong</span><span class="t-zh">主人不应该需要看图表才知道出了问题</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">project</span><span class="t-zh">项目</span></td><td><span class="t-en">data stays at home</span><span class="t-zh">数据留在家里</span></td><td><span class="t-en">data about a pet and its home should not depend on a company’s server</span><span class="t-zh">关于宠物和它的家的数据，不应该依赖某家公司的服务器</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">learning</span><span class="t-zh">学习</span></td><td><span class="t-en">sensors and a Raspberry Pi</span><span class="t-zh">传感器和树莓派</span></td><td><span class="t-en">new to me, and the base of the whole system</span><span class="t-zh">对我来说是新东西，也是整个系统的基础</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">learning</span><span class="t-zh">学习</span></td><td><span class="t-en">running an AI model locally</span><span class="t-zh">在本地运行 AI 模型</span></td><td><span class="t-en">needed to keep data at home</span><span class="t-zh">为了把数据留在家里，这是必需的</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">learning</span><span class="t-zh">学习</span></td><td><span class="t-en">building an app in React</span><span class="t-zh">用 React 开发应用</span></td><td><span class="t-en">turns my Figma designs into something that works</span><span class="t-zh">把我的 Figma 设计变成真正能用的东西</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">learning</span><span class="t-zh">学习</span></td><td><span class="t-en">prototyping and testing in Figma</span><span class="t-zh">在 Figma 里做原型和测试</span></td><td><span class="t-en">lets owners try the alerts before anything is built</span><span class="t-zh">让主人在任何东西做出来之前先试用提醒</span></td></tr>
+</tbody></table><figcaption><span class="t-en">What the project should do, and what I want to learn by making it.</span><span class="t-zh">项目应该做到什么，以及我想通过做它学到什么。</span></figcaption></figure>
+<p><span class="t-en">The project goals describe what the system should do. The learning goals are the skills I have not used together before, which this project gives me a reason to learn.</span><span class="t-zh">项目目标描述的是系统应该做到什么。学习目标是我以前没有一起用过的技能，这个项目给了我学习它们的理由。</span></p>
+<p><span class="t-en"><b>How I will know it works.</b> These are first targets that I will refine later.</span><span class="t-zh"><b>我怎样知道它奏效了。</b>这些是初步的目标，之后我会进一步细化。</span></p>
 <ul>
-<li>The system can spot a change in a simulated week of data that differs from the pet’s normal.</li>
-<li>In testing, an owner can understand what an alert means without opening any charts.</li>
-<li>Everything keeps working without an internet connection.</li>
+<li><span class="t-en">The system can spot a change in a simulated week of data that differs from the pet’s normal.</span><span class="t-zh">系统能在一周的模拟数据中发现一个和宠物正常状态不同的变化。</span></li>
+<li><span class="t-en">In testing, an owner can understand what an alert means without opening any charts.</span><span class="t-zh">在测试中，主人不用打开任何图表就能理解一条提醒的意思。</span></li>
+<li><span class="t-en">Everything keeps working without an internet connection.</span><span class="t-zh">没有网络连接时，所有功能都能继续运行。</span></li>
 </ul>
-
-<h3>Deliverables</h3>
+<h3><span class="t-en">Deliverables</span><span class="t-zh">交付成果</span></h3>
 <ul>
-<li>A working prototype of at least one piece of smart furniture</li>
-<li>A Raspberry Pi hub that collects and analyses the data locally</li>
-<li>An app, designed in Figma and built in React, that shows the alerts</li>
-<li>This blog as a record of the process</li>
+<li><span class="t-en">A working prototype of at least one piece of smart furniture</span><span class="t-zh">至少一件智能家具的可运行原型</span></li>
+<li><span class="t-en">A Raspberry Pi hub that collects and analyses the data locally</span><span class="t-zh">一个在本地收集和分析数据的树莓派中枢</span></li>
+<li><span class="t-en">An app, designed in Figma and built in React, that shows the alerts</span><span class="t-zh">一个用 Figma 设计、用 React 开发、用来显示提醒的应用</span></li>
+<li><span class="t-en">This blog as a record of the process</span><span class="t-zh">这个博客，作为过程的记录</span></li>
 </ul>
-
-<h3>How I will work</h3>
-<p>Following my research on <a href="development-methods-practice-based-research.html">development methods</a>, I will work iteratively, in about five rounds. Each round will start by naming the biggest risk and end with a record of what I tested and learned.</p>
-<figure class="ccfig"><table class="spec"><thead><tr><th>round</th><th>focus</th></tr></thead><tbody>
-<tr><td>1</td><td>research and concept: the problem, existing products, the context of the project</td></tr>
-<tr><td>2</td><td>first sensor prototype: can one piece of furniture record useful data?</td></tr>
-<tr><td>3</td><td>hub and AI: collect data on the Raspberry Pi and find a pet’s normal</td></tr>
-<tr><td>4</td><td>app and alerts: design the interface and test it with owners</td></tr>
-<tr><td>5</td><td>refinement: fix what testing showed, then finish and document</td></tr>
-</tbody></table><figcaption>A first plan of five iterations. The dates will be fixed once the scope is clearer.</figcaption></figure>
-
-<h3>Open questions</h3>
+<h3><span class="t-en">How I will work</span><span class="t-zh">我的工作方式</span></h3>
+<p><span class="t-en">Following my research on <a href="development-methods-practice-based-research.html">development methods</a>, I will work iteratively, in about five rounds. Each round will start by naming the biggest risk and end with a record of what I tested and learned.</span><span class="t-zh">根据我对<a href="development-methods-practice-based-research.html">开发方法</a>的研究，我会以迭代的方式工作，大约分五轮。每一轮都从确定最大的风险开始，以记录我测试了什么、学到了什么结束。</span></p>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">round</span><span class="t-zh">轮次</span></th><th><span class="t-en">focus</span><span class="t-zh">重点</span></th></tr></thead><tbody>
+<tr><td>1</td><td><span class="t-en">research and concept: the problem, existing products, the context of the project</span><span class="t-zh">研究与概念：问题、现有产品、项目的背景</span></td></tr>
+<tr><td>2</td><td><span class="t-en">first sensor prototype: can one piece of furniture record useful data?</span><span class="t-zh">第一个传感器原型：一件家具能记录有用的数据吗？</span></td></tr>
+<tr><td>3</td><td><span class="t-en">hub and AI: collect data on the Raspberry Pi and find a pet’s normal</span><span class="t-zh">中枢与 AI：在树莓派上收集数据，找到宠物的正常状态</span></td></tr>
+<tr><td>4</td><td><span class="t-en">app and alerts: design the interface and test it with owners</span><span class="t-zh">应用与提醒：设计界面，并和主人一起测试</span></td></tr>
+<tr><td>5</td><td><span class="t-en">refinement: fix what testing showed, then finish and document</span><span class="t-zh">完善：修正测试中发现的问题，然后完成并整理文档</span></td></tr>
+</tbody></table><figcaption><span class="t-en">A first plan of five iterations. The dates will be fixed once the scope is clearer.</span><span class="t-zh">五轮迭代的初步计划。范围更清楚之后再确定日期。</span></figcaption></figure>
+<h3><span class="t-en">Open questions</span><span class="t-zh">待解决的问题</span></h3>
 <ul>
-<li>Cats, dogs or both? Designing for both doubles the testing.</li>
-<li>Which piece of furniture should come first?</li>
-<li>Can a Raspberry Pi run an AI model fast enough, or will simpler rules work better?</li>
-<li>Will owners actually want an alert, or would they rather check the data themselves?</li>
+<li><span class="t-en">Cats, dogs or both? Designing for both doubles the testing.</span><span class="t-zh">猫、狗，还是都做？两者都做会让测试量翻倍。</span></li>
+<li><span class="t-en">Which piece of furniture should come first?</span><span class="t-zh">应该先做哪一件家具？</span></li>
+<li><span class="t-en">Can a Raspberry Pi run an AI model fast enough, or will simpler rules work better?</span><span class="t-zh">树莓派能足够快地运行 AI 模型吗？还是简单的规则效果更好？</span></li>
+<li><span class="t-en">Will owners actually want an alert, or would they rather check the data themselves?</span><span class="t-zh">主人真的想要提醒吗？还是他们更愿意自己查看数据？</span></li>
 </ul>
-<p>The next step is a context map, to place the project in its industry and technology and to find the assumptions that need testing first.</p>
-
-<h3>Bibliography</h3>
+<p><span class="t-en">The next step is a context map, to place the project in its industry and technology and to find the assumptions that need testing first.</span><span class="t-zh">下一步是做一张背景地图，把项目放到它所在的行业和技术中，找出需要最先测试的假设。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
 <ul>
-<li>Barrie, M. (2016) <em>Dog on sofa</em> [Photograph]. Wikimedia Commons. Licensed under CC BY-SA 2.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Dog_on_sofa_(30897993142).jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Dog_on_sofa_(30897993142).jpg</a> (Accessed: 4 October 2026).</li>
+<li>Barrie, M. (2016) <em>Dog on sofa</em> [Photograph]. Wikimedia Commons. Licensed under CC BY-SA 2.0. Available at: <a href="https://commons.wikimedia.org/wiki/File:Dog_on_sofa_(30897993142).jpg" rel="noopener" target="_blank">https://commons.wikimedia.org/wiki/File:Dog_on_sofa_(30897993142).jpg</a> (Accessed: 4 October 2026).</li>
 <li>Wallis, L. J., Radford, A. D., Belshaw, Z., Jackson, J., Kubinyi, E., German, A. J. and Westgarth, C. (2023) ‘“Just old age” – a qualitative investigation of owner and veterinary professional experiences of and attitudes to ageing in dogs in the UK’, <em>Journal of Small Animal Practice</em>. doi: 10.1111/jsap.13610.</li>
 </ul>
-    </article>
+</article>
   </main>
 
   <script src="../js/i18n.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
   <script src="../js/archive-data.js"></script>
   <script src="../js/archive-extra.js"></script>
   <script src="../js/archive-sections.js"></script>
