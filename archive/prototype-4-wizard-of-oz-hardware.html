@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
 <meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>coco. / Prototype 4: A Wizard-of-Oz Home with Real Sensors</title>
+  <title>coco. / Prototype 4 Builds a Wizard of Oz Home with Real Sensors</title>
   <meta name="theme-color" content="#fafafa" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,29 +39,29 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
-      <h1 class="post__title"><span class="t-en">Prototype 4: A Wizard-of-Oz Home with Real Sensors</span><span class="t-zh">原型 4：一个装着真实传感器的 “绿野仙踪” 式家</span></h1>
-      <p class="post__meta"><span class="t-en">development portfolio · 11</span><span class="t-zh">开发作品集 · 11</span></p>
+      <h1 class="post__title"><span class="t-en">Prototype 4 Builds a Wizard of Oz Home with Real Sensors</span><span class="t-zh">原型 4 用真实传感器搭建一个人工扮演的家</span></h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 14</span><span class="t-zh">开发作品集 · 14</span></p>
     </div>
     <article class="prose">
 <p><span class="t-en">The first three prototypes each tested one part of PawLife Senior. <a href="prototype-1-raspberry-pi-hub-test.html">Prototype 1</a> tested the hub, <a href="prototype-2-wokwi-and-p5js.html">prototype 2</a> tested the logic in a simulation, and <a href="prototype-3-app-visual-design.html">prototype 3</a> tested how the app should look. This fourth prototype brings the system into a real room. I built a small home scene in a classroom, with paper bowls, a paper bed and Milo, a toy dog. Real sensors are wired to one ESP32-S3 hub, and the hub streams live data to a dashboard.</span><span class="t-zh">前三个原型各自测试了 PawLife Senior 的一个部分。<a href="prototype-1-raspberry-pi-hub-test.html">原型 1</a> 测试了中枢，<a href="prototype-2-wokwi-and-p5js.html">原型 2</a> 在模拟中测试了逻辑，<a href="prototype-3-app-visual-design.html">原型 3</a> 测试了应用应该是什么样子。第四个原型把系统带进了一个真实的房间。我在教室里搭了一个小小的家的场景，有纸做的碗、纸做的狗窝，还有一只玩具狗 Milo。真实的传感器接在一块 ESP32-S3 中枢上，中枢把实时数据传到一个仪表盘上。</span></p>
 <p><span class="t-en">I can only use the sensors I have right now, so some parts of the home are still played by hand. That makes this a Wizard-of-Oz prototype. I will complete the system step by step, adding the missing sensors one at a time.</span><span class="t-zh">我现在只能用手上有的传感器，所以家里的一些部分仍然要用手来扮演。这让它成为一个 “绿野仙踪” 式原型。我会一步步完善这个系统，一次加一个缺少的传感器。</span></p>
 <h3><span class="t-en">What a Wizard-of-Oz prototype is</span><span class="t-zh">什么是 “绿野仙踪” 式原型</span></h3>
 <p><span class="t-en">In a Wizard-of-Oz study, a person plays the parts of a system that do not exist yet, so the experience can be tested before the technology is finished (Dahlbäck, Jönsson and Ahrenberg, 1993). In the original method the user does not know a person is behind it. In my version nothing is hidden. I play the missing parts openly, so anyone watching can see which parts are real and which are acted.</span><span class="t-zh">在 “绿野仙踪” 式研究中，由一个人扮演系统中还不存在的部分，这样在技术完成之前就能测试体验（Dahlbäck, Jönsson and Ahrenberg, 1993）。在原始的方法里，用户并不知道背后有一个人。在我的版本里，什么都没藏。我公开扮演缺少的部分，所以任何在看的人都能看出哪些是真的，哪些是演的。</span></p>
-<p><span class="t-en">Here the “wizard” is me, mostly my hand. I play the front door by tapping a touch sensor, I move Milo between his bed, his bowls and the door, and my fingertip stands in for his heartbeat. Everything else is real: the sensors measure real values, the hub sends real data, and the dashboard reacts to it live.</span><span class="t-zh">这里的 “巫师” 是我，主要是我的手。我通过点触摸传感器来扮演前门，我把 Milo 在它的窝、它的碗和门之间移来移去，我的指尖代替它的心跳。其他的一切都是真的：传感器测的是真实的数值，中枢发送的是真实的数据，仪表盘也实时地对它做出反应。</span></p>
+<p><span class="t-en">Here the “wizard” is me, mostly my hand. I play the front door by tapping a touch sensor, I move Milo between his bed, his bowls and the door, and my fingertip stands in for his heartbeat. Everything else is real. The sensors measure real values, the hub sends real data, and the dashboard reacts to it live.</span><span class="t-zh">这里的 “巫师” 是我，主要是我的手。我通过点触摸传感器来扮演前门，我把 Milo 在它的窝、它的碗和门之间移来移去，我的指尖代替它的心跳。其他的一切都是真的。传感器测的是真实的数值，中枢发送的是真实的数据，仪表盘也实时地对它做出反应。</span></p>
 <h3><span class="t-en">The scene</span><span class="t-zh">场景</span></h3>
 <figure class="fig-wide"><img alt="Two low white tables in a classroom. On the floor are paper food and water bowls, with thin cables taped across the carpet. On the table, a laptop shows the live dashboard, and next to it is a breadboard with the ESP32-S3, its green light on, a blue DHT11 sensor, and a small white paper box holding the PIR sensor" height="789" loading="lazy" src="../assets/posts/fp1/wizard-of-oz-scene.webp" width="1400"/><figcaption><span class="t-en">The scene in a classroom. Paper food and water bowls sit on the floor, and the hub, sensors and laptop are on the table.</span><span class="t-zh">教室里的场景。纸做的食碗和水碗放在地上，中枢、传感器和笔记本电脑在桌上。</span></figcaption></figure>
-<p><span class="t-en">Two low tables stand in for a living room. On the floor are the paper food and water bowls, with cables taped across the carpet back to the hub. The cables show where each object will be wired. On the table are the breadboard and the ESP32-S3, whose green light means it is powered, the blue DHT11 temperature sensor, and the PIR motion sensor inside a small white paper box, its lens looking out through a round hole. The laptop shows the live dashboard. In the photo it reads 64 bpm, 21.5 °C and 58 % humidity.</span><span class="t-zh">两张矮桌代替客厅。地上是纸做的食碗和水碗，线缆用胶带贴在地毯上，一直连回中枢。这些线缆显示出每个物件将来会接在哪里。桌上是面包板和 ESP32-S3，它的绿灯表示已经通电；蓝色的 DHT11 温度传感器；还有装在一个白色小纸盒里的 PIR 运动传感器，镜头从一个圆孔里向外看。笔记本电脑显示着实时仪表盘，照片里显示 64 bpm、21.5 °C 和 58 % 湿度。</span></p>
+<p><span class="t-en">Two low tables stand in for a living room. On the floor are the paper food and water bowls, with cables taped across the carpet back to the hub. The cables show where each object will be wired. On the table are the breadboard and the ESP32-S3, whose green light means it is powered, the blue DHT11 temperature sensor, and the PIR motion sensor inside a small white paper box, its lens looking out through a round hole. The laptop shows the live dashboard. In the photo it reads 64 bpm, 21.5 °C and 58 % humidity.</span><span class="t-zh">两张矮桌代替客厅。地上是纸做的食碗和水碗，线缆用胶带贴在地毯上，一直连回中枢。这些线缆显示出每个物件将来会接在哪里。桌上是面包板和 ESP32-S3，它的绿灯表示已经通电。旁边是蓝色的 DHT11 温度传感器，还有装在一个白色小纸盒里的 PIR 运动传感器，镜头从一个圆孔里向外看。笔记本电脑显示着实时仪表盘，照片里显示 64 bpm、21.5 °C 和 58 % 湿度。</span></p>
 <figure class="fig-wide"><img alt="A brown curly toy dog sitting on a hand-drawn paper bed labelled Milo’s Bed, on a grey carpet, with a thin cable running from the bed across the floor" height="794" loading="lazy" src="../assets/posts/fp1/wizard-of-oz-milo-bed.webp" width="1400"/><figcaption><span class="t-en">Milo on his paper bed, with a cable running back to the hub.</span><span class="t-zh">躺在纸狗窝上的 Milo，一根线缆连回中枢。</span></figcaption></figure>
 <h3><span class="t-en">What is real and what is played</span><span class="t-zh">哪些是真的，哪些是演的</span></h3>
 <figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">part of the home</span><span class="t-zh">家里的部分</span></th><th><span class="t-en">in the final design</span><span class="t-zh">在最终设计里</span></th><th><span class="t-en">in this prototype</span><span class="t-zh">在这个原型里</span></th></tr></thead><tbody>
-<tr><td style="white-space:nowrap"><span class="t-en">hub</span><span class="t-zh">中枢</span></td><td><span class="t-en">an ESP32 hub that gets data from each object over ESP-NOW and sends a short summary to the phone</span><span class="t-zh">一个 ESP32 中枢，通过 ESP-NOW 从每个物件获取数据，并把简短的摘要发到手机上</span></td><td><span class="t-en"><b>real</b>: one ESP32-S3, with every sensor wired straight to it and a USB cable to the laptop</span><span class="t-zh"><b>真的</b>：一块 ESP32-S3，每个传感器都直接接在它上面，并用 USB 线连到笔记本电脑</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">room temperature</span><span class="t-zh">室温</span></td><td><span class="t-en">a temperature and humidity sensor on the wall</span><span class="t-zh">墙上的一个温湿度传感器</span></td><td><span class="t-en"><b>real</b>: Grove DHT11</span><span class="t-zh"><b>真的</b>：Grove DHT11</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">movement at the door</span><span class="t-zh">门口的动作</span></td><td><span class="t-en">a motion sensor by the front door</span><span class="t-zh">前门旁的一个运动传感器</span></td><td><span class="t-en"><b>real</b>: DFRobot SEN0018 PIR, in a paper housing</span><span class="t-zh"><b>真的</b>：DFRobot SEN0018 PIR，装在纸做的外壳里</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">heart rate</span><span class="t-zh">心率</span></td><td><span class="t-en">a sensor on the collar or in the bed</span><span class="t-zh">项圈上或狗窝里的一个传感器</span></td><td><span class="t-en"><b>real sensor, played signal</b>: DFRobot SEN0203, read from my fingertip instead of a dog</span><span class="t-zh"><b>传感器是真的，信号是演的</b>：DFRobot SEN0203，读的是我的指尖而不是狗</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">front door</span><span class="t-zh">前门</span></td><td><span class="t-en">a magnetic reed switch on the door</span><span class="t-zh">门上的一个磁簧开关</span></td><td><span class="t-en"><b>played</b>: a Keyes TTP223 touch module. One tap means the door opens, another tap means it closes</span><span class="t-zh"><b>演的</b>：一个 Keyes TTP223 触摸模块。点一下表示门开，再点一下表示门关</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">water and food bowls</span><span class="t-zh">水碗和食碗</span></td><td><span class="t-en">load cells under each bowl</span><span class="t-zh">每个碗下面的称重传感器</span></td><td><span class="t-en"><b>played</b>: paper bowls, with no load cells yet</span><span class="t-zh"><b>演的</b>：纸做的碗，还没有称重传感器</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">bed</span><span class="t-zh">狗窝</span></td><td><span class="t-en">load cells for lying time and weight</span><span class="t-zh">测量躺卧时间和体重的称重传感器</span></td><td><span class="t-en"><b>played</b>: a paper bed, with Milo moved by hand</span><span class="t-zh"><b>演的</b>：一个纸做的狗窝，Milo 用手移动</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">phone app</span><span class="t-zh">手机应用</span></td><td><span class="t-en">the app designed in prototype 3</span><span class="t-zh">原型 3 中设计的应用</span></td><td><span class="t-en"><b>stand-in</b>: a p5.js dashboard on the laptop</span><span class="t-zh"><b>替代品</b>：笔记本电脑上的一个 p5.js 仪表盘</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">hub</span><span class="t-zh">中枢</span></td><td><span class="t-en">an ESP32 hub that gets data from each object over ESP-NOW and sends a short summary to the phone</span><span class="t-zh">一个 ESP32 中枢，通过 ESP-NOW 从每个物件获取数据，并把简短的摘要发到手机上</span></td><td><span class="t-en">real, one ESP32-S3 with every sensor wired straight to it and a USB cable to the laptop</span><span class="t-zh">真的，一块 ESP32-S3，每个传感器都直接接在它上面，并用 USB 线连到笔记本电脑</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">room temperature</span><span class="t-zh">室温</span></td><td><span class="t-en">a temperature and humidity sensor on the wall</span><span class="t-zh">墙上的一个温湿度传感器</span></td><td><span class="t-en">real, a Grove DHT11</span><span class="t-zh">真的，Grove DHT11</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">movement at the door</span><span class="t-zh">门口的动作</span></td><td><span class="t-en">a motion sensor by the front door</span><span class="t-zh">前门旁的一个运动传感器</span></td><td><span class="t-en">real, a DFRobot SEN0018 PIR in a paper housing</span><span class="t-zh">真的，DFRobot SEN0018 PIR，装在纸做的外壳里</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">heart rate</span><span class="t-zh">心率</span></td><td><span class="t-en">a sensor on the collar or in the bed</span><span class="t-zh">项圈上或狗窝里的一个传感器</span></td><td><span class="t-en">real sensor, played signal, a DFRobot SEN0203 read from my fingertip instead of a dog</span><span class="t-zh">传感器是真的，信号是演的，DFRobot SEN0203，读的是我的指尖而不是狗</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">front door</span><span class="t-zh">前门</span></td><td><span class="t-en">a magnetic reed switch on the door</span><span class="t-zh">门上的一个磁簧开关</span></td><td><span class="t-en">played, a Keyes TTP223 touch module. One tap means the door opens, another tap means it closes</span><span class="t-zh">演的，一个 Keyes TTP223 触摸模块。点一下表示门开，再点一下表示门关</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">water and food bowls</span><span class="t-zh">水碗和食碗</span></td><td><span class="t-en">load cells under each bowl</span><span class="t-zh">每个碗下面的称重传感器</span></td><td><span class="t-en">played, paper bowls with no load cells yet</span><span class="t-zh">演的，纸做的碗，还没有称重传感器</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">bed</span><span class="t-zh">狗窝</span></td><td><span class="t-en">load cells for lying time and weight</span><span class="t-zh">测量躺卧时间和体重的称重传感器</span></td><td><span class="t-en">played, a paper bed, with Milo moved by hand</span><span class="t-zh">演的，一个纸做的狗窝，Milo 用手移动</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">phone app</span><span class="t-zh">手机应用</span></td><td><span class="t-en">the app designed in prototype 3</span><span class="t-zh">原型 3 中设计的应用</span></td><td><span class="t-en">stand-in, a p5.js dashboard on the laptop</span><span class="t-zh">替代品，笔记本电脑上的一个 p5.js 仪表盘</span></td></tr>
 </tbody></table><figcaption><span class="t-en">Each part of the home in the final design, and how it appears in this prototype.</span><span class="t-zh">家里的每个部分在最终设计中是什么，在这个原型中又是怎样出现的。</span></figcaption></figure>
 <h3><span class="t-en">How it is wired</span><span class="t-zh">怎样接线</span></h3>
 <p><span class="t-en">All four sensors connect to the same ESP32-S3 and share its 3.3 V and ground on a breadboard.</span><span class="t-zh">四个传感器都连接到同一块 ESP32-S3 上，并在面包板上共用它的 3.3 V 和地线。</span></p>
@@ -71,28 +71,28 @@
 <tr><td><span class="t-en">Keyes TTP223 touch module</span><span class="t-zh">Keyes TTP223 触摸模块</span></td><td><span class="t-en">a tap, which the hub uses to switch the door between open and closed</span><span class="t-zh">一次点击，中枢用它来切换门的开和关</span></td><td style="white-space:nowrap"><span class="t-en">GPIO4 (D3)</span><span class="t-zh">GPIO4（D3）</span></td></tr>
 <tr><td><span class="t-en">Grove DHT11</span><span class="t-zh">Grove DHT11</span></td><td><span class="t-en">room temperature and humidity, every 2 seconds</span><span class="t-zh">室温和湿度，每 2 秒一次</span></td><td style="white-space:nowrap"><span class="t-en">GPIO5 (D4)</span><span class="t-zh">GPIO5（D4）</span></td></tr>
 </tbody></table><figcaption><span class="t-en">The four sensors and where they connect on the ESP32-S3. Labels in brackets are for the XIAO board.</span><span class="t-zh">四个传感器以及它们在 ESP32-S3 上连接的位置。括号里的标签是 XIAO 板上的标注。</span></figcaption></figure>
-<p><span class="t-en">The hub does not use Wi-Fi. I am still sorting out the Wi-Fi in my accommodation, and <a href="prototype-1-raspberry-pi-hub-test.html">prototype 1</a> showed that the campus network does not let devices like this connect. Instead, the hub sends one line of data 50 times a second over the USB cable, and the dashboard reads it in Chrome with the Web Serial API. This turned out to be the most reliable link I have tried: no network, no login and no message broker, and it works in any room.</span><span class="t-zh">中枢不使用 Wi-Fi。我还在搞定住处的 Wi-Fi，而<a href="prototype-1-raspberry-pi-hub-test.html">原型 1</a> 说明校园网络不允许这类设备连接。所以中枢通过 USB 线每秒发送 50 行数据，仪表盘在 Chrome 里用 Web Serial API 读取。这被证明是我试过的最可靠的连接方式：不需要网络、登录或消息代理，在任何房间都能用。</span></p>
+<p><span class="t-en">The hub does not use Wi-Fi. I am still sorting out the Wi-Fi in my accommodation, and <a href="prototype-1-raspberry-pi-hub-test.html">prototype 1</a> showed that the campus network does not let devices like this connect. Instead, the hub sends one line of data 50 times a second over the USB cable, and the dashboard reads it in Chrome with the Web Serial API. This turned out to be the most reliable link I have tried. It needs no network, no login and no message broker, and it works in any room.</span><span class="t-zh">中枢不使用 Wi-Fi。我还在搞定住处的 Wi-Fi，而<a href="prototype-1-raspberry-pi-hub-test.html">原型 1</a> 说明校园网络不允许这类设备连接。所以中枢通过 USB 线每秒发送 50 行数据，仪表盘在 Chrome 里用 Web Serial API 读取。这被证明是我试过的最可靠的连接方式。不需要网络、登录或消息代理，在任何房间都能用。</span></p>
 <h3><span class="t-en">The live dashboard</span><span class="t-zh">实时仪表盘</span></h3>
 <figure class="fig-wide"><img alt="The dashboard: a red banner reading Milo may have gone out, a home map with the door open and the motion sensor’s cone highlighted in rust, a live heart waveform at 71 bpm, temperature 21.6 °C and 45 % humidity, door and motion chips both in rust, and an event log" height="836" loading="lazy" src="../assets/posts/fp1/hardware-dashboard.webp" width="1400"/><figcaption><span class="t-en">The dashboard during the door test. This screenshot was taken in demo mode, which has the same layout as the live view.</span><span class="t-zh">门测试期间的仪表盘。这张截图是在演示模式下截的，布局和实时视图一样。</span></figcaption></figure>
 <p><span class="t-en">The dashboard is built in p5.js. On the left is a map of the home. Every sensor is joined to the hub by a line, and small blue dots travel along each line whenever a reading arrives, then on from the hub to the laptop. The moving dots and the counter at the top, about 50 readings a second, make it easy to see that the system is alive and receiving data all the time. On the right are the heart waveform and beats per minute, the room temperature over the last four minutes, a 60-second timeline of the door and motion, and a log of events.</span><span class="t-zh">仪表盘用 p5.js 搭建。左边是一张家的地图。每个传感器都用一条线连到中枢，每当有读数到达，就有蓝色的小点沿着线移动，然后从中枢继续流向笔记本电脑。移动的小点和顶部大约每秒 50 个读数的计数器，让人一眼就能看出系统是活的，一直在接收数据。右边是心率波形和每分钟心跳数、过去四分钟的室温、门和动作的 60 秒时间线，以及一份事件日志。</span></p>
 <p><span class="t-en">The colours follow the final app design from prototype 3. The screen stays pale blue when everything is as usual and turns rust only when something has changed.</span><span class="t-zh">颜色沿用了原型 3 里最终的应用设计。一切如常时屏幕保持浅蓝色，只有当有东西变了时才变成铁锈色。</span></p>
 <figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">what happens</span><span class="t-zh">发生了什么</span></th><th><span class="t-en">what the dashboard says</span><span class="t-zh">仪表盘显示什么</span></th></tr></thead><tbody>
-<tr><td><span class="t-en">the door is open <b>and</b> the PIR detects movement at the door</span><span class="t-zh">门开着<b>并且</b> PIR 检测到门口有动作</span></td><td><span class="t-en"><b>urgent</b>: “Milo may have gone out”, until someone confirms they have checked</span><span class="t-zh"><b>紧急</b>：“Milo 可能出去了”，直到有人确认已经查看过</span></td></tr>
+<tr><td><span class="t-en">the door is open and the PIR detects movement at the door</span><span class="t-zh">门开着并且 PIR 检测到门口有动作</span></td><td><span class="t-en">urgent, “Milo may have gone out”, until someone confirms they have checked</span><span class="t-zh">紧急，“Milo 可能出去了”，直到有人确认已经查看过</span></td></tr>
 <tr><td><span class="t-en">the door stays open for more than 20 seconds</span><span class="t-zh">门开着超过 20 秒</span></td><td><span class="t-en">the front door has been left open</span><span class="t-zh">前门没关</span></td></tr>
-<tr><td><span class="t-en">the temperature reaches the hot limit</span><span class="t-zh">温度达到高温上限</span></td><td><span class="t-en">the room is getting hot: check Milo has water and shade</span><span class="t-zh">房间越来越热：确认 Milo 有水和阴凉处</span></td></tr>
-<tr><td><span class="t-en">the temperature drops to 16 °C</span><span class="t-zh">温度降到 16 °C</span></td><td><span class="t-en">the room is cold: older dogs feel the cold more</span><span class="t-zh">房间很冷：老年狗更怕冷</span></td></tr>
+<tr><td><span class="t-en">the temperature reaches the hot limit</span><span class="t-zh">温度达到高温上限</span></td><td><span class="t-en">the room is getting hot, so check Milo has water and shade</span><span class="t-zh">房间越来越热，确认 Milo 有水和阴凉处</span></td></tr>
+<tr><td><span class="t-en">the temperature drops to 16 °C</span><span class="t-zh">温度降到 16 °C</span></td><td><span class="t-en">the room is cold, and older dogs feel the cold more</span><span class="t-zh">房间很冷，老年狗更怕冷</span></td></tr>
 <tr><td><span class="t-en">the heart rate stays above the high limit for 8 seconds</span><span class="t-zh">心率持续 8 秒高于上限</span></td><td><span class="t-en">the heart rate is higher than usual while resting</span><span class="t-zh">休息时的心率比平时高</span></td></tr>
 </tbody></table><figcaption><span class="t-en">The rules in this prototype. The hot limit and the high heart rate limit can be changed with sliders on the dashboard.</span><span class="t-zh">这个原型中的规则。高温上限和心率上限可以用仪表盘上的滑块调整。</span></figcaption></figure>
 <h3><span class="t-en">What I learned</span><span class="t-zh">我学到了什么</span></h3>
 <ul>
-<li><span class="t-en"><b>A PIR senses heat, not movement.</b> The toy dog cannot trigger it, but the warm hand moving it can. A real dog would trigger it too, and so would a person walking out of the door. So “door open and movement” cannot tell Milo apart from a family member leaving. The next version needs a second signal, for example the bed being empty or the collar no longer being near the hub. This is the core idea of the whole project again: signals mean something only when they are read together.</span><span class="t-zh"><b>PIR 感应的是热量，而不是动作。</b>玩具狗触发不了它，但移动玩具狗的那只温暖的手可以。一只真的狗也会触发它，一个走出门的人也会。所以 “门开着且有动作” 没办法分辨是 Milo 还是家人出门。下一个版本需要第二个信号，比如狗窝是空的，或者项圈已经不在中枢附近。这又一次回到整个项目的核心理念：信号只有放在一起解读才有意义。</span></li>
-<li><span class="t-en"><b>The heart sensor needs still, firm contact.</b> On a fingertip it finds a pulse within a few beats, but any movement breaks the signal. On a moving dog covered in fur it would be much harder. This supports my decision to sense through the objects a dog already uses, like the bed, instead of strapping more sensors onto the dog.</span><span class="t-zh"><b>心率传感器需要静止、紧密的接触。</b>在指尖上，它几次心跳之内就能找到脉搏，但任何动作都会打断信号。在一只会动、浑身是毛的狗身上会难得多。这支持了我的决定：通过狗本来就在用的物件（比如狗窝）来感知，而不是往狗身上绑更多传感器。</span></li>
-<li><span class="t-en"><b>The DHT11 is slow and coarse.</b> It gives one reading every two seconds, in steps of about one degree. That is enough for context, to know whether it is a hot day, but not for anything more precise.</span><span class="t-zh"><b>DHT11 又慢又粗。</b>它每两秒给出一个读数，步长约一度。这足以作为语境，知道今天是不是很热，但不够做任何更精确的事。</span></li>
-<li><span class="t-en"><b>Cables are the weak point of the scene.</b> The wires taped across the carpet are easy to trip over and easy to pull loose. They show clearly why, in the final design, each object talks to the hub without cables, over ESP-NOW.</span><span class="t-zh"><b>线缆是这个场景的弱点。</b>用胶带贴在地毯上的线很容易绊倒人，也很容易被扯松。它们清楚地说明了为什么在最终设计里，每个物件都通过 ESP-NOW 无线地和中枢通信。</span></li>
-<li><span class="t-en"><b>Seeing the data move matters.</b> When the dots move, the pulse beats and the counter climbs, people understand straight away that the home is listening. When nothing has changed, the screen stays calm.</span><span class="t-zh"><b>看到数据在流动很重要。</b>当小点在移动、脉搏在跳动、计数器在上升时，人们立刻就明白这个家在 “倾听”。当什么都没变时，屏幕保持平静。</span></li>
+<li><span class="t-en">A PIR senses heat, not movement. The toy dog cannot trigger it, but the warm hand moving it can. A real dog would trigger it too, and so would a person walking out of the door. So “door open and movement” cannot tell Milo apart from a family member leaving. The next version needs a second signal, for example the bed being empty or the collar no longer being near the hub. This is the core idea of the whole project again. Signals mean something only when they are read together.</span><span class="t-zh">PIR 感应的是热量，而不是动作。玩具狗触发不了它，但移动玩具狗的那只温暖的手可以。一只真的狗也会触发它，一个走出门的人也会。所以 “门开着且有动作” 没办法分辨是 Milo 还是家人出门。下一个版本需要第二个信号，比如狗窝是空的，或者项圈已经不在中枢附近。这又一次回到整个项目的核心理念。信号只有放在一起解读才有意义。</span></li>
+<li><span class="t-en">The heart sensor needs still, firm contact. On a fingertip it finds a pulse within a few beats, but any movement breaks the signal. On a moving dog covered in fur it would be much harder. This supports my decision to sense through the objects a dog already uses, like the bed, instead of strapping more sensors onto the dog.</span><span class="t-zh">心率传感器需要静止、紧密的接触。在指尖上，它几次心跳之内就能找到脉搏，但任何动作都会打断信号。在一只会动、浑身是毛的狗身上会难得多。这支持了我的决定，通过狗本来就在用的物件（比如狗窝）来感知，而不是往狗身上绑更多传感器。</span></li>
+<li><span class="t-en">The DHT11 is slow and coarse. It gives one reading every two seconds, in steps of about one degree. That is enough for context, to know whether it is a hot day, but not for anything more precise.</span><span class="t-zh">DHT11 又慢又粗。它每两秒给出一个读数，步长约一度。这足以作为语境，知道今天是不是很热，但不够做任何更精确的事。</span></li>
+<li><span class="t-en">Cables are the weak point of the scene. The wires taped across the carpet are easy to trip over and easy to pull loose. They show clearly why, in the final design, each object talks to the hub without cables, over ESP-NOW.</span><span class="t-zh">线缆是这个场景的弱点。用胶带贴在地毯上的线很容易绊倒人，也很容易被扯松。它们清楚地说明了为什么在最终设计里，每个物件都通过 ESP-NOW 无线地和中枢通信。</span></li>
+<li><span class="t-en">Seeing the data move matters. When the dots move, the pulse beats and the counter climbs, people understand straight away that the home is listening. When nothing has changed, the screen stays calm.</span><span class="t-zh">看到数据在流动很重要。当小点在移动、脉搏在跳动、计数器在上升时，人们立刻就明白这个家在 “倾听”。当什么都没变时，屏幕保持平静。</span></li>
 </ul>
 <h3><span class="t-en">What comes next</span><span class="t-zh">接下来做什么</span></h3>
-<p><span class="t-en">For now this prototype uses only the sensors I have. I will improve it step by step:</span><span class="t-zh">目前这个原型只用了我手上的传感器。我会一步步改进它：</span></p>
+<p><span class="t-en">For now this prototype uses only the sensors I have. I will improve it step by step.</span><span class="t-zh">目前这个原型只用了我手上的传感器。我会一步步改进它。</span></p>
 <ul>
 <li><span class="t-en">load cells with an HX711 amplifier under the water bowl first, checked against a kitchen scale, then under the food bowl</span><span class="t-zh">先在水碗下装带 HX711 放大器的称重传感器，用厨房秤校验，然后再装到食碗下</span></li>
 <li><span class="t-en">a reed switch on a real door, to replace the touch module</span><span class="t-zh">在一扇真正的门上装磁簧开关，代替触摸模块</span></li>
@@ -102,6 +102,967 @@
 </ul>
 <h3><span class="t-en">Reflection</span><span class="t-zh">反思</span></h3>
 <p><span class="t-en">Building the scene by hand changed how I see the system. In the simulation every sensor was perfect. In the room the PIR could not see the toy, the heart sensor lost the pulse whenever my finger moved, and the cables kept getting in the way. These problems are what make this prototype useful. The Wizard-of-Oz approach let me show the whole experience of a home that notices, with real data flowing through a real hub, before every sensor exists. It also makes clear which parts are still missing.</span><span class="t-zh">亲手搭这个场景，改变了我看待这个系统的方式。在模拟里，每个传感器都是完美的。在房间里，PIR 看不到玩具，我的手指一动心率传感器就丢失脉搏，线缆也总是碍事。正是这些问题让这个原型有用。“绿野仙踪” 的方法让我能在每个传感器都到位之前，就展示一个会察觉变化的家的完整体验，有真实的数据流过真实的中枢。它也清楚地显示出哪些部分还缺着。</span></p>
+<h3><span class="t-en">Run it yourself</span><span class="t-zh">自己运行一下</span></h3>
+<p><span class="t-en">The dashboard runs in Chrome or Edge on a computer. You do not need the hardware to see it working. Open it and press Demo data, and it plays made-up readings through the same rules. With the real hub plugged in by USB, press Connect hub and choose the board. To build the hub, upload pawlife_hub.ino to a XIAO ESP32-S3 with the Arduino IDE, and follow the wiring in the README.</span><span class="t-zh">仪表盘在电脑上的 Chrome 或 Edge 浏览器里运行。不需要硬件也能看到它工作。打开之后按 Demo data，它会用编出来的读数走一遍同样的规则。如果用 USB 接上了真正的中枢，就按 Connect hub 并选择这块板子。要自己搭中枢的话，用 Arduino IDE 把 pawlife_hub.ino 上传到一块 XIAO ESP32-S3，再按照 README 里的说明接线。</span></p>
+<ul>
+<li><span class="t-en"><a href="../code/pawlife/p4-dashboard/index.html" target="_blank">Open the dashboard on this site</a>, then press Demo data</span><span class="t-zh"><a href="../code/pawlife/p4-dashboard/index.html" target="_blank">在本网站打开仪表盘</a>，然后按 Demo data</span></li>
+<li><span class="t-en"><a href="../code/pawlife/p4-hub/README.md" target="_blank">Read the wiring and set-up guide</a></span><span class="t-zh"><a href="../code/pawlife/p4-hub/README.md" target="_blank">查看接线和设置说明</a></span></li>
+<li><span class="t-en"><a href="../code/pawlife/pawlife-code.zip" download>Download all the code for prototypes 1, 2 and 4 as one zip file</a></span><span class="t-zh"><a href="../code/pawlife/pawlife-code.zip" download>把原型 1、2 和 4 的全部代码打包下载</a></span></li>
+</ul>
+<h4><span class="t-en">The full code</span><span class="t-zh">完整代码</span></h4>
+<p><span class="t-en">Click a file name to see the code on this page.</span><span class="t-zh">点击文件名就能在这个页面上看到代码。</span></p>
+<details><summary><span class="t-en">The Arduino code for the hub, pawlife_hub.ino (124 lines)</span><span class="t-zh">中枢的 Arduino 代码 pawlife_hub.ino（124 行）</span></summary><p><span class="t-en"><a href="../code/pawlife/p4-hub/pawlife_hub.ino" download>Download pawlife_hub.ino</a></span><span class="t-zh"><a href="../code/pawlife/p4-hub/pawlife_hub.ino" download>下载 pawlife_hub.ino</a></span></p><pre><code>/*
+  PawLife Senior: wired hub prototype (no Wi-Fi)
+  ------------------------------------------------
+  One ESP32-S3 is the central hub. Every sensor is wired straight to it.
+  The hub sends one line of data 50 times a second over the USB cable.
+  The p5.js page (hardware/dashboard) reads it in Chrome with Web Serial.
+
+  Pins (GPIO numbers; XIAO ESP32-S3 labels in brackets)
+    Heart rate  DFRobot SEN0203, switch set to &quot;A&quot; (analog)  -&gt; GPIO1 (D0)
+    Motion PIR  DFRobot SEN0018                              -&gt; GPIO2 (D1)
+    Door sensor  Keyes TTP223 touch module (SIG)            -&gt; GPIO4 (D3)
+                 tap once = door opens, tap again = door closes
+    Temp &amp; humidity  Grove DHT11                             -&gt; GPIO5 (D4)
+  All sensors: VCC -&gt; 3V3, GND -&gt; GND (share them on a breadboard).
+
+  Output line (one every 20 ms):
+    D,ms,heartRaw,bpm,beats,pir,door,tempC,humidity
+    door: 1 = open, 0 = closed      pir: 1 = movement
+  TTP223: don&#x27;t touch it while the board powers up (it calibrates for ~0.5 s).
+  Library: &quot;DHT sensor library&quot; by Adafruit (+ &quot;Adafruit Unified Sensor&quot;).
+  Arduino IDE: Tools &gt; USB CDC On Boot &gt; Enabled (needed for XIAO / native USB).
+*/
+
+#include &lt;DHT.h&gt;
+
+const int PIN_HEART = 1;
+const int PIN_PIR   = 2;
+const int PIN_DOOR  = 4;
+const int PIN_DHT   = 5;
+
+DHT dht(PIN_DHT, DHT11);
+
+const uint32_t SAMPLE_MS = 20;      // 50 lines per second
+uint32_t lastSample = 0;
+uint32_t lastDht = 0;
+float tempC = NAN;
+float hum = NAN;
+
+// ---- heart beat detection on the analog waveform ----
+float envMax = 0, envMin = 4095;    // slowly-decaying envelope
+bool above = false;
+uint32_t lastBeat = 0;
+uint32_t intervals[4] = {0, 0, 0, 0};
+int nIntervals = 0, iInterval = 0;
+int bpm = 0;
+unsigned long beatCount = 0;
+const float MIN_AMPLITUDE = 80;     // smaller swings = no finger / no signal
+
+// ---- door: TTP223 touch module, each tap toggles open / closed ----
+int touchReading = LOW, touchStable = LOW;
+uint32_t touchChangedAt = 0;
+int doorOpen = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_PIR, INPUT);
+  pinMode(PIN_DOOR, INPUT);         // TTP223 drives the pin: HIGH while touched
+  analogReadResolution(12);         // 0..4095
+  dht.begin();
+  delay(300);
+  Serial.println(&quot;# PawLife hub ready&quot;);
+}
+
+void updateHeart(int raw, uint32_t now) {
+  // envelope follows peaks quickly and relaxes slowly
+  if (raw &gt; envMax) envMax = raw; else envMax -= (envMax - envMin) * 0.01f;
+  if (raw &lt; envMin) envMin = raw; else envMin += (envMax - envMin) * 0.01f;
+  float amp = envMax - envMin;
+  float upper = envMin + 0.6f * amp;
+  float lower = envMin + 0.4f * amp;
+
+  if (!above &amp;&amp; raw &gt; upper &amp;&amp; amp &gt; MIN_AMPLITUDE &amp;&amp; now - lastBeat &gt; 300) {
+    above = true;
+    uint32_t gap = now - lastBeat;
+    lastBeat = now;
+    beatCount++;
+    if (gap &lt; 2000) {               // ignore the first beat after a pause
+      intervals[iInterval] = gap;
+      iInterval = (iInterval + 1) % 4;
+      if (nIntervals &lt; 4) nIntervals++;
+      uint32_t sum = 0;
+      for (int i = 0; i &lt; nIntervals; i++) sum += intervals[i];
+      bpm = (int)(60000UL * nIntervals / sum);
+    }
+  } else if (above &amp;&amp; raw &lt; lower) {
+    above = false;
+  }
+  if (now - lastBeat &gt; 3000) {      // no beat for 3 s = no signal
+    bpm = 0;
+    nIntervals = 0;
+  }
+}
+
+void loop() {
+  uint32_t now = millis();
+
+  // DHT11 is slow: read it every 2 s
+  if (now - lastDht &gt;= 2000) {
+    lastDht = now;
+    float t = dht.readTemperature();
+    float h = dht.readHumidity();
+    if (!isnan(t)) tempC = t;
+    if (!isnan(h)) hum = h;
+  }
+
+  if (now - lastSample &lt; SAMPLE_MS) return;
+  lastSample = now;
+
+  int raw = analogRead(PIN_HEART);
+  updateHeart(raw, now);
+
+  int pir = digitalRead(PIN_PIR) == HIGH ? 1 : 0;
+
+  int r = digitalRead(PIN_DOOR);
+  if (r != touchReading) { touchReading = r; touchChangedAt = now; }
+  if (now - touchChangedAt &gt; 40 &amp;&amp; touchStable != touchReading) {
+    touchStable = touchReading;
+    if (touchStable == HIGH) doorOpen = !doorOpen;   // new tap -&gt; flip the door
+  }
+
+  Serial.printf(&quot;D,%lu,%d,%d,%lu,%d,%d,%.1f,%.1f\n&quot;,
+                (unsigned long)now, raw, bpm, beatCount, pir, doorOpen, tempC, hum);
+}
+</code></pre></details>
+<details><summary><span class="t-en">The p5.js dashboard, sketch.js (782 lines)</span><span class="t-zh">p5.js 仪表盘 sketch.js（782 行）</span></summary><p><span class="t-en"><a href="../code/pawlife/p4-dashboard/sketch.js" download>Download sketch.js</a></span><span class="t-zh"><a href="../code/pawlife/p4-dashboard/sketch.js" download>下载 sketch.js</a></span></p><pre><code>// PawLife Senior: live hub dashboard (no Wi-Fi)
+// The ESP32-S3 hub sends &quot;D,ms,heartRaw,bpm,beats,pir,door,tempC,hum&quot; 50x a second over USB.
+// Chrome / Edge read it with Web Serial. &quot;Demo data&quot; makes fake data if the board is not here.
+// Demo keys: O = door open/close, M = movement, H = heat the room, F = finger off/on the heart sensor.
+
+const CFG = {
+  DOOR_OPEN_WARN_S: 20,   // door open this long with no movement -&gt; warning
+  TEMP_COLD: 16,          // at or below -&gt; cold warning
+  HR_HIGH_HOLD_S: 8,      // heart rate above the slider for this long -&gt; warning
+  STALE_MS: 1500,         // no data for this long -&gt; &quot;check cable&quot;
+};
+
+const VW = 1280, VH = 680;              // virtual canvas; scaled to fit the window
+let sc = 1, ox = 0, oy = 0;
+
+const C = {
+  bg: &#x27;#F6F3EE&#x27;, card: &#x27;#FFFFFF&#x27;, ink: &#x27;#1F2A33&#x27;, muted: &#x27;#6B7680&#x27;, line: &#x27;#E3DED6&#x27;,
+  rust: &#x27;#B4532A&#x27;, rustSoft: &#x27;#F6E3DA&#x27;, blue: &#x27;#4F7FA8&#x27;, blueSoft: &#x27;#DCE9F3&#x27;, green: &#x27;#2F8F5B&#x27;,
+  wood: &#x27;#E9DFD0&#x27;, dog: &#x27;#B98A5E&#x27;, dogDark: &#x27;#7A5636&#x27;,
+};
+
+const HEART_N = 250;                    // 5 s of waveform at 50 Hz
+const S = {
+  source: &#x27;none&#x27;,                       // &#x27;serial&#x27; | &#x27;demo&#x27; | &#x27;none&#x27;
+  heart: [], bpm: 0, lastBeats: -1, beatFlash: 0,
+  pir: 0, door: 0, temp: NaN, hum: NaN,
+  tempHist: [], lastEnvPush: 0,
+  timeline: [], lastTl: 0,
+  pktTimes: [], lastPacket: 0, total: 0,
+  doorOpenedAt: 0, escape: false, escapeAt: 0, hrHighSince: 0,
+  log: [], prev: { door: null, pir: null, signal: null, keys: &#x27;&#x27; },
+  doorAngle: 0, hubBlink: 0,
+};
+
+let packets = [];
+let port = null, reader = null;
+let hotSlider, hrSlider, statusEl, connectBtn, demoBtn;
+let demo = { acc: 0, phase: 0, bpm: 78, beats: 0, door: 0, pirUntil: 0, nextMotion: 0, heatOn: false, heat: 0, noFinger: false };
+let alerts = [];
+
+// wires from each sensor to the hub (virtual coordinates)
+const WIRES = {
+  pir:   [[150, 262], [215, 262], [215, 318], [295, 318]],
+  door:  [[118, 392], [250, 392], [250, 348], [295, 348]],
+  temp:  [[360, 128], [360, 298]],
+  heart: [[488, 452], [488, 333], [425, 333]],
+  usb:   [[360, 362], [360, 598]],
+};
+
+// ---------------------------------------------------------------- setup / draw
+function setup() {
+  const st = document.getElementById(&#x27;stage&#x27;);
+  const cnv = createCanvas(st.clientWidth, st.clientHeight);
+  cnv.parent(&#x27;stage&#x27;);
+  fitView();
+  textFont(&#x27;Helvetica&#x27;);
+
+  hotSlider = document.getElementById(&#x27;hot&#x27;);
+  hrSlider = document.getElementById(&#x27;hr&#x27;);
+  statusEl = document.getElementById(&#x27;status&#x27;);
+  connectBtn = document.getElementById(&#x27;connect&#x27;);
+  demoBtn = document.getElementById(&#x27;demo&#x27;);
+  hotSlider.oninput = () =&gt; document.getElementById(&#x27;hotv&#x27;).textContent = hotSlider.value;
+  hrSlider.oninput = () =&gt; document.getElementById(&#x27;hrv&#x27;).textContent = hrSlider.value;
+  connectBtn.onclick = connectSerial;
+  demoBtn.onclick = toggleDemo;
+  if (!(&#x27;serial&#x27; in navigator)) {
+    connectBtn.disabled = true;
+    setStatus(&#x27;No Web Serial here: open this page in Chrome or Edge&#x27;, &#x27;stale&#x27;);
+  }
+  addLog(&#x27;Dashboard ready. Plug in the hub and press Connect.&#x27;, &#x27;info&#x27;);
+}
+
+function windowResized() {
+  const st = document.getElementById(&#x27;stage&#x27;);
+  resizeCanvas(st.clientWidth, st.clientHeight);
+  fitView();
+}
+
+function fitView() {
+  sc = min(width / VW, height / VH);
+  ox = (width - VW * sc) / 2;
+  oy = (height - VH * sc) / 2;
+}
+
+function draw() {
+  const now = millis();
+  if (S.source === &#x27;demo&#x27;) runDemo(deltaTime);
+
+  recordHistory(now);
+  alerts = evalRules(now);
+  logTransitions(now);
+  if (frameCount % 6 === 0) updateStatus(now);
+
+  background(C.bg);
+  push();
+  translate(ox, oy);
+  scale(sc);
+  drawBanner(now);
+  drawMap(now);
+  drawHeartCard(now);
+  drawEnvCard();
+  drawDoorCard(now);
+  drawLogCard();
+  pop();
+
+  S.beatFlash = max(0, S.beatFlash - deltaTime / 350);
+  S.hubBlink = max(0, S.hubBlink - deltaTime / 120);
+}
+
+// ---------------------------------------------------------------- data in
+function ingest(d) {
+  const now = millis();
+  S.lastPacket = now;
+  S.total++;
+  S.pktTimes.push(now);
+  while (S.pktTimes.length &amp;&amp; now - S.pktTimes[0] &gt; 1000) S.pktTimes.shift();
+
+  S.heart.push(d.raw);
+  if (S.heart.length &gt; HEART_N) S.heart.shift();
+  S.bpm = d.bpm;
+  if (S.lastBeats &gt;= 0 &amp;&amp; d.beats !== S.lastBeats &amp;&amp; d.bpm &gt; 0) { S.beatFlash = 1; spawn(&#x27;heart&#x27;); }
+  S.lastBeats = d.beats;
+
+  if (d.pir !== S.pir) spawn(&#x27;pir&#x27;);
+  if (d.door !== S.door) spawn(&#x27;door&#x27;);
+  S.pir = d.pir;
+  S.door = d.door;
+  if (!isNaN(d.temp)) { if (d.temp !== S.temp) spawn(&#x27;temp&#x27;); S.temp = d.temp; }
+  if (!isNaN(d.hum)) S.hum = d.hum;
+
+  if (S.total % 10 === 0) spawn(&#x27;heart&#x27;);
+  if (S.total % 5 === 0) spawn(&#x27;usb&#x27;);
+  if (S.total % 50 === 0) { spawn(&#x27;pir&#x27;); spawn(&#x27;door&#x27;); spawn(&#x27;temp&#x27;); }
+  S.hubBlink = 1;
+}
+
+function handleLine(line) {
+  if (line.startsWith(&#x27;#&#x27;)) { addLog(&#x27;Hub: &#x27; + line.slice(1).trim(), &#x27;info&#x27;); return; }
+  if (!line.startsWith(&#x27;D,&#x27;)) return;
+  const p = line.split(&#x27;,&#x27;);
+  if (p.length &lt; 9) return;
+  const d = {
+    raw: Number(p[2]), bpm: Number(p[3]), beats: Number(p[4]),
+    pir: Number(p[5]), door: Number(p[6]), temp: parseFloat(p[7]), hum: parseFloat(p[8]),
+  };
+  if (isNaN(d.raw)) return;
+  ingest(d);
+}
+
+async function connectSerial() {
+  if (!(&#x27;serial&#x27; in navigator)) return;
+  try {
+    port = await navigator.serial.requestPort();
+  } catch (e) {
+    addLog(&#x27;No port chosen. Is the board plugged in with a data USB cable?&#x27;, &#x27;warn&#x27;);
+    setStatus(&#x27;No port chosen&#x27;, &#x27;stale&#x27;);
+    return;
+  }
+  try {
+    await port.open({ baudRate: 115200 });
+  } catch (e) {
+    addLog(&#x27;Port busy: close the Arduino Serial Monitor, then Connect again&#x27;, &#x27;urgent&#x27;);
+    setStatus(&#x27;Port busy: close Arduino Serial Monitor&#x27;, &#x27;stale&#x27;);
+    return;
+  }
+  S.source = &#x27;serial&#x27;;
+  S.lastPacket = millis();
+  connectBtn.disabled = true;
+  demoBtn.disabled = true;
+  addLog(&#x27;Hub connected over USB&#x27;, &#x27;info&#x27;);
+
+  const decoder = new TextDecoderStream();
+  port.readable.pipeTo(decoder.writable).catch(() =&gt; {});
+  reader = decoder.readable.getReader();
+  let buf = &#x27;&#x27;;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf(&#x27;\n&#x27;)) &gt;= 0) {
+        handleLine(buf.slice(0, i).trim());
+        buf = buf.slice(i + 1);
+      }
+      if (buf.length &gt; 4000) buf = &#x27;&#x27;;
+    }
+  } catch (e) {
+    addLog(&#x27;Hub disconnected: check the USB cable&#x27;, &#x27;urgent&#x27;);
+  }
+  S.source = &#x27;none&#x27;;
+  connectBtn.disabled = false;
+  demoBtn.disabled = false;
+}
+
+function toggleDemo() {
+  if (S.source === &#x27;serial&#x27;) return;
+  if (S.source === &#x27;demo&#x27;) {
+    S.source = &#x27;none&#x27;;
+    demoBtn.textContent = &#x27;Demo data&#x27;;
+    addLog(&#x27;Demo data stopped&#x27;, &#x27;info&#x27;);
+  } else {
+    S.source = &#x27;demo&#x27;;
+    demo.nextMotion = millis() + 12000;
+    demoBtn.textContent = &#x27;Stop demo&#x27;;
+    addLog(&#x27;Demo data started (keys: O door, M motion, H heat, F finger)&#x27;, &#x27;info&#x27;);
+  }
+}
+
+// ---------------------------------------------------------------- demo data
+function runDemo(dt) {
+  demo.acc += min(dt, 200);
+  while (demo.acc &gt;= 20) { demo.acc -= 20; demoSample(); }
+}
+
+function demoSample() {
+  const now = millis();
+  demo.phase += (demo.bpm / 60) * 0.02;
+  if (demo.phase &gt;= 1) {
+    demo.phase -= 1;
+    if (!demo.noFinger) demo.beats++;
+    demo.bpm = constrain(demo.bpm + random(-2, 2), 66, 92);
+  }
+  const ph = demo.phase;
+  let raw = 1900 + 700 * Math.exp(-Math.pow((ph - 0.12) / 0.05, 2))
+                 + 220 * Math.exp(-Math.pow((ph - 0.38) / 0.08, 2)) + random(-25, 25);
+  if (demo.noFinger) raw = 600 + random(-8, 8);
+
+  if (now &gt; demo.nextMotion) { demo.pirUntil = now + 2500; demo.nextMotion = now + random(20000, 40000); }
+  demo.heat = demo.heatOn ? min(demo.heat + 0.006, 9) : max(demo.heat - 0.003, 0);
+  const temp = Math.round((21.5 + demo.heat + 0.3 * Math.sin(now / 20000)) * 10) / 10;
+
+  ingest({
+    raw, bpm: demo.noFinger ? 0 : Math.round(demo.bpm), beats: demo.beats,
+    pir: now &lt; demo.pirUntil ? 1 : 0, door: demo.door,
+    temp, hum: Math.round(45 + demo.heat * 0.8),
+  });
+}
+
+function keyPressed() {
+  if (key === &#x27; &#x27;) { clearEscape(); return false; }
+  if (S.source !== &#x27;demo&#x27;) return;
+  const k = key.toLowerCase();
+  if (k === &#x27;o&#x27;) demo.door = demo.door ? 0 : 1;
+  if (k === &#x27;m&#x27;) demo.pirUntil = millis() + 3000;
+  if (k === &#x27;h&#x27;) demo.heatOn = !demo.heatOn;
+  if (k === &#x27;f&#x27;) demo.noFinger = !demo.noFinger;
+}
+
+function mousePressed() {
+  const vx = (mouseX - ox) / sc, vy = (mouseY - oy) / sc;
+  if (S.escape &amp;&amp; vx &gt; 20 &amp;&amp; vx &lt; 1260 &amp;&amp; vy &gt; 14 &amp;&amp; vy &lt; 66) clearEscape();
+}
+
+function clearEscape() {
+  if (!S.escape) return;
+  S.escape = false;
+  addLog(&#x27;Checked: Milo is home. Alert cleared.&#x27;, &#x27;info&#x27;);
+}
+
+// ---------------------------------------------------------------- rules
+function evalRules(now) {
+  if (S.source === &#x27;none&#x27; &amp;&amp; now - S.lastPacket &gt; CFG.STALE_MS) return [];
+  const hot = Number(hotSlider.value), hrHigh = Number(hrSlider.value);
+
+  if (S.door) { if (!S.doorOpenedAt) S.doorOpenedAt = now; } else S.doorOpenedAt = 0;
+
+  // Rule 1: door open + movement at the door = Milo may have gone out
+  if (S.door &amp;&amp; S.pir &amp;&amp; !S.escape) {
+    S.escape = true;
+    S.escapeAt = now;
+  }
+  if (S.bpm &gt; hrHigh) { if (!S.hrHighSince) S.hrHighSince = now; } else S.hrHighSince = 0;
+
+  const out = [];
+  if (S.escape) {
+    out.push({
+      key: &#x27;escape&#x27;, level: &#x27;urgent&#x27;, title: &#x27;Milo may have gone out&#x27;,
+      body: S.door ? &#x27;Front door is open and something moved at the door. Click here once you have checked.&#x27;
+                   : &#x27;Door is closed again. Check Milo is inside, then click here.&#x27;,
+    });
+  }
+  if (S.door &amp;&amp; !S.escape &amp;&amp; now - S.doorOpenedAt &gt; CFG.DOOR_OPEN_WARN_S * 1000) {
+    out.push({ key: &#x27;door&#x27;, level: &#x27;warn&#x27;, title: &#x27;Front door left open&#x27;,
+      body: &#x27;Open for &#x27; + floor((now - S.doorOpenedAt) / 1000) + &#x27; s&#x27; });
+  }
+  if (!isNaN(S.temp) &amp;&amp; S.temp &gt;= hot) {
+    out.push({ key: &#x27;hot&#x27;, level: &#x27;warn&#x27;, title: &#x27;Room is getting hot&#x27;,
+      body: S.temp.toFixed(1) + &#x27; °C: check Milo has water and shade&#x27; });
+  }
+  if (!isNaN(S.temp) &amp;&amp; S.temp &lt;= CFG.TEMP_COLD) {
+    out.push({ key: &#x27;cold&#x27;, level: &#x27;warn&#x27;, title: &#x27;Room is cold&#x27;,
+      body: S.temp.toFixed(1) + &#x27; °C: older dogs feel the cold more&#x27; });
+  }
+  if (S.hrHighSince &amp;&amp; now - S.hrHighSince &gt; CFG.HR_HIGH_HOLD_S * 1000) {
+    out.push({ key: &#x27;hr&#x27;, level: &#x27;warn&#x27;, title: &#x27;Heart rate higher than usual&#x27;,
+      body: S.bpm + &#x27; bpm for more than &#x27; + CFG.HR_HIGH_HOLD_S + &#x27; s while resting&#x27; });
+  }
+  return out;
+}
+
+function logTransitions(now) {
+  if (S.source === &#x27;none&#x27; &amp;&amp; now - S.lastPacket &gt; CFG.STALE_MS) return;
+  if (S.prev.door !== null &amp;&amp; S.door !== S.prev.door) addLog(S.door ? &#x27;Door opened&#x27; : &#x27;Door closed&#x27;, &#x27;info&#x27;);
+  if (S.prev.pir !== null &amp;&amp; S.pir !== S.prev.pir &amp;&amp; S.pir) addLog(&#x27;Movement at the door&#x27;, &#x27;info&#x27;);
+  const signal = S.bpm &gt; 0;
+  if (S.prev.signal !== null &amp;&amp; signal !== S.prev.signal) {
+    addLog(signal ? &#x27;Heart signal found&#x27; : &#x27;Heart signal lost (sensor not touching)&#x27;, &#x27;info&#x27;);
+  }
+  const keys = alerts.map(a =&gt; a.key).join(&#x27;,&#x27;);
+  for (const a of alerts) {
+    if (!S.prev.keys.split(&#x27;,&#x27;).includes(a.key)) addLog((a.level === &#x27;urgent&#x27; ? &#x27;ALERT: &#x27; : &#x27;Notice: &#x27;) + a.title, a.level);
+  }
+  S.prev = { door: S.door, pir: S.pir, signal, keys };
+}
+
+function addLog(text, level) {
+  const d = new Date();
+  const t = nf(d.getHours(), 2) + &#x27;:&#x27; + nf(d.getMinutes(), 2) + &#x27;:&#x27; + nf(d.getSeconds(), 2);
+  S.log.unshift({ t, text, level });
+  if (S.log.length &gt; 7) S.log.pop();
+}
+
+function recordHistory(now) {
+  const receiving = now - S.lastPacket &lt; CFG.STALE_MS &amp;&amp; S.source !== &#x27;none&#x27;;
+  if (now - S.lastTl &gt; 250) {
+    S.lastTl = now;
+    S.timeline.push({ door: receiving ? S.door : -1, pir: receiving ? S.pir : -1 });
+    if (S.timeline.length &gt; 240) S.timeline.shift();
+  }
+  if (now - S.lastEnvPush &gt; 2000 &amp;&amp; receiving &amp;&amp; !isNaN(S.temp)) {
+    S.lastEnvPush = now;
+    S.tempHist.push(S.temp);
+    if (S.tempHist.length &gt; 120) S.tempHist.shift();
+  }
+}
+
+function updateStatus(now) {
+  if (!(&#x27;serial&#x27; in navigator) &amp;&amp; S.source !== &#x27;demo&#x27;) return;
+  const rate = S.pktTimes.length;
+  const age = now - S.lastPacket;
+  if (S.source === &#x27;serial&#x27;) {
+    if (age &gt; CFG.STALE_MS) setStatus(S.total === 0
+      ? &#x27;Connected, but no data: set USB CDC On Boot = Enabled and re-upload&#x27;
+      : &#x27;No data for &#x27; + (age / 1000).toFixed(0) + &#x27; s: check cable / board&#x27;, &#x27;stale&#x27;);
+    else setStatus(&#x27;● LIVE · &#x27; + rate + &#x27; readings/s · &#x27; + S.total.toLocaleString() + &#x27; received&#x27;, &#x27;live&#x27;);
+  } else if (S.source === &#x27;demo&#x27;) {
+    setStatus(&#x27;● DEMO DATA · &#x27; + rate + &#x27; readings/s (not the real sensors)&#x27;, &#x27;demo&#x27;);
+  } else {
+    setStatus(&#x27;Not connected&#x27;, &#x27;off&#x27;);
+  }
+}
+
+function setStatus(text, cls) {
+  if (statusEl.textContent !== text) statusEl.textContent = text;
+  statusEl.className = &#x27;pill &#x27; + cls;
+}
+
+// ---------------------------------------------------------------- packets on wires
+function spawn(wire) {
+  packets.push({ wire, p: 0 });
+  if (packets.length &gt; 120) packets.shift();
+}
+
+function wirePoint(pts, f) {
+  let total = 0;
+  const segs = [];
+  for (let i = 1; i &lt; pts.length; i++) {
+    const l = dist(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
+    segs.push(l);
+    total += l;
+  }
+  let d = f * total;
+  for (let i = 0; i &lt; segs.length; i++) {
+    if (d &lt;= segs[i]) {
+      const t = d / segs[i];
+      return [lerp(pts[i][0], pts[i + 1][0], t), lerp(pts[i][1], pts[i + 1][1], t)];
+    }
+    d -= segs[i];
+  }
+  return pts[pts.length - 1];
+}
+
+// ---------------------------------------------------------------- drawing helpers
+function card(x, y, w, h, title) {
+  noStroke();
+  fill(C.card);
+  rect(x, y, w, h, 14);
+  stroke(C.line);
+  noFill();
+  rect(x, y, w, h, 14);
+  noStroke();
+  fill(C.muted);
+  textSize(13);
+  textStyle(BOLD);
+  textAlign(LEFT, TOP);
+  text(title.toUpperCase(), x + 18, y + 14);
+  textStyle(NORMAL);
+}
+
+function chip(x, y, label, on, onColor) {
+  textSize(14);
+  textStyle(BOLD);
+  const w = textWidth(label) + 26;
+  noStroke();
+  fill(on ? onColor : C.blueSoft);
+  rect(x, y, w, 28, 14);
+  fill(on ? &#x27;#fff&#x27; : C.ink);
+  textAlign(CENTER, CENTER);
+  text(label, x + w / 2, y + 14);
+  textStyle(NORMAL);
+  return w;
+}
+
+function receivingNow() {
+  return S.source !== &#x27;none&#x27; &amp;&amp; millis() - S.lastPacket &lt; CFG.STALE_MS;
+}
+
+// ---------------------------------------------------------------- banner
+function drawBanner(now) {
+  const x = 20, y = 14, w = 1240, h = 52;
+  noStroke();
+  if (alerts.length) {
+    const a = alerts[0];
+    const urgent = a.level === &#x27;urgent&#x27;;
+    const pulse = urgent ? 0.75 + 0.25 * sin(now / 180) : 1;
+    fill(urgent ? color(180, 83, 42, 255 * pulse) : color(C.rustSoft));
+    rect(x, y, w, h, 12);
+    fill(urgent ? &#x27;#fff&#x27; : C.rust);
+    textAlign(LEFT, CENTER);
+    textSize(20);
+    textStyle(BOLD);
+    text((urgent ? &#x27;⚠  &#x27; : &#x27;●  &#x27;) + a.title, x + 20, y + h / 2);
+    const tw = textWidth((urgent ? &#x27;⚠  &#x27; : &#x27;●  &#x27;) + a.title);
+    textStyle(NORMAL);
+    textSize(15);
+    text(a.body, x + 40 + tw, y + h / 2);
+    if (alerts.length &gt; 1) {
+      textAlign(RIGHT, CENTER);
+      text(&#x27;+&#x27; + (alerts.length - 1) + &#x27; more&#x27;, x + w - 20, y + h / 2);
+    }
+  } else {
+    fill(C.blueSoft);
+    rect(x, y, w, h, 12);
+    fill(C.ink);
+    textAlign(LEFT, CENTER);
+    textSize(18);
+    const msg = receivingNow() ? &#x27;All as usual · the hub is listening to every sensor&#x27;
+                               : (S.source === &#x27;serial&#x27; ? &#x27;Waiting for data from the hub…&#x27; : &#x27;Not connected · press &quot;Connect hub (USB)&quot; or &quot;Demo data&quot;&#x27;);
+    text(&#x27;●  &#x27; + msg, x + 20, y + h / 2);
+  }
+}
+
+// ---------------------------------------------------------------- room map
+function drawMap(now) {
+  card(20, 80, 600, 586, &#x27;Home map · wired sensors → ESP32-S3 hub&#x27;);
+  const live = receivingNow();
+
+  // outside strip + room
+  noStroke();
+  fill(&#x27;#EFEBE4&#x27;);
+  rect(34, 110, 76, 440, 8);
+  fill(C.muted);
+  textSize(11);
+  textAlign(CENTER, CENTER);
+  push();
+  translate(72, 200);
+  rotate(-HALF_PI);
+  text(&#x27;OUTSIDE&#x27;, 0, 0);
+  pop();
+  stroke(C.ink);
+  strokeWeight(4);
+  noFill();
+  line(110, 110, 600, 110);
+  line(600, 110, 600, 550);
+  line(600, 550, 110, 550);
+  line(110, 550, 110, 392);
+  line(110, 300, 110, 110);
+
+  // door leaf
+  const target = S.door ? 1 : 0;
+  S.doorAngle = lerp(S.doorAngle, target, 0.15);
+  const a = S.doorAngle * radians(55);
+  const hx = 110, hy = 300, L = 92;
+  stroke(S.door ? C.rust : C.ink);
+  strokeWeight(5);
+  line(hx, hy, hx - L * sin(a), hy + L * cos(a));
+  strokeWeight(1);
+
+  // door touch sensor
+  noStroke();
+  fill(S.door ? C.rust : &#x27;#B9B4AA&#x27;);
+  rect(104, 386, 12, 12, 2);
+  fill(C.muted);
+  textSize(11);
+  textAlign(LEFT, CENTER);
+  text(&#x27;Door sensor (touch: tap = open / close)&#x27;, 124, 406);
+
+  // PIR cone
+  const pirOn = live &amp;&amp; S.pir;
+  noStroke();
+  fill(pirOn ? color(180, 83, 42, 70 + 40 * sin(now / 120)) : color(79, 127, 168, 28));
+  arc(130, 262, 300, 300, radians(15), radians(100), PIE);
+  fill(pirOn ? C.rust : C.ink);
+  rect(118, 254, 24, 16, 4);
+  fill(C.muted);
+  textAlign(LEFT, CENTER);
+  text(&#x27;Motion (PIR)&#x27;, 124, 240);
+
+  // temp sensor
+  fill(C.ink);
+  rect(346, 112, 28, 16, 3);
+  fill(C.muted);
+  textAlign(LEFT, CENTER);
+  text(&#x27;Temp &amp; humidity&#x27;, 382, 132);
+  fill(C.ink);
+  textSize(13);
+  textStyle(BOLD);
+  text(isNaN(S.temp) ? &#x27;-- °C&#x27; : S.temp.toFixed(1) + &#x27; °C&#x27;, 382, 150);
+  textStyle(NORMAL);
+
+  // bed + Milo
+  noStroke();
+  fill(C.wood);
+  ellipse(500, 478, 170, 100);
+  fill(&#x27;#F3ECE1&#x27;);
+  ellipse(500, 478, 136, 74);
+  fill(C.dog);
+  ellipse(510, 482, 92, 46);
+  ellipse(460, 470, 40, 34);
+  fill(C.dogDark);
+  ellipse(448, 458, 14, 22);
+  ellipse(470, 456, 14, 20);
+  // collar + heart sensor
+  const ring = S.beatFlash;
+  if (live &amp;&amp; S.bpm &gt; 0) {
+    noFill();
+    stroke(180, 83, 42, 200 * ring);
+    strokeWeight(2);
+    circle(488, 470, 14 + 30 * (1 - ring));
+    strokeWeight(1);
+  }
+  noStroke();
+  fill(live &amp;&amp; S.bpm &gt; 0 ? C.rust : C.ink);
+  circle(488, 470, 12);
+  fill(C.muted);
+  textSize(11);
+  textAlign(CENTER, TOP);
+  text(&#x27;Bed · heart sensor on collar&#x27;, 500, 532);
+  textAlign(LEFT, CENTER);
+  text(&#x27;Milo&#x27;, 540, 450);
+
+  // wires
+  for (const k in WIRES) {
+    const pts = WIRES[k];
+    stroke(k === &#x27;usb&#x27; ? &#x27;#9AA3AB&#x27; : &#x27;#C9C2B6&#x27;);
+    strokeWeight(k === &#x27;usb&#x27; ? 3 : 2);
+    noFill();
+    beginShape();
+    for (const p of pts) vertex(p[0], p[1]);
+    endShape();
+  }
+  strokeWeight(1);
+
+  // data packets travelling to the hub
+  noStroke();
+  for (const pk of packets) {
+    pk.p += deltaTime / 650;
+    const [px, py] = wirePoint(WIRES[pk.wire], pk.p);
+    const hot = (pk.wire === &#x27;pir&#x27; &amp;&amp; S.pir) || (pk.wire === &#x27;door&#x27; &amp;&amp; S.door);
+    fill(hot ? C.rust : C.blue);
+    circle(px, py, pk.wire === &#x27;usb&#x27; ? 7 : 8);
+  }
+  packets = packets.filter(pk =&gt; pk.p &lt; 1);
+
+  // hub
+  fill(C.ink);
+  rect(295, 298, 130, 64, 10);
+  fill(255);
+  textAlign(CENTER, CENTER);
+  textSize(14);
+  textStyle(BOLD);
+  text(&#x27;ESP32-S3&#x27;, 360, 320);
+  textStyle(NORMAL);
+  textSize(11);
+  text(&#x27;central hub&#x27;, 360, 340);
+  fill(live ? lerpColor(color(&#x27;#1E5E3D&#x27;), color(&#x27;#57E39A&#x27;), S.hubBlink) : color(&#x27;#555&#x27;));
+  circle(410, 310, 8);
+
+  // laptop
+  fill(&#x27;#fff&#x27;);
+  stroke(C.ink);
+  rect(300, 598, 120, 46, 6);
+  noStroke();
+  fill(C.ink);
+  textSize(11);
+  text(&#x27;Laptop · this page&#x27;, 360, 614);
+  fill(C.muted);
+  text(&#x27;USB cable, no Wi-Fi&#x27;, 360, 630);
+}
+
+// ---------------------------------------------------------------- heart
+function drawHeartCard(now) {
+  const x = 640, y = 80, w = 620, h = 196;
+  card(x, y, w, h, &#x27;Heart · collar sensor (finger as stand-in)&#x27;);
+  const live = receivingNow();
+  const gx = x + 18, gy = y + 42, gw = 380, gh = 138;
+  noStroke();
+  fill(&#x27;#FAF8F5&#x27;);
+  rect(gx, gy, gw, gh, 8);
+
+  if (S.heart.length &gt; 2) {
+    let lo = Infinity, hi = -Infinity;
+    for (const v of S.heart) { lo = min(lo, v); hi = max(hi, v); }
+    if (hi - lo &lt; 60) { const m = (hi + lo) / 2; lo = m - 30; hi = m + 30; }
+    stroke(live &amp;&amp; S.bpm &gt; 0 ? C.rust : &#x27;#A9A39A&#x27;);
+    strokeWeight(2);
+    noFill();
+    beginShape();
+    for (let i = 0; i &lt; S.heart.length; i++) {
+      const px = gx + (i / (HEART_N - 1)) * gw;
+      const py = gy + gh - 10 - ((S.heart[i] - lo) / (hi - lo)) * (gh - 20);
+      vertex(px, py);
+    }
+    endShape();
+    strokeWeight(1);
+  }
+  noStroke();
+  fill(C.muted);
+  textSize(11);
+  textAlign(RIGHT, TOP);
+  text(&#x27;raw signal · last 5 s · 50 readings per second&#x27;, x + w - 18, y + 14);
+
+  // bpm
+  const bx = x + 430;
+  const s = 1 + 0.25 * S.beatFlash;
+  push();
+  translate(bx + 22, y + 82);
+  scale(s);
+  noStroke();
+  fill(live &amp;&amp; S.bpm &gt; 0 ? C.rust : &#x27;#C9C2B6&#x27;);
+  drawHeartShape(0, 0, 30);
+  pop();
+  fill(C.ink);
+  textAlign(LEFT, BASELINE);
+  textSize(54);
+  textStyle(BOLD);
+  const bpmText = live &amp;&amp; S.bpm &gt; 0 ? String(S.bpm) : &#x27;--&#x27;;
+  text(bpmText, bx + 50, y + 104);
+  const bpmW = textWidth(bpmText);
+  textStyle(NORMAL);
+  textSize(16);
+  fill(C.muted);
+  text(&#x27;bpm&#x27;, bx + 58 + bpmW, y + 104);
+  textSize(13);
+  textAlign(LEFT, TOP);
+  let note;
+  if (!live) note = &#x27;No data yet&#x27;;
+  else if (S.bpm === 0) note = &#x27;No signal: rest a finger\non the sensor&#x27;;
+  else if (S.bpm &gt; Number(hrSlider.value)) note = &#x27;Higher than usual&#x27;;
+  else note = &#x27;Resting · as usual&#x27;;
+  fill(S.bpm &gt; Number(hrSlider.value) ? C.rust : C.ink);
+  text(note, bx, y + 128);
+}
+
+function drawHeartShape(cx, cy, r) {
+  beginShape();
+  for (let t = 0; t &lt; TWO_PI; t += 0.1) {
+    const hx = 16 * pow(sin(t), 3);
+    const hy = -(13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t));
+    vertex(cx + hx * r / 17, cy + hy * r / 17);
+  }
+  endShape(CLOSE);
+}
+
+// ---------------------------------------------------------------- temperature
+function drawEnvCard() {
+  const x = 640, y = 286, w = 620, h = 120;
+  card(x, y, w, h, &#x27;Room · temperature &amp; humidity (DHT11)&#x27;);
+  const live = receivingNow();
+  const hot = Number(hotSlider.value);
+  fill(!isNaN(S.temp) &amp;&amp; (S.temp &gt;= hot || S.temp &lt;= CFG.TEMP_COLD) ? C.rust : C.ink);
+  textAlign(LEFT, BASELINE);
+  textSize(40);
+  textStyle(BOLD);
+  text(isNaN(S.temp) || !live ? &#x27;--&#x27; : S.temp.toFixed(1), x + 18, y + 92);
+  const tw = textWidth(isNaN(S.temp) || !live ? &#x27;--&#x27; : S.temp.toFixed(1));
+  textStyle(NORMAL);
+  textSize(16);
+  fill(C.muted);
+  text(&#x27;°C&#x27;, x + 24 + tw, y + 92);
+  fill(C.ink);
+  textSize(26);
+  text(isNaN(S.hum) || !live ? &#x27;-- %&#x27; : round(S.hum) + &#x27; %&#x27;, x + 150, y + 92);
+  fill(C.muted);
+  textSize(11);
+  text(&#x27;humidity&#x27;, x + 150, y + 106);
+
+  // sparkline with hot threshold
+  const gx = x + 260, gy = y + 38, gw = 340, gh = 70;
+  noStroke();
+  fill(&#x27;#FAF8F5&#x27;);
+  rect(gx, gy, gw, gh, 8);
+  const lo = min(15, ...S.tempHist.concat([hot - 4])) , hi = max(...S.tempHist.concat([hot + 1]));
+  const yOf = v =&gt; gy + gh - 6 - ((v - lo) / (hi - lo)) * (gh - 12);
+  stroke(C.rust);
+  drawingContext.setLineDash([4, 4]);
+  line(gx + 4, yOf(hot), gx + gw - 4, yOf(hot));
+  drawingContext.setLineDash([]);
+  noStroke();
+  fill(C.rust);
+  textSize(10);
+  textAlign(RIGHT, BOTTOM);
+  text(&#x27;hot alert &#x27; + hot + &#x27; °C&#x27;, gx + gw - 6, yOf(hot) - 2);
+  if (S.tempHist.length &gt; 1) {
+    stroke(C.blue);
+    strokeWeight(2);
+    noFill();
+    beginShape();
+    for (let i = 0; i &lt; S.tempHist.length; i++) vertex(gx + 4 + (i / 119) * (gw - 8), yOf(S.tempHist[i]));
+    endShape();
+    strokeWeight(1);
+  }
+  noStroke();
+  fill(C.muted);
+  textAlign(LEFT, BOTTOM);
+  text(&#x27;last 4 min&#x27;, gx + 8, gy + gh - 3);
+}
+
+// ---------------------------------------------------------------- door + motion
+function drawDoorCard(now) {
+  const x = 640, y = 416, w = 620, h = 120;
+  card(x, y, w, h, &#x27;Front door · touch sensor + motion (PIR)&#x27;);
+  const live = receivingNow();
+  let cx = x + 18;
+  cx += chip(cx, y + 40, live ? (S.door ? &#x27;Door OPEN&#x27; : &#x27;Door closed&#x27;) : &#x27;Door --&#x27;, live &amp;&amp; S.door, C.rust) + 10;
+  chip(cx, y + 40, live ? (S.pir ? &#x27;Movement&#x27; : &#x27;No movement&#x27;) : &#x27;Motion --&#x27;, live &amp;&amp; S.pir, C.rust);
+
+  // 60 s timeline
+  const gx = x + 18, gw = w - 36, ly = [y + 80, y + 98];
+  fill(C.muted);
+  textSize(10);
+  textAlign(RIGHT, CENTER);
+  noStroke();
+  const n = S.timeline.length;
+  for (let lane = 0; lane &lt; 2; lane++) {
+    fill(&#x27;#F1EEE9&#x27;);
+    rect(gx + 46, ly[lane], gw - 46, 12, 3);
+    fill(C.muted);
+    text(lane === 0 ? &#x27;door&#x27; : &#x27;motion&#x27;, gx + 40, ly[lane] + 6);
+  }
+  const bw = (gw - 46) / 240;
+  for (let i = 0; i &lt; n; i++) {
+    const e = S.timeline[i];
+    const px = gx + 46 + (240 - n + i) * bw;
+    if (e.door === 1) { fill(C.rust); rect(px, ly[0], bw + 0.5, 12); }
+    if (e.pir === 1) { fill(C.rust); rect(px, ly[1], bw + 0.5, 12); }
+  }
+  fill(C.muted);
+  textAlign(RIGHT, TOP);
+  text(&#x27;last 60 s → now&#x27;, x + w - 18, y + 14);
+  text(&#x27;Rule: door open + movement → &quot;Milo may have gone out&quot;&#x27;, x + w - 18, y + 48);
+}
+
+// ---------------------------------------------------------------- event log
+function drawLogCard() {
+  const x = 640, y = 546, w = 620, h = 120;
+  card(x, y, w, h, &#x27;Event log&#x27;);
+  textAlign(LEFT, TOP);
+  textSize(12);
+  for (let i = 0; i &lt; min(S.log.length, 5); i++) {
+    const e = S.log[i];
+    fill(C.muted);
+    text(e.t, x + 18, y + 36 + i * 16);
+    fill(e.level === &#x27;urgent&#x27; ? C.rust : e.level === &#x27;warn&#x27; ? &#x27;#8A4B12&#x27; : C.ink);
+    textStyle(e.level === &#x27;urgent&#x27; ? BOLD : NORMAL);
+    text(e.text, x + 84, y + 36 + i * 16);
+    textStyle(NORMAL);
+  }
+}
+</code></pre></details>
+<details><summary><span class="t-en">The dashboard page, index.html (46 lines)</span><span class="t-zh">仪表盘页面 index.html（46 行）</span></summary><p><span class="t-en"><a href="../code/pawlife/p4-dashboard/index.html" download>Download index.html</a></span><span class="t-zh"><a href="../code/pawlife/p4-dashboard/index.html" download>下载 index.html</a></span></p><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;PawLife Senior · Live hub&lt;/title&gt;
+&lt;script src=&quot;p5.min.js&quot;&gt;&lt;/script&gt;
+&lt;style&gt;
+  :root { --ink:#1F2A33; --muted:#6B7680; --rust:#B4532A; --blue:#4F7FA8; --bg:#F6F3EE; --line:#E3DED6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; }
+  #bar { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 18px;
+    border-bottom: 1px solid var(--line); background: #fff; font-size: 14px; flex-wrap: nowrap; overflow-x: auto; }
+  .brand { font-size: 16px; white-space: nowrap; }
+  button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--ink);
+    background: var(--ink); color: #fff; cursor: pointer; white-space: nowrap; }
+  button.ghost { background: #fff; color: var(--ink); }
+  button:disabled { opacity: .4; cursor: default; }
+  .pill { padding: 5px 12px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+  .pill.off { background: #ECE8E1; color: var(--muted); }
+  .pill.live { background: #DDF1E5; color: #1F6B43; }
+  .pill.demo { background: #FCEBD9; color: #8A4B12; }
+  .pill.stale { background: #F6E3DA; color: var(--rust); }
+  label { white-space: nowrap; color: var(--muted); }
+  label span { color: var(--ink); font-weight: 600; display: inline-block; min-width: 2.2em; text-align: right; }
+  input[type=range] { width: 110px; vertical-align: middle; accent-color: var(--rust); }
+  .spacer { flex: 1; }
+  #stage { position: absolute; top: 56px; left: 0; right: 0; bottom: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header id=&quot;bar&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;&lt;b&gt;PawLife Senior&lt;/b&gt; · live hub&lt;/div&gt;
+    &lt;button id=&quot;connect&quot;&gt;Connect hub (USB)&lt;/button&gt;
+    &lt;button id=&quot;demo&quot; class=&quot;ghost&quot;&gt;Demo data&lt;/button&gt;
+    &lt;span id=&quot;status&quot; class=&quot;pill off&quot;&gt;Not connected&lt;/span&gt;
+    &lt;div class=&quot;spacer&quot;&gt;&lt;/div&gt;
+    &lt;label&gt;Hot alert at &lt;span id=&quot;hotv&quot;&gt;27&lt;/span&gt; °C &lt;input id=&quot;hot&quot; type=&quot;range&quot; min=&quot;18&quot; max=&quot;35&quot; step=&quot;0.5&quot; value=&quot;27&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;High heart rate at &lt;span id=&quot;hrv&quot;&gt;110&lt;/span&gt; bpm &lt;input id=&quot;hr&quot; type=&quot;range&quot; min=&quot;60&quot; max=&quot;160&quot; step=&quot;1&quot; value=&quot;110&quot;&gt;&lt;/label&gt;
+  &lt;/header&gt;
+  &lt;main id=&quot;stage&quot;&gt;&lt;/main&gt;
+  &lt;script src=&quot;sketch.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details>
 <h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
 <ul>
 <li>Dahlbäck, N., Jönsson, A. and Ahrenberg, L. (1993) ‘Wizard of Oz studies: why and how’, <em>Proceedings of the 1st International Conference on Intelligent User Interfaces (IUI ’93)</em>. Orlando, FL: ACM, pp. 193–200. Available at: <a href="https://doi.org/10.1145/169891.169968" rel="noopener" target="_blank">https://doi.org/10.1145/169891.169968</a> (Accessed: 6 December 2026).</li>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
 <meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>coco. / Prototype 2: A Simulated Home in Wokwi and p5.js</title>
+  <title>coco. / Prototype 2 Simulates the Home in Wokwi and p5.js</title>
   <meta name="theme-color" content="#fafafa" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,28 +39,28 @@
   <main class="rs post">
     <div class="rs__head">
       <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
-      <h1 class="post__title"><span class="t-en">Prototype 2: A Simulated Home in Wokwi and p5.js</span><span class="t-zh">原型 2：用 Wokwi 和 p5.js 模拟一个家</span></h1>
-      <p class="post__meta"><span class="t-en">development portfolio · 09</span><span class="t-zh">开发作品集 · 09</span></p>
+      <h1 class="post__title"><span class="t-en">Prototype 2 Simulates the Home in Wokwi and p5.js</span><span class="t-zh">原型 2 在 Wokwi 和 p5.js 里模拟家</span></h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 12</span><span class="t-zh">开发作品集 · 12</span></p>
     </div>
     <article class="prose">
-<p><span class="t-en">In <a href="prototype-1-raspberry-pi-hub-test.html">prototype 1</a> a test with real hardware led me to replace the Raspberry Pi hub with an ESP32. This second prototype builds the rest of the system as a simulation: the sensors and their code in Wokwi, an online electronics simulator, and the owner’s app as a live dashboard in p5.js. This page explains how both were designed, how the code works, and what changed as I tested them.</span><span class="t-zh">在<a href="prototype-1-raspberry-pi-hub-test.html">原型 1</a>里，一次真实硬件的测试让我把树莓派中枢换成了 ESP32。第二个原型把系统的其余部分做成模拟：传感器和它们的代码放在在线电子模拟器 Wokwi 里，主人的应用做成 p5.js 里的一个实时仪表盘。这一页说明两者是怎样设计的、代码是怎样运作的，以及在测试过程中有哪些改变。</span></p>
+<p><span class="t-en">In <a href="prototype-1-raspberry-pi-hub-test.html">prototype 1</a> a test with real hardware led me to replace the Raspberry Pi hub with an ESP32. This second prototype builds the rest of the system as a simulation. The sensors and their code are in Wokwi, an online electronics simulator, and the owner’s app is a live dashboard in p5.js. This page explains how both were designed, how the code works, and what changed as I tested them.</span><span class="t-zh">在<a href="prototype-1-raspberry-pi-hub-test.html">原型 1</a>里，一次真实硬件的测试让我把树莓派中枢换成了 ESP32。第二个原型把系统的其余部分做成模拟。传感器和它们的代码放在在线电子模拟器 Wokwi 里，主人的应用做成 p5.js 里的一个实时仪表盘。这一页说明两者是怎样设计的、代码是怎样运作的，以及在测试过程中有哪些改变。</span></p>
 <h3><span class="t-en">Why simulate</span><span class="t-zh">为什么要模拟</span></h3>
 <ul>
-<li><span class="t-en"><b>The ethics plan asks for it.</b> In my <a href="an-ethics-plan-for-my-dog-system.html">ethics plan</a> I decided that the software would be built and tested with simulated data first, before anything goes near my dog.</span><span class="t-zh"><b>伦理计划要求这样做。</b>在我的<a href="an-ethics-plan-for-my-dog-system.html">伦理计划</a>里，我决定软件要先用模拟数据开发和测试，然后才让任何东西靠近我的狗。</span></li>
-<li><span class="t-en"><b>I can test the logic before the parts arrive.</b> Wokwi runs real Arduino code on a simulated ESP32 with simulated sensor parts, so the code I write now is the code the boards will run later.</span><span class="t-zh"><b>零件到货之前我就能测试逻辑。</b>Wokwi 在模拟的 ESP32 和模拟的传感器零件上运行真实的 Arduino 代码，所以我现在写的代码，就是以后板子上要运行的代码。</span></li>
-<li><span class="t-en"><b>The hardest question is what the owner sees.</b> A dashboard I can click through tells me more about the alerts than any amount of wiring.</span><span class="t-zh"><b>最难的问题是主人看到什么。</b>一个我可以点来点去的仪表盘，比接再多的线都更能告诉我提醒该怎么做。</span></li>
+<li><span class="t-en">The ethics plan asks for it. In my <a href="an-ethics-plan-for-my-dog-system.html">ethics plan</a> I decided that the software would be built and tested with simulated data first, before anything goes near my dog.</span><span class="t-zh">伦理计划要求这样做。在我的<a href="an-ethics-plan-for-my-dog-system.html">伦理计划</a>里，我决定软件要先用模拟数据开发和测试，然后才让任何东西靠近我的狗。</span></li>
+<li><span class="t-en">I can test the logic before the parts arrive. Wokwi runs real Arduino code on a simulated ESP32 with simulated sensor parts, so the code I write now is the code the boards will run later.</span><span class="t-zh">零件到货之前我就能测试逻辑。Wokwi 在模拟的 ESP32 和模拟的传感器零件上运行真实的 Arduino 代码，所以我现在写的代码，就是以后板子上要运行的代码。</span></li>
+<li><span class="t-en">The hardest question is what the owner sees. A dashboard I can click through tells me more about the alerts than any amount of wiring.</span><span class="t-zh">最难的问题是主人看到什么。一个我可以点来点去的仪表盘，比接再多的线都更能告诉我提醒该怎么做。</span></li>
 </ul>
 <p><span class="t-en">The two halves talk through MQTT. The simulated ESP32 publishes its readings to a topic, and the dashboard subscribes to the same topic. Because the real boards will publish in exactly the same format, each simulated part can later be swapped for a real one without touching the dashboard.</span><span class="t-zh">两部分通过 MQTT 通信。模拟的 ESP32 把读数发布到一个主题上，仪表盘订阅同一个主题。因为真实的板子会用完全相同的格式发布数据，所以以后每个模拟的部件都可以换成真的，而不用动仪表盘。</span></p>
-<figure class="fig-wide"><ol class="pipe">
-<li class="pipe__step"><span class="t-en"><span class="pipe__n">01</span><b>read</b><span class="pipe__what">the ESP32 reads every sensor once a second</span><span class="pipe__out">raw numbers</span></span><span class="t-zh"><span class="pipe__n">01</span><b>读取</b><span class="pipe__what">ESP32 每秒读取一次每个传感器</span><span class="pipe__out">原始数字</span></span></li>
-<li class="pipe__step"><span class="t-en"><span class="pipe__n">02</span><b>events</b><span class="pipe__what">weight changes become drinks, meals, refills and bed visits</span><span class="pipe__out">what happened</span></span><span class="t-zh"><span class="pipe__n">02</span><b>事件</b><span class="pipe__what">重量的变化变成喝水、吃饭、加水和上下狗窝</span><span class="pipe__out">发生了什么</span></span></li>
-<li class="pipe__step"><span class="t-en"><span class="pipe__n">03</span><b>send</b><span class="pipe__what">one state message a second, and one message per event, over MQTT</span><span class="pipe__out">JSON on a topic</span></span><span class="t-zh"><span class="pipe__n">03</span><b>发送</b><span class="pipe__what">每秒一条状态消息，每个事件一条消息，通过 MQTT 发送</span><span class="pipe__out">主题上的 JSON</span></span></li>
-<li class="pipe__step"><span class="t-en"><span class="pipe__n">04</span><b>decide</b><span class="pipe__what">the rules compare today with the dog’s normal</span><span class="pipe__out">normal, watch, check or urgent</span></span><span class="t-zh"><span class="pipe__n">04</span><b>判断</b><span class="pipe__what">规则把今天和狗的正常状态比较</span><span class="pipe__out">正常、留意、检查或紧急</span></span></li>
-<li class="pipe__step"><span class="t-en"><span class="pipe__n">05</span><b>show</b><span class="pipe__what">the dashboard draws the home and words the message for whoever is looking</span><span class="pipe__out">one calm screen</span></span><span class="t-zh"><span class="pipe__n">05</span><b>显示</b><span class="pipe__what">仪表盘画出家，并为正在看的人组织消息的措辞</span><span class="pipe__out">一个平静的屏幕</span></span></li>
-</ol><figcaption><span class="t-en">How one reading travels through the simulation.</span><span class="t-zh">一个读数怎样在模拟中流动。</span></figcaption></figure>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">step</span><span class="t-zh">步骤</span></th><th><span class="t-en">part</span><span class="t-zh">部分</span></th><th><span class="t-en">what happens</span><span class="t-zh">发生了什么</span></th><th><span class="t-en">result</span><span class="t-zh">结果</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">01</span><span class="t-zh">01</span></td><td><span class="t-en">read</span><span class="t-zh">读取</span></td><td><span class="t-en">the ESP32 reads every sensor once a second</span><span class="t-zh">ESP32 每秒读取一次每个传感器</span></td><td><span class="t-en">raw numbers</span><span class="t-zh">原始数字</span></td></tr>
+<tr><td><span class="t-en">02</span><span class="t-zh">02</span></td><td><span class="t-en">events</span><span class="t-zh">事件</span></td><td><span class="t-en">weight changes become drinks, meals, refills and bed visits</span><span class="t-zh">重量的变化变成喝水、吃饭、加水和上下狗窝</span></td><td><span class="t-en">what happened</span><span class="t-zh">发生了什么</span></td></tr>
+<tr><td><span class="t-en">03</span><span class="t-zh">03</span></td><td><span class="t-en">send</span><span class="t-zh">发送</span></td><td><span class="t-en">one state message a second, and one message per event, over MQTT</span><span class="t-zh">每秒一条状态消息，每个事件一条消息，通过 MQTT 发送</span></td><td><span class="t-en">JSON on a topic</span><span class="t-zh">主题上的 JSON</span></td></tr>
+<tr><td><span class="t-en">04</span><span class="t-zh">04</span></td><td><span class="t-en">decide</span><span class="t-zh">判断</span></td><td><span class="t-en">the rules compare today with the dog’s normal</span><span class="t-zh">规则把今天和狗的正常状态比较</span></td><td><span class="t-en">normal, watch, check or urgent</span><span class="t-zh">正常、留意、检查或紧急</span></td></tr>
+<tr><td><span class="t-en">05</span><span class="t-zh">05</span></td><td><span class="t-en">show</span><span class="t-zh">显示</span></td><td><span class="t-en">the dashboard draws the home and words the message for whoever is looking</span><span class="t-zh">仪表盘画出家，并为正在看的人组织消息的措辞</span></td><td><span class="t-en">one calm screen</span><span class="t-zh">一个平静的屏幕</span></td></tr>
+</tbody></table><figcaption><span class="t-en">How one reading travels through the simulation.</span><span class="t-zh">一个读数怎样在模拟中流动。</span></figcaption></figure>
 <h3><span class="t-en">The Wokwi circuit</span><span class="t-zh">Wokwi 电路</span></h3>
-<p><span class="t-en">In the real home each object has its own small ESP32 node. In the simulation one ESP32-S3 plays all of them, which keeps the code in one place while I work out the logic. ESP-NOW between separate boards is something I will test on real hardware; here the board sends straight to the dashboard over Wi-Fi.</span><span class="t-zh">在真实的家里，每个物件都有自己的一块小 ESP32 节点。在模拟里，一块 ESP32-S3 扮演所有节点，这样在我梳理逻辑时代码都在一个地方。不同板子之间的 ESP-NOW 要在真实硬件上测试；在这里，板子通过 Wi-Fi 直接发给仪表盘。</span></p>
-<p><span class="t-en">Wokwi does not have every part I need, so some sensors are played by simpler parts. What matters is that each stand-in produces the same kind of signal as the real sensor: a weight, a yes or no, or a number on a scale.</span><span class="t-zh">Wokwi 没有我需要的所有零件，所以有些传感器用更简单的零件来扮演。重要的是，每个替代品产生的信号类型和真实传感器一样：一个重量、一个是或否，或者一个刻度上的数字。</span></p>
+<p><span class="t-en">In the real home each object has its own small ESP32 node. In the simulation one ESP32-S3 plays all of them, which keeps the code in one place while I work out the logic. ESP-NOW between separate boards is something I will test on real hardware. Here the board sends straight to the dashboard over Wi-Fi.</span><span class="t-zh">在真实的家里，每个物件都有自己的一块小 ESP32 节点。在模拟里，一块 ESP32-S3 扮演所有节点，这样在我梳理逻辑时代码都在一个地方。不同板子之间的 ESP-NOW 要在真实硬件上测试。在这里，板子通过 Wi-Fi 直接发给仪表盘。</span></p>
+<p><span class="t-en">Wokwi does not have every part I need, so some sensors are played by simpler parts. What matters is that each stand-in produces the same kind of signal as the real sensor, whether that is a weight, a yes or no, or a number on a scale.</span><span class="t-zh">Wokwi 没有我需要的所有零件，所以有些传感器用更简单的零件来扮演。重要的是，每个替代品产生的信号类型和真实传感器一样，可能是一个重量、一个是或否，或者一个刻度上的数字。</span></p>
 <figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">in the real design</span><span class="t-zh">在真实设计里</span></th><th><span class="t-en">in Wokwi</span><span class="t-zh">在 Wokwi 里</span></th><th><span class="t-en">how I use it in the simulation</span><span class="t-zh">我在模拟里怎样用它</span></th></tr></thead><tbody>
 <tr><td><span class="t-en">5 kg load cell + HX711, water bowl</span><span class="t-zh">5 kg 称重传感器 + HX711，水碗</span></td><td><span class="t-en">HX711 load cell, 5 kg</span><span class="t-zh">HX711 称重传感器，5 kg</span></td><td><span class="t-en">drag the weight slider to fill or empty the bowl</span><span class="t-zh">拖动重量滑块，让碗变满或变空</span></td></tr>
 <tr><td><span class="t-en">5 kg load cell + HX711, food bowl</span><span class="t-zh">5 kg 称重传感器 + HX711，食碗</span></td><td><span class="t-en">HX711 load cell, 5 kg</span><span class="t-zh">HX711 称重传感器，5 kg</span></td><td><span class="t-en">the same, for food</span><span class="t-zh">同上，用于食物</span></td></tr>
@@ -76,21 +76,21 @@
 </tbody></table><figcaption><span class="t-en">Every sensor in the simulation and the part that stands in for it. Wokwi has no microphone part (Wokwi, n.d.b), so the buttons play the role of the sound classifier’s output.</span><span class="t-zh">模拟中的每个传感器，以及代替它的零件。Wokwi 没有麦克风零件（Wokwi, n.d.b），所以由按钮扮演声音分类器的输出。</span></figcaption></figure>
 <figure class="fig-wide"><svg aria-label="Wiring of the Wokwi prototype: an ESP32-S3 in the middle, with the three HX711 load cells, the DHT22, the door switch and the MPU6050 collar on the left, and the breathing potentiometer, light sensor, two PIR sensors and three buttons on the right, each joined to its GPIO pin" role="img" style="width:100%;height:auto;font-family:Inter,sans-serif" viewbox="0 0 720 540" xmlns="http://www.w3.org/2000/svg"><rect fill="#f1f1f1" height="460" rx="10" stroke="#bbb" width="120" x="300" y="30"></rect><text class="t-en" fill="#111" font-size="13" font-weight="600" text-anchor="middle" x="360.0" y="54">ESP32-S3</text><text class="t-zh" fill="#111" font-size="13" font-weight="600" text-anchor="middle" x="360.0" y="54">ESP32-S3</text><text class="t-en" fill="#888" font-size="11" text-anchor="middle" x="360.0" y="72">DevKitC-1</text><text class="t-zh" fill="#888" font-size="11" text-anchor="middle" x="360.0" y="72">DevKitC-1</text><text class="t-en" fill="#888" font-size="11" text-anchor="middle" x="360.0" y="460">3V3 and GND</text><text class="t-zh" fill="#888" font-size="11" text-anchor="middle" x="360.0" y="460">3V3 和 GND</text><text class="t-en" fill="#888" font-size="11" text-anchor="middle" x="360.0" y="476">to every part</text><text class="t-zh" fill="#888" font-size="11" text-anchor="middle" x="360.0" y="476">接到每个零件</text><rect fill="#fff" height="56" rx="8" stroke="#ccc" width="180" x="40" y="70"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="89">water bowl</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="89">水碗</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="52" y="105">HX711 · 5 kg</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="52" y="105">HX711 · 5 kg</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="88">DT</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="88">DT</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="84" y2="84"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="88">GPIO 4</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="88">GPIO 4</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="108">SCK</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="108">SCK</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="104" y2="104"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="108">GPIO 5</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="108">GPIO 5</text><rect fill="#fff" height="56" rx="8" stroke="#ccc" width="180" x="40" y="134"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="153">food bowl</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="153">食碗</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="52" y="169">HX711 · 5 kg</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="52" y="169">HX711 · 5 kg</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="152">DT</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="152">DT</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="148" y2="148"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="152">GPIO 6</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="152">GPIO 6</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="172">SCK</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="172">SCK</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="168" y2="168"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="172">GPIO 7</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="172">GPIO 7</text><rect fill="#fff" height="56" rx="8" stroke="#ccc" width="180" x="40" y="198"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="217">dog bed</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="217">狗窝</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="52" y="233">HX711 · 50 kg</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="52" y="233">HX711 · 50 kg</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="216">DT</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="216">DT</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="212" y2="212"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="216">GPIO 15</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="216">GPIO 15</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="236">SCK</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="236">SCK</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="232" y2="232"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="236">GPIO 16</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="236">GPIO 16</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="180" x="40" y="262"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="281">room climate</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="281">室内气候</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="52" y="297">DHT22</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="52" y="297">DHT22</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="288.0">SDA</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="288.0">SDA</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="284.0" y2="284.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="288.0">GPIO 17</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="288.0">GPIO 17</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="180" x="40" y="314"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="333">front door</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="333">前门</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="52" y="349">slide switch</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="52" y="349">拨动开关</text><text fill="#999" font-size="10.5" text-anchor="end" x="212" y="340.0">2</text><line stroke="#5b8def" stroke-width="1.6" x1="220" x2="300" y1="336.0" y2="336.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="340.0">GPIO 18</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="340.0">GPIO 18</text><rect fill="#fff" height="56" rx="8" stroke="#ccc" width="180" x="40" y="366"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="385">collar</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="52" y="385">项圈</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="52" y="401">MPU6050</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="52" y="401">MPU6050</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="384">SDA</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="384">SDA</text><line stroke="#5aa469" stroke-width="1.6" x1="220" x2="300" y1="380" y2="380"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="384">GPIO 8</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="384">GPIO 8</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="212" y="404">SCL</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="212" y="404">SCL</text><line stroke="#5aa469" stroke-width="1.6" x1="220" x2="300" y1="400" y2="400"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="start" x="306" y="404">GPIO 9</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="start" x="306" y="404">GPIO 9</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="200" x="480" y="70"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="89">breathing</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="89">呼吸</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="492" y="105">potentiometer</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="492" y="105">电位器</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="672" y="96.0">SIG</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="672" y="96.0">SIG</text><line stroke="#ee8b5f" stroke-width="1.6" x1="420" x2="480" y1="92.0" y2="92.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="end" x="414" y="96.0">GPIO 1</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="end" x="414" y="96.0">GPIO 1</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="200" x="480" y="122"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="141">day / night</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="141">白天／夜晚</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="492" y="157">photoresistor</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="492" y="157">光敏电阻</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="672" y="148.0">DO</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="672" y="148.0">DO</text><line stroke="#5b8def" stroke-width="1.6" x1="420" x2="480" y1="144.0" y2="144.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="end" x="414" y="148.0">GPIO 3</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="end" x="414" y="148.0">GPIO 3</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="200" x="480" y="174"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="193">living room</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="193">客厅</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="492" y="209">PIR sensor</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="492" y="209">PIR 传感器</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="672" y="200.0">OUT</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="672" y="200.0">OUT</text><line stroke="#5b8def" stroke-width="1.6" x1="420" x2="480" y1="196.0" y2="196.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="end" x="414" y="200.0">GPIO 12</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="end" x="414" y="200.0">GPIO 12</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="200" x="480" y="226"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="245">hallway</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="245">走廊</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="492" y="261">PIR sensor</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="492" y="261">PIR 传感器</text><text class="t-en" fill="#999" font-size="10.5" text-anchor="end" x="672" y="252.0">OUT</text><text class="t-zh" fill="#999" font-size="10.5" text-anchor="end" x="672" y="252.0">OUT</text><line stroke="#5b8def" stroke-width="1.6" x1="420" x2="480" y1="248.0" y2="248.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="end" x="414" y="252.0">GPIO 13</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="end" x="414" y="252.0">GPIO 13</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="200" x="480" y="278"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="297">bark</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="297">吠叫</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="492" y="313">push button</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="492" y="313">按钮</text><text fill="#999" font-size="10.5" text-anchor="end" x="672" y="304.0">1.l</text><line stroke="#5b8def" stroke-width="1.6" x1="420" x2="480" y1="300.0" y2="300.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="end" x="414" y="304.0">GPIO 14</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="end" x="414" y="304.0">GPIO 14</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="200" x="480" y="330"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="349">cough</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="349">咳嗽</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="492" y="365">push button</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="492" y="365">按钮</text><text fill="#999" font-size="10.5" text-anchor="end" x="672" y="356.0">1.l</text><line stroke="#5b8def" stroke-width="1.6" x1="420" x2="480" y1="352.0" y2="352.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="end" x="414" y="356.0">GPIO 21</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="end" x="414" y="356.0">GPIO 21</text><rect fill="#fff" height="44" rx="8" stroke="#ccc" width="200" x="480" y="382"></rect><text class="t-en" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="401">I noticed something</text><text class="t-zh" fill="#111" font-size="12.5" font-weight="600" text-anchor="start" x="492" y="401">我注意到了什么</text><text class="t-en" fill="#666" font-size="11" text-anchor="start" x="492" y="417">push button</text><text class="t-zh" fill="#666" font-size="11" text-anchor="start" x="492" y="417">按钮</text><text fill="#999" font-size="10.5" text-anchor="end" x="672" y="408.0">1.l</text><line stroke="#5b8def" stroke-width="1.6" x1="420" x2="480" y1="404.0" y2="404.0"></line><text class="t-en" fill="#333" font-size="10.5" text-anchor="end" x="414" y="408.0">GPIO 47</text><text class="t-zh" fill="#333" font-size="10.5" text-anchor="end" x="414" y="408.0">GPIO 47</text><line stroke="#5b8def" stroke-width="2" x1="40" x2="62" y1="520" y2="520"></line><text class="t-en" fill="#333" font-size="11.5" text-anchor="start" x="70" y="524">digital signal</text><text class="t-zh" fill="#333" font-size="11.5" text-anchor="start" x="70" y="524">数字信号</text><line stroke="#ee8b5f" stroke-width="2" x1="250" x2="272" y1="520" y2="520"></line><text class="t-en" fill="#333" font-size="11.5" text-anchor="start" x="280" y="524">analog signal (ADC1)</text><text class="t-zh" fill="#333" font-size="11.5" text-anchor="start" x="280" y="524">模拟信号（ADC1）</text><line stroke="#5aa469" stroke-width="2" x1="460" x2="482" y1="520" y2="520"></line><text class="t-en" fill="#333" font-size="11.5" text-anchor="start" x="490" y="524">I2C bus</text><text class="t-zh" fill="#333" font-size="11.5" text-anchor="start" x="490" y="524">I2C 总线</text></svg><figcaption><span class="t-en">How each part is wired to the ESP32-S3 in Wokwi. Every part also shares the board’s 3.3 V and ground.</span><span class="t-zh">在 Wokwi 里每个零件怎样接到 ESP32-S3 上。每个零件也都共用板子的 3.3 V 和地线。</span></figcaption></figure>
 <h4><span class="t-en">How I laid out the circuit</span><span class="t-zh">我是怎样布置电路的</span></h4>
-<p><span class="t-en">A Wokwi circuit is described in a file called <code>diagram.json</code>: a list of parts, each with a position, and a list of connections from one pin to another. I wrote it by hand rather than dragging wires, so that every connection is easy to read and change.</span><span class="t-zh">一个 Wokwi 电路用一个叫 <code>diagram.json</code> 的文件来描述：一份零件列表，每个零件有一个位置，以及一份从一个引脚到另一个引脚的连接列表。我是手写这个文件的，而不是拖线，这样每一条连接都容易读、容易改。</span></p>
+<p><span class="t-en">A Wokwi circuit is described in a file called <code>diagram.json</code>. It holds a list of parts, each with a position, and a list of connections from one pin to another. I wrote it by hand rather than dragging wires, so that every connection is easy to read and change.</span><span class="t-zh">一个 Wokwi 电路用一个叫 <code>diagram.json</code> 的文件来描述。里面有一份零件列表，每个零件有一个位置，还有一份从一个引脚到另一个引脚的连接列表。我是手写这个文件的，而不是拖线，这样每一条连接都容易读、容易改。</span></p>
 <ul>
-<li><span class="t-en"><b>Parts placed like the home.</b> The three load cells sit together on one side, like the bowls and the bed, and the room sensors and buttons sit along the bottom. Every part has a text label, so anyone opening the project can see which sensor is which without reading the code.</span><span class="t-zh"><b>零件按家的样子摆放。</b>三个称重传感器放在一边，就像碗和狗窝；房间传感器和按钮排在下面。每个零件都有文字标签，所以任何打开项目的人不用读代码就能看出哪个传感器是哪个。</span></li>
-<li><span class="t-en"><b>Colours that mean something.</b> Power wires are red, ground black, data blue and clock green. When a reading looks wrong, the colours make it quick to follow a wire back to its pin.</span><span class="t-zh"><b>有含义的颜色。</b>电源线是红色，地线是黑色，数据线是蓝色，时钟线是绿色。当某个读数看起来不对时，这些颜色让人能很快顺着一根线找回它的引脚。</span></li>
-<li><span class="t-en"><b>The breathing input on GPIO 1.</b> The ESP32 has two sets of analog pins, and the second set is shared with the Wi-Fi radio, so it cannot be read while Wi-Fi is on. The potentiometer therefore goes on GPIO 1, in the first set.</span><span class="t-zh"><b>呼吸输入接在 GPIO 1 上。</b>ESP32 有两组模拟引脚，第二组和 Wi-Fi 无线电共用，所以 Wi-Fi 开着时不能读取。因此电位器接在第一组里的 GPIO 1 上。</span></li>
-<li><span class="t-en"><b>The collar on GPIO 8 and 9.</b> These are the ESP32-S3’s default I2C pins, the two-wire bus the MPU6050 uses.</span><span class="t-zh"><b>项圈接在 GPIO 8 和 9 上。</b>它们是 ESP32-S3 默认的 I2C 引脚，也就是 MPU6050 使用的双线总线。</span></li>
-<li><span class="t-en"><b>Switches and buttons need no resistors.</b> The door switch and the three buttons connect a pin to ground. In the code the pin is set to <code>INPUT_PULLUP</code>, so it reads high until the switch closes and pulls it low.</span><span class="t-zh"><b>开关和按钮不需要电阻。</b>门开关和三个按钮把一个引脚接到地。在代码里引脚被设为 <code>INPUT_PULLUP</code>，所以它会一直读到高电平，直到开关闭合把它拉低。</span></li>
+<li><span class="t-en">Parts placed like the home. The three load cells sit together on one side, like the bowls and the bed, and the room sensors and buttons sit along the bottom. Every part has a text label, so anyone opening the project can see which sensor is which without reading the code.</span><span class="t-zh">零件按家的样子摆放。三个称重传感器放在一边，就像碗和狗窝，房间传感器和按钮排在下面。每个零件都有文字标签，所以任何打开项目的人不用读代码就能看出哪个传感器是哪个。</span></li>
+<li><span class="t-en">Colours that mean something. Power wires are red, ground black, data blue and clock green. When a reading looks wrong, the colours make it quick to follow a wire back to its pin.</span><span class="t-zh">有含义的颜色。电源线是红色，地线是黑色，数据线是蓝色，时钟线是绿色。当某个读数看起来不对时，这些颜色让人能很快顺着一根线找回它的引脚。</span></li>
+<li><span class="t-en">The breathing input on GPIO 1. The ESP32 has two sets of analog pins, and the second set is shared with the Wi-Fi radio, so it cannot be read while Wi-Fi is on. The potentiometer therefore goes on GPIO 1, in the first set.</span><span class="t-zh">呼吸输入接在 GPIO 1 上。ESP32 有两组模拟引脚，第二组和 Wi-Fi 无线电共用，所以 Wi-Fi 开着时不能读取。因此电位器接在第一组里的 GPIO 1 上。</span></li>
+<li><span class="t-en">The collar on GPIO 8 and 9. These are the ESP32-S3’s default I2C pins, the two-wire bus the MPU6050 uses.</span><span class="t-zh">项圈接在 GPIO 8 和 9 上。它们是 ESP32-S3 默认的 I2C 引脚，也就是 MPU6050 使用的双线总线。</span></li>
+<li><span class="t-en">Switches and buttons need no resistors. The door switch and the three buttons connect a pin to ground. In the code the pin is set to <code>INPUT_PULLUP</code>, so it reads high until the switch closes and pulls it low.</span><span class="t-zh">开关和按钮不需要电阻。门开关和三个按钮把一个引脚接到地。在代码里引脚被设为 <code>INPUT_PULLUP</code>，所以它会一直读到高电平，直到开关闭合把它拉低。</span></li>
 </ul>
 <p><span class="t-en">The load cells needed one small calculation. In Wokwi the raw reading of a 5 kg cell runs from 0 to 2100 and a 50 kg cell from 0 to 21000 (Wokwi, n.d.a). That is 0.42 counts per gram, so setting 0.42 as the scale makes the HX711 library return grams for the bowls, and 420 returns kilograms for the bed.</span><span class="t-zh">称重传感器需要一个小小的计算。在 Wokwi 里，5 kg 传感器的原始读数范围是 0 到 2100，50 kg 传感器是 0 到 21000（Wokwi, n.d.a）。也就是每克 0.42 个计数，所以把比例设为 0.42，HX711 库就会为碗返回克数，设为 420 就会为狗窝返回千克数。</span></p>
 <h3><span class="t-en">How the code works</span><span class="t-zh">代码是怎样运作的</span></h3>
 <p><span class="t-en">The sketch is one file of about 250 lines. It is organised in four parts, so each question has one place to look.</span><span class="t-zh">这个程序是一个约 250 行的文件。它分成四个部分，所以每个问题都只有一个地方可找。</span></p>
 <figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">part</span><span class="t-zh">部分</span></th><th><span class="t-en">what it does</span><span class="t-zh">做什么</span></th></tr></thead><tbody>
 <tr><td style="white-space:nowrap"><span class="t-en">settings and pins</span><span class="t-zh">设置和引脚</span></td><td><span class="t-en">the Wi-Fi network, the MQTT topics, the temperature limits, and one named constant for every pin</span><span class="t-zh">Wi-Fi 网络、MQTT 主题、温度上下限，以及给每个引脚起名的常量</span></td></tr>
-<tr><td style="white-space:nowrap"><code>setup()</code></td><td><span class="t-en">runs once: sets the scale of each load cell, wakes the collar’s motion sensor, sets each pin as an input, then joins Wi-Fi and connects to MQTT</span><span class="t-zh">运行一次：设置每个称重传感器的比例，唤醒项圈的运动传感器，把每个引脚设为输入，然后连上 Wi-Fi 和 MQTT</span></td></tr>
-<tr><td style="white-space:nowrap"><code>loop()</code></td><td><span class="t-en">runs forever: checks the buttons on every pass, and once a second reads every sensor, turns readings into events and publishes the state</span><span class="t-zh">一直运行：每一轮都检查按钮，并且每秒读取每个传感器、把读数转换成事件、发布状态</span></td></tr>
+<tr><td style="white-space:nowrap"><code>setup()</code></td><td><span class="t-en">runs once to set the scale of each load cell, wake the collar’s motion sensor, set each pin as an input, then join Wi-Fi and connect to MQTT</span><span class="t-zh">运行一次，设置每个称重传感器的比例，唤醒项圈的运动传感器，把每个引脚设为输入，然后连上 Wi-Fi 和 MQTT</span></td></tr>
+<tr><td style="white-space:nowrap"><code>loop()</code></td><td><span class="t-en">runs forever, checking the buttons on every pass, and once a second reading every sensor, turning readings into events and publishing the state</span><span class="t-zh">一直运行，每一轮都检查按钮，并且每秒读取每个传感器、把读数转换成事件、发布状态</span></td></tr>
 <tr><td style="white-space:nowrap"><span class="t-en">helper functions</span><span class="t-zh">辅助函数</span></td><td><span class="t-en"><code>trackBowl()</code> for drinks and meals, <code>readMotion()</code> for the collar, <code>pressed()</code> for buttons, <code>publishEvent()</code> for events, and two functions that reconnect if Wi-Fi or MQTT drop</span><span class="t-zh"><code>trackBowl()</code> 处理喝水和吃饭，<code>readMotion()</code> 处理项圈，<code>pressed()</code> 处理按钮，<code>publishEvent()</code> 处理事件，还有两个在 Wi-Fi 或 MQTT 断开时重新连接的函数</span></td></tr>
 </tbody></table><figcaption><span class="t-en">The four parts of the ESP32 sketch.</span><span class="t-zh">ESP32 程序的四个部分。</span></figcaption></figure>
 <p><span class="t-en">Naming every pin at the top means the rest of the code never mentions a number. When the real boards arrive with different pins, only this block changes.</span><span class="t-zh">在最上面给每个引脚起好名字，意味着其余的代码永远不会提到具体的数字。等真实的板子来了、引脚不一样了，只需要改这一块。</span></p>
@@ -105,7 +105,7 @@ const int DARK_PIN   = 3;                  // light sensor DO: HIGH when it is d
 const int PIR_LIVING = 12, PIR_HALL = 13;  // presence radars (LD2410C in the real build)
 const int BARK_BTN = 14, COUGH_BTN = 21;   // sound classifier output
 const int NOTE_BTN = 47;                   // observation button</code></pre>
-<p><span class="t-en">The main loop has a simple shape. Buttons are checked thousands of times a second, because a press lasts only a moment. Everything else runs once a second, in three steps: read, turn into events, publish.</span><span class="t-zh">主循环的结构很简单。按钮每秒被检查几千次，因为一次按压只持续一瞬间。其他所有东西每秒运行一次，分三步：读取、转换成事件、发布。</span></p>
+<p><span class="t-en">The main loop has a simple shape. Buttons are checked thousands of times a second, because a press lasts only a moment. Everything else runs once a second, in three steps, which are read, turn into events, and publish.</span><span class="t-zh">主循环的结构很简单。按钮每秒被检查几千次，因为一次按压只持续一瞬间。其他所有东西每秒运行一次，分三步，读取、转换成事件、发布。</span></p>
 <pre><code>void loop() {
   if (!mqtt.connected()) connectMQTT();
   mqtt.loop();
@@ -127,7 +127,7 @@ const int NOTE_BTN = 47;                   // observation button</code></pre>
   // 3 · publish one state message
   mqtt.publish(TOPIC_STATE, msg);
 }</code></pre>
-<p><span class="t-en">Each second the board publishes one state message with every current value, and a separate event message whenever something happens. The dashboard needs both: the state to draw the home, and the events for the list of what just happened.</span><span class="t-zh">板子每秒发布一条包含所有当前数值的状态消息，并在有事情发生时另外发一条事件消息。仪表盘两者都需要：状态用来画出家，事件用来列出刚刚发生了什么。</span></p>
+<p><span class="t-en">Each second the board publishes one state message with every current value, and a separate event message whenever something happens. The dashboard needs both. The state draws the home, and the events fill the list of what just happened.</span><span class="t-zh">板子每秒发布一条包含所有当前数值的状态消息，并在有事情发生时另外发一条事件消息。仪表盘两者都需要。状态用来画出家，事件用来列出刚刚发生了什么。</span></p>
 <pre><code>pawlife/coco-demo/state   (once a second)
 {"water_g":640, "food_g":180, "bed_kg":14.6, "in_bed":true, "temp_c":23.4,
  "water_today_ml":1010, "drinks":6, "drinking_now_ml":0, "moving":false,
@@ -136,13 +136,13 @@ const int NOTE_BTN = 47;                   // observation button</code></pre>
 pawlife/coco-demo/event   (whenever something happens)
 {"type":"drink", "value":108.0, "unit":"ml", "ms":53120}</code></pre>
 <h4><span class="t-en">Turning readings into events</span><span class="t-zh">把读数转换成事件</span></h4>
-<p><span class="t-en">Raw weight is not useful to an owner. The code turns it into events: a drink, a meal, a refill, the dog getting into or out of bed. Playing with the simulation showed that my first rules did not match how the sliders, or a real dog, behave, so three of them changed.</span><span class="t-zh">原始的重量对主人来说没什么用。代码把它转换成事件：一次喝水、一顿饭、一次加水、狗上窝或下窝。玩了一阵模拟之后我发现，我最初的规则和滑块的行为、以及真实的狗的行为都不匹配，所以其中三条改了。</span></p>
+<p><span class="t-en">Raw weight is not useful to an owner. The code turns it into events, such as a drink, a meal, a refill, or the dog getting into or out of bed. Playing with the simulation showed that my first rules did not match how the sliders, or a real dog, behave, so three of them changed.</span><span class="t-zh">原始的重量对主人来说没什么用。代码把它转换成事件，比如一次喝水、一顿饭、一次加水、狗上窝或下窝。玩了一阵模拟之后我发现，我最初的规则和滑块的行为、以及真实的狗的行为都不匹配，所以其中三条改了。</span></p>
 <figure class="ccfig"><table class="spec"><thead><tr><th></th><th><span class="t-en">first version</span><span class="t-zh">第一版</span></th><th><span class="t-en">what went wrong</span><span class="t-zh">出了什么问题</span></th><th><span class="t-en">now</span><span class="t-zh">现在</span></th></tr></thead><tbody>
 <tr><td style="white-space:nowrap"><span class="t-en">drinking and eating</span><span class="t-zh">喝水和吃饭</span></td><td><span class="t-en">a drop of 5 g or more within one second counted as a drink</span><span class="t-zh">一秒内下降 5 g 或以上算作一次喝水</span></td><td><span class="t-en">when I filled the bowl and lowered it slowly, most of the small steps were missed, just as a dog lapping slowly would be</span><span class="t-zh">当我把碗加满再慢慢降低时，大部分小的下降都被漏掉了，就像一只慢慢舔水的狗会被漏掉一样</span></td><td><span class="t-en">every step down is added to the total, and the drink ends after three seconds without change, so one drink is reported as one event with its full amount</span><span class="t-zh">每一次下降都累加到总量里，三秒没有变化后这次喝水才结束，所以一次喝水会作为一个事件、带着完整的量被报告出来</span></td></tr>
 <tr><td style="white-space:nowrap"><span class="t-en">collar</span><span class="t-zh">项圈</span></td><td><span class="t-en">moving meant the reading was far from 1 g, the pull of gravity at rest</span><span class="t-zh">读数远离 1 g（静止时的重力）就算在动</span></td><td><span class="t-en">once the sliders had moved it was almost impossible to put them back exactly, so the dog never looked still</span><span class="t-zh">滑块一旦被移动过，几乎不可能把它们放回原位，所以狗看起来永远不静止</span></td><td><span class="t-en">moving means the reading changed since the last one, and the dog counts as still three seconds after it stops changing, whatever angle the collar ends at</span><span class="t-zh">读数和上一次相比有变化就算在动，停止变化三秒后就算静止，不管项圈最后停在什么角度</span></td></tr>
 <tr><td style="white-space:nowrap"><span class="t-en">temperature</span><span class="t-zh">温度</span></td><td><span class="t-en">temperature only raised the normal amount of water on warm days</span><span class="t-zh">温度只在暖和的日子里提高正常的饮水量</span></td><td><span class="t-en">a dangerously hot or cold room gave no warning at all</span><span class="t-zh">一个热得危险或冷得危险的房间完全不会触发警告</span></td><td><span class="t-en">too cold below 10 °C, too hot above 27 °C, and too hot with an empty water bowl is urgent</span><span class="t-zh">低于 10 °C 算太冷，高于 27 °C 算太热，太热且水碗空着就是紧急</span></td></tr>
 </tbody></table><figcaption><span class="t-en">Three rules that changed after testing them in the simulation.</span><span class="t-zh">在模拟中测试后修改的三条规则。</span></figcaption></figure>
-<p><span class="t-en"><b>The bowls.</b> <code>trackBowl()</code> remembers what the bowl weighed after the last counted change. Each second it decides which of four things happened: a sudden big drop (the bowl was lifted or spilled, so nothing is counted), a smaller drop (drunk or eaten), a rise (a refill), or nothing. A drink stays open while the weight keeps falling and closes after three still seconds. The same function serves both bowls, with a smaller step for food.</span><span class="t-zh"><b>碗。</b><code>trackBowl()</code> 记住碗在上一次被计入的变化之后有多重。每秒它判断发生了四种情况中的哪一种：一次突然的大幅下降（碗被拿起或打翻了，什么都不计入）、一次较小的下降（被喝掉或吃掉了）、一次上升（加水了），或者什么都没发生。只要重量还在下降，一次喝水就一直算在进行中，静止三秒后结束。同一个函数服务两个碗，食物的步长更小。</span></p>
+<p><span class="t-en">The bowls. <code>trackBowl()</code> remembers what the bowl weighed after the last counted change. Each second it decides which of four things happened. A sudden big drop means the bowl was lifted or spilled, so nothing is counted. A smaller drop means water was drunk or food eaten. A rise means a refill. Otherwise nothing happened. A drink stays open while the weight keeps falling and closes after three still seconds. The same function serves both bowls, with a smaller step for food.</span><span class="t-zh">碗。<code>trackBowl()</code> 记住碗在上一次被计入的变化之后有多重。每秒它判断发生了四种情况中的哪一种。突然的大幅下降说明碗被拿起或打翻了，什么都不计入。较小的下降说明被喝掉或吃掉了。上升说明加水了。否则就是什么都没发生。只要重量还在下降，一次喝水就一直算在进行中，静止三秒后结束。同一个函数服务两个碗，食物的步长更小。</span></p>
 <pre><code>void trackBowl(Bowl &amp;b, float w, float minStep, float refillStep, float &amp;today, int &amp;count,
                const char* doneType, const char* refillType, const char* liftType, const char* unit) {
   if (w - b.prev &lt;= -400) {                               // sudden big drop: bowl lifted or spilled
@@ -163,14 +163,14 @@ pawlife/coco-demo/event   (whenever something happens)
   }
   b.prev = w;
 }</code></pre>
-<p><span class="t-en"><b>The collar.</b> Instead of asking how far the reading is from rest, <code>readMotion()</code> asks how much it changed since the last second. A dog lying still gives the same reading every time, whatever angle its collar ends up at, so the change drops to zero. A short hold of three seconds stops the dog flickering between moving and still.</span><span class="t-zh"><b>项圈。</b><code>readMotion()</code> 不再问读数离静止有多远，而是问它比上一秒变化了多少。一只静静躺着的狗每次给出的读数都一样，不管它的项圈最后停在什么角度，所以变化量会降到零。三秒的短暂保持，避免狗在动和静之间来回闪烁。</span></p>
+<p><span class="t-en">The collar. Instead of asking how far the reading is from rest, <code>readMotion()</code> asks how much it changed since the last second. A dog lying still gives the same reading every time, whatever angle its collar ends up at, so the change drops to zero. A short hold of three seconds stops the dog flickering between moving and still.</span><span class="t-zh">项圈。<code>readMotion()</code> 不再问读数离静止有多远，而是问它比上一秒变化了多少。一只静静躺着的狗每次给出的读数都一样，不管它的项圈最后停在什么角度，所以变化量会降到零。三秒的短暂保持，避免狗在动和静之间来回闪烁。</span></p>
 <pre><code>// how much the collar's reading changed since the last one, in g
 float change = sqrt(sq(x - lastAx) + sq(y - lastAy) + sq(z - lastAz));
 
 // moving while it keeps changing, and for three readings after, then still
 if (motion &gt; 0.05) movingHold = 3; else if (movingHold &gt; 0) movingHold--;
 bool moving = movingHold &gt; 0;</code></pre>
-<p><span class="t-en"><b>The temperature.</b> The temperature limits come from vet guidance. Dogs are generally comfortable resting between about 7 and 27 °C (Chewy, n.d.), and they can begin to struggle when a room climbs towards 30 °C (American Kennel Club, n.d.). I set the cold limit a little higher, at 10 °C, because older dogs have a slower metabolism and feel the cold more (Hepper, n.d.). The code sends one event when the room crosses a limit and one when it is back to normal, rather than repeating the alarm every second. Heat with an empty water bowl is the one case where I break my own rule of calm alerts: a dog in a hot room with no water cannot wait for the owner to check the app later.</span><span class="t-zh"><b>温度。</b>温度上下限来自兽医的建议。狗一般在约 7 到 27 °C 之间休息时感觉舒适（Chewy, n.d.），当房间温度升到接近 30 °C 时可能开始难受（American Kennel Club, n.d.）。我把低温限制设得稍高一点，在 10 °C，因为老年狗新陈代谢更慢，更怕冷（Hepper, n.d.）。代码在房间越过上下限时发送一个事件，恢复正常时再发一个，而不是每秒重复报警。高温加上水碗空着，是我唯一打破自己 “提醒要平静” 这条原则的情况：一只待在热房间里又没水喝的狗，等不起主人晚些时候再看应用。</span></p>
+<p><span class="t-en">The temperature. The temperature limits come from vet guidance. Dogs are generally comfortable resting between about 7 and 27 °C (Chewy, n.d.), and they can begin to struggle when a room climbs towards 30 °C (American Kennel Club, n.d.). I set the cold limit a little higher, at 10 °C, because older dogs have a slower metabolism and feel the cold more (Hepper, n.d.). The code sends one event when the room crosses a limit and one when it is back to normal, rather than repeating the alarm every second. Heat with an empty water bowl is the one case where I break my own rule of calm alerts. A dog in a hot room with no water cannot wait for the owner to check the app later.</span><span class="t-zh">温度。温度上下限来自兽医的建议。狗一般在约 7 到 27 °C 之间休息时感觉舒适（Chewy, n.d.），当房间温度升到接近 30 °C 时可能开始难受（American Kennel Club, n.d.）。我把低温限制设得稍高一点，在 10 °C，因为老年狗新陈代谢更慢，更怕冷（Hepper, n.d.）。代码在房间越过上下限时发送一个事件，恢复正常时再发一个，而不是每秒重复报警。高温加上水碗空着，是我唯一打破自己 “提醒要平静” 这条原则的情况。一只待在热房间里又没水喝的狗，等不起主人晚些时候再看应用。</span></p>
 <pre><code>const char* now = tempC &lt; TOO_COLD_C ? "too_cold" : tempC &gt; TOO_HOT_C ? "too_hot" : "ok";
 if (strcmp(now, tempState) != 0) publishEvent(strcmp(now, "ok") == 0 ? "temp_ok" : now, tempC, "C");
 tempState = now;
@@ -182,27 +182,27 @@ if (hnw &amp;&amp; !hotNoWater) publishEvent("hot_no_water", tempC, "C");</code>
 <figure class="fig-wide"><img alt="The PawLife Senior dashboard: a floor plan with the dog in its bed and a breathing rate above it, water and food bowls, a yellow watch label saying drinking is above normal, a list of recent events, twelve daily number tiles and a chart of water drunk today against a dashed normal line" height="1100" loading="lazy" src="../assets/posts/fp1/p5-dashboard.webp" width="1400"/><figcaption><span class="t-en">The dashboard with sample data. The tooltip shows the water bowl’s live reading and the real hardware it stands for.</span><span class="t-zh">带有示例数据的仪表盘。提示框显示了水碗的实时读数，以及它代表的真实硬件。</span></figcaption></figure>
 <p><span class="t-en">The dashboard has five parts, each answering one question.</span><span class="t-zh">仪表盘有五个部分，每个部分回答一个问题。</span></p>
 <ul>
-<li><span class="t-en"><b>The home.</b> Where is the dog, and what is happening? The floor plan follows my room layout. The bowls fill and empty, the dog moves to the room where it was last seen, a ring around it pulses at its breathing rate while it sleeps, and the room darkens at night. Hovering over any sensor shows its reading and the real part it stands for.</span><span class="t-zh"><b>家。</b>狗在哪里，正在发生什么？平面图沿用了我的房间布局。碗会变满和变空，狗会移到最后一次被看到的房间，它睡觉时周围有一个圆环按它的呼吸频率脉动，晚上房间会变暗。把鼠标悬停在任何传感器上，都会显示它的读数和它代表的真实零件。</span></li>
-<li><span class="t-en"><b>Today.</b> Is anything wrong? One label, normal, watch, check or urgent, with a short sentence and the reasons behind it.</span><span class="t-zh"><b>今天。</b>有什么不对吗？一个标签：正常、留意、检查或紧急，配一句简短的话和背后的原因。</span></li>
-<li><span class="t-en"><b>What just happened.</b> The last few events, such as “drank 60 ml” or “front door opened”.</span><span class="t-zh"><b>刚刚发生了什么。</b>最近的几个事件，比如 “喝了 60 ml” 或 “前门打开了”。</span></li>
-<li><span class="t-en"><b>Daily numbers.</b> Twelve tiles, one for each signal, with the normal value underneath.</span><span class="t-zh"><b>每日数字。</b>十二个小方块，每个信号一个，下面写着正常值。</span></li>
-<li><span class="t-en"><b>The chart.</b> Clicking any tile charts that signal over time, with its normal drawn as a dashed line, so a drift is visible at a glance.</span><span class="t-zh"><b>图表。</b>点击任何一个小方块，就会画出那个信号随时间的变化，正常值画成一条虚线，所以偏移一眼就能看出来。</span></li>
+<li><span class="t-en">The home. Where is the dog, and what is happening? The floor plan follows my room layout. The bowls fill and empty, the dog moves to the room where it was last seen, a ring around it pulses at its breathing rate while it sleeps, and the room darkens at night. Hovering over any sensor shows its reading and the real part it stands for.</span><span class="t-zh">家。狗在哪里，正在发生什么？平面图沿用了我的房间布局。碗会变满和变空，狗会移到最后一次被看到的房间，它睡觉时周围有一个圆环按它的呼吸频率脉动，晚上房间会变暗。把鼠标悬停在任何传感器上，都会显示它的读数和它代表的真实零件。</span></li>
+<li><span class="t-en">Today. Is anything wrong? One label, which is normal, watch, check or urgent, with a short sentence and the reasons behind it.</span><span class="t-zh">今天。有什么不对吗？一个标签，正常、留意、检查或紧急，配一句简短的话和背后的原因。</span></li>
+<li><span class="t-en">What just happened. The last few events, such as “drank 60 ml” or “front door opened”.</span><span class="t-zh">刚刚发生了什么。最近的几个事件，比如 “喝了 60 ml” 或 “前门打开了”。</span></li>
+<li><span class="t-en">Daily numbers. Twelve tiles, one for each signal, with the normal value underneath.</span><span class="t-zh">每日数字。十二个小方块，每个信号一个，下面写着正常值。</span></li>
+<li><span class="t-en">The chart. Clicking any tile charts that signal over time, with its normal drawn as a dashed line, so a drift is visible at a glance.</span><span class="t-zh">图表。点击任何一个小方块，就会画出那个信号随时间的变化，正常值画成一条虚线，所以偏移一眼就能看出来。</span></li>
 </ul>
-<p><span class="t-en">Like the ESP32 code, the dashboard is built from small functions, one for each part of the screen. Every frame, <code>draw()</code> calls them in turn: the home, today’s message, the events, the tiles and the chart. Anything clickable records its position as it is drawn, so a click can be matched to the tile or button under the mouse.</span><span class="t-zh">和 ESP32 代码一样，仪表盘也由一个个小函数组成，屏幕的每个部分一个。每一帧，<code>draw()</code> 依次调用它们：家、今天的消息、事件、小方块和图表。任何可以点击的东西在画出来时都会记录自己的位置，这样一次点击就能对应到鼠标下面的方块或按钮。</span></p>
+<p><span class="t-en">Like the ESP32 code, the dashboard is built from small functions, one for each part of the screen. Every frame, <code>draw()</code> calls them in turn, drawing the home, today’s message, the events, the tiles and the chart. Anything clickable records its position as it is drawn, so a click can be matched to the tile or button under the mouse.</span><span class="t-zh">和 ESP32 代码一样，仪表盘也由一个个小函数组成，屏幕的每个部分一个。每一帧，<code>draw()</code> 依次调用它们，画出家、今天的消息、事件、小方块和图表。任何可以点击的东西在画出来时都会记录自己的位置，这样一次点击就能对应到鼠标下面的方块或按钮。</span></p>
 <h4><span class="t-en">One message, four readers</span><span class="t-zh">一条消息，四位读者</span></h4>
 <p><span class="t-en">My <a href="target-audience.html">target audience</a> research found that a household is not one user. The main carer needs the detail, a teenager wants to be treated as responsible, a child should never be frightened, and a grandparent needs large text. So the dashboard has a switch at the top for who is looking, and the same situation is worded four ways.</span><span class="t-zh">我的<a href="target-audience.html">目标受众</a>研究发现，一个家庭不是一个用户。主要照顾者需要细节，青少年希望被当作负责任的人，孩子永远不应该被吓到，祖父母需要大字。所以仪表盘顶部有一个开关，选择是谁在看，同一个情况会用四种方式来表述。</span></p>
 <figure class="fig-wide"><img alt="Four versions of the same alert about a hot room and an empty water bowl: the main carer and grandparent see an urgent message, the teenager sees the alert plus a job to fill the water bowl, and the child sees a friendly request to ask a grown-up for fresh water" height="638" loading="lazy" src="../assets/posts/fp1/p5-viewer-roles.webp" width="1400"/><figcaption><span class="t-en">The same moment, a hot room with an empty water bowl, as the main carer, a teenager, a child and a grandparent see it.</span><span class="t-zh">同一个时刻，房间很热而水碗是空的，在主要照顾者、青少年、孩子和祖父母眼中的样子。</span></figcaption></figure>
 <figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">who is looking</span><span class="t-zh">谁在看</span></th><th><span class="t-en">what they see</span><span class="t-zh">他们看到什么</span></th><th><span class="t-en">from my audience research</span><span class="t-zh">来自我的受众研究</span></th></tr></thead><tbody>
-<tr><td style="white-space:nowrap"><span class="t-en">main carer</span><span class="t-zh">主要照顾者</span></td><td><span class="t-en">everything: the level, the reasons and the context</span><span class="t-zh">全部：级别、原因和语境</span></td><td><span class="t-en">the person who decides whether to call the vet</span><span class="t-zh">决定要不要联系兽医的人</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">teenager</span><span class="t-zh">青少年</span></td><td><span class="t-en">safety alerts in full, and their own jobs, such as filling the water bowl; a health change only says that their parents have been told</span><span class="t-zh">完整的安全提醒，以及他们自己的任务，比如给水碗加水；健康变化只会说已经告诉了他们的父母</span></td><td><span class="t-en">treated as responsible, but adults hear bad news first</span><span class="t-zh">被当作负责任的人对待，但坏消息先让大人知道</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">child</span><span class="t-zh">孩子</span></td><td><span class="t-en">only positive feedback about care, and gentle requests; coughs, fast breathing and night movement never appear</span><span class="t-zh">只有关于照顾的积极反馈和温和的请求；咳嗽、呼吸急促和夜里的动静永远不会出现</span></td><td><span class="t-en">care, not blame, and nothing frightening</span><span class="t-zh">是照顾，不是责备，没有任何吓人的东西</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">main carer</span><span class="t-zh">主要照顾者</span></td><td><span class="t-en">everything, including the level, the reasons and the context</span><span class="t-zh">全部，包括级别、原因和语境</span></td><td><span class="t-en">the person who decides whether to call the vet</span><span class="t-zh">决定要不要联系兽医的人</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">teenager</span><span class="t-zh">青少年</span></td><td><span class="t-en">safety alerts in full and their own jobs, such as filling the water bowl, while a health change only says that their parents have been told</span><span class="t-zh">完整的安全提醒，以及他们自己的任务，比如给水碗加水，健康变化只会说已经告诉了他们的父母</span></td><td><span class="t-en">treated as responsible, but adults hear bad news first</span><span class="t-zh">被当作负责任的人对待，但坏消息先让大人知道</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">child</span><span class="t-zh">孩子</span></td><td><span class="t-en">only positive feedback about care and gentle requests, and coughs, fast breathing and night movement never appear</span><span class="t-zh">只有关于照顾的积极反馈和温和的请求，咳嗽、呼吸急促和夜里的动静永远不会出现</span></td><td><span class="t-en">care, not blame, and nothing frightening</span><span class="t-zh">是照顾，不是责备，没有任何吓人的东西</span></td></tr>
 <tr><td style="white-space:nowrap"><span class="t-en">grandparent</span><span class="t-zh">祖父母</span></td><td><span class="t-en">one plain sentence in large text, and a reminder of the button by the door</span><span class="t-zh">大字显示的一句平实的话，以及提醒门边那个按钮</span></td><td><span class="t-en">large text, few screens, an easy way to add what they notice</span><span class="t-zh">大字、很少的界面、一个添加观察记录的简单方式</span></td></tr>
 </tbody></table><figcaption><span class="t-en">How each family member’s view follows the design principles from my audience research.</span><span class="t-zh">每位家庭成员的界面怎样遵循我受众研究得出的设计原则。</span></figcaption></figure>
-<p><span class="t-en">In the code this is one function, <code>messageFor()</code>, which takes the decision and rewrites it for the person chosen at the top. The decision itself never changes; only its wording does. Building this made the principles concrete in a way the personas did not. The most difficult case was the teenager and a hot room. Heat is a safety problem, so it should reach them, but the health signals that came with it should not. In the end the teenager gets the alert and a job, and the details stay with the adults.</span><span class="t-zh">在代码里，这是一个函数 <code>messageFor()</code>，它拿到判断结果，再为顶部选中的那个人改写措辞。判断本身从不改变，变的只是措辞。把它做出来，让这些原则以一种人物画像做不到的方式变得具体。最难处理的情况是青少年和热房间。高温是安全问题，所以应该让他们知道，但随之而来的健康信号不应该。最后，青少年收到提醒和一项任务，细节留给大人。</span></p>
+<p><span class="t-en">In the code this is one function, <code>messageFor()</code>, which takes the decision and rewrites it for the person chosen at the top. The decision itself never changes. Only its wording does. Building this made the principles concrete in a way the personas did not. The most difficult case was the teenager and a hot room. Heat is a safety problem, so it should reach them, but the health signals that came with it should not. In the end the teenager gets the alert and a job, and the details stay with the adults.</span><span class="t-zh">在代码里，这是一个函数 <code>messageFor()</code>，它拿到判断结果，再为顶部选中的那个人改写措辞。判断本身从不改变，变的只是措辞。把它做出来，让这些原则以一种人物画像做不到的方式变得具体。最难处理的情况是青少年和热房间。高温是安全问题，所以应该让他们知道，但随之而来的健康信号不应该。最后，青少年收到提醒和一项任务，细节留给大人。</span></p>
 <h3><span class="t-en">Where the prototype stands</span><span class="t-zh">原型目前的状态</span></h3>
 <figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">part</span><span class="t-zh">部分</span></th><th><span class="t-en">status</span><span class="t-zh">状态</span></th></tr></thead><tbody>
-<tr><td style="white-space:nowrap"><span class="t-en">Wokwi simulation</span><span class="t-zh">Wokwi 模拟</span></td><td><span class="t-en">working: eleven sensors, events, temperature alerts</span><span class="t-zh">能用：十一个传感器、事件、温度提醒</span></td></tr>
-<tr><td style="white-space:nowrap"><span class="t-en">p5.js dashboard</span><span class="t-zh">p5.js 仪表盘</span></td><td><span class="t-en">working: live floor plan, four viewers, tiles and charts</span><span class="t-zh">能用：实时平面图、四位查看者、小方块和图表</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">Wokwi simulation</span><span class="t-zh">Wokwi 模拟</span></td><td><span class="t-en">working, with eleven sensors, events and temperature alerts</span><span class="t-zh">能用，有十一个传感器、事件和温度提醒</span></td></tr>
+<tr><td style="white-space:nowrap"><span class="t-en">p5.js dashboard</span><span class="t-zh">p5.js 仪表盘</span></td><td><span class="t-en">working, with a live floor plan, four viewers, tiles and charts</span><span class="t-zh">能用，有实时平面图、四位查看者、小方块和图表</span></td></tr>
 <tr><td style="white-space:nowrap"><span class="t-en">rules</span><span class="t-zh">规则</span></td><td><span class="t-en">running in the dashboard for now, as a stand-in for the hub ESP32</span><span class="t-zh">暂时在仪表盘里运行，代替中枢 ESP32</span></td></tr>
 <tr><td style="white-space:nowrap"><span class="t-en">real hardware</span><span class="t-zh">真实硬件</span></td><td><span class="t-en">not built yet</span><span class="t-zh">还没做</span></td></tr>
 </tbody></table><figcaption><span class="t-en">The state of each part at the end of this round.</span><span class="t-zh">这一轮结束时每个部分的状态。</span></figcaption></figure>
@@ -210,10 +210,1142 @@ if (hnw &amp;&amp; !hotNoWater) publishEvent("hot_no_water", tempC, "C");</code>
 <p><span class="t-en">The Wokwi project is at <a href="https://wokwi.com/projects/482346677514919937" rel="noopener" target="_blank">wokwi.com/projects/482346677514919937</a> and the dashboard at <a href="https://editor.p5js.org/QingzhouC/sketches/U6oEk4mbg" rel="noopener" target="_blank">editor.p5js.org/QingzhouC/sketches/U6oEk4mbg</a>. Running both at the same time shows the dashboard update as the sliders move.</span><span class="t-zh">Wokwi 项目在 <a href="https://wokwi.com/projects/482346677514919937" rel="noopener" target="_blank">wokwi.com/projects/482346677514919937</a>，仪表盘在 <a href="https://editor.p5js.org/QingzhouC/sketches/U6oEk4mbg" rel="noopener" target="_blank">editor.p5js.org/QingzhouC/sketches/U6oEk4mbg</a>。两者同时运行时，就能看到仪表盘随着滑块的移动而更新。</span></p>
 <h3><span class="t-en">Next steps</span><span class="t-zh">下一步</span></h3>
 <ul>
-<li><span class="t-en"><b>Move the rules onto a hub ESP32.</b> The decisions now live in the dashboard. They belong on the hub, so the app only displays them.</span><span class="t-zh"><b>把规则搬到中枢 ESP32 上。</b>现在判断放在仪表盘里。它们应该在中枢上，应用只负责显示。</span></li>
-<li><span class="t-en"><b>Build the first real sensor.</b> The water bowl, checked against a kitchen scale and a measuring jug, using the same <code>trackBowl()</code> logic.</span><span class="t-zh"><b>做第一个真实的传感器。</b>水碗，用厨房秤和量杯校验，使用同样的 <code>trackBowl()</code> 逻辑。</span></li>
-<li><span class="t-en"><b>Test the wording with my family.</b> Show each person their own view of the same moments, and ask which messages they would want and which would worry them.</span><span class="t-zh"><b>和家人一起测试措辞。</b>给每个人看他们自己界面中的同样几个时刻，问他们想要哪些消息、哪些会让他们担心。</span></li>
+<li><span class="t-en">Move the rules onto a hub ESP32. The decisions now live in the dashboard. They belong on the hub, so the app only displays them.</span><span class="t-zh">把规则搬到中枢 ESP32 上。现在判断放在仪表盘里。它们应该在中枢上，应用只负责显示。</span></li>
+<li><span class="t-en">Build the first real sensor. The water bowl, checked against a kitchen scale and a measuring jug, using the same <code>trackBowl()</code> logic.</span><span class="t-zh">做第一个真实的传感器。水碗，用厨房秤和量杯校验，使用同样的 <code>trackBowl()</code> 逻辑。</span></li>
+<li><span class="t-en">Test the wording with my family. Show each person their own view of the same moments, and ask which messages they would want and which would worry them.</span><span class="t-zh">和家人一起测试措辞。给每个人看他们自己界面中的同样几个时刻，问他们想要哪些消息、哪些会让他们担心。</span></li>
 </ul>
+<h3><span class="t-en">Run it yourself</span><span class="t-zh">自己运行一下</span></h3>
+<p><span class="t-en">Everything in this prototype runs in a web browser, so you can try it without any hardware. First open the Wokwi project and press the green play button, which starts the eleven simulated sensors. Then open the dashboard in another tab. It connects to the same public test server and shows the data as it arrives. Move the sliders or press the buttons in Wokwi and watch the dashboard react. If the dashboard says it is waiting for data, check that the Wokwi simulation is still running.</span><span class="t-zh">这个原型的所有部分都在浏览器里运行，所以不需要任何硬件就能试。先打开 Wokwi 项目，按绿色的播放按钮，启动十一个模拟传感器。然后在另一个标签页打开仪表盘。它会连到同一个公共测试服务器，数据一到就显示出来。在 Wokwi 里拖动滑块或按按钮，就能看到仪表盘的反应。如果仪表盘显示在等待数据，就检查一下 Wokwi 的模拟是否还在运行。</span></p>
+<ul>
+<li><span class="t-en"><a href="https://wokwi.com/projects/482346677514919937" target="_blank" rel="noopener">Open the simulated sensors in Wokwi</a></span><span class="t-zh"><a href="https://wokwi.com/projects/482346677514919937" target="_blank" rel="noopener">在 Wokwi 里打开模拟传感器</a></span></li>
+<li><span class="t-en"><a href="../code/pawlife/p2-dashboard/index.html" target="_blank">Open the live dashboard on this site</a></span><span class="t-zh"><a href="../code/pawlife/p2-dashboard/index.html" target="_blank">在本网站打开实时仪表盘</a></span></li>
+<li><span class="t-en"><a href="https://editor.p5js.org/QingzhouC/sketches/U6oEk4mbg" target="_blank" rel="noopener">Open the dashboard in the p5.js editor</a>, where you can also change the code</span><span class="t-zh"><a href="https://editor.p5js.org/QingzhouC/sketches/U6oEk4mbg" target="_blank" rel="noopener">在 p5.js 编辑器里打开仪表盘</a>，也可以在那里修改代码</span></li>
+<li><span class="t-en"><a href="../code/pawlife/pawlife-code.zip" download>Download all the code for prototypes 1, 2 and 4 as one zip file</a></span><span class="t-zh"><a href="../code/pawlife/pawlife-code.zip" download>把原型 1、2 和 4 的全部代码打包下载</a></span></li>
+</ul>
+<h4><span class="t-en">The full code</span><span class="t-zh">完整代码</span></h4>
+<p><span class="t-en">Click a file name to see the code on this page.</span><span class="t-zh">点击文件名就能在这个页面上看到代码。</span></p>
+<details><summary><span class="t-en">The ESP32 code in Wokwi, sketch.ino (255 lines)</span><span class="t-zh">Wokwi 里的 ESP32 代码 sketch.ino（255 行）</span></summary><p><span class="t-en"><a href="../code/pawlife/p2-wokwi/sketch.ino" download>Download sketch.ino</a></span><span class="t-zh"><a href="../code/pawlife/p2-wokwi/sketch.ino" download>下载 sketch.ino</a></span></p><pre><code>// PawLife Senior · prototype 1, extended (Wokwi simulation)
+// One ESP32-S3 stands in for all the nodes in the home. Readings and events go out over MQTT
+// to the Raspberry Pi hub and the p5.js dashboard.
+//
+// Play with it while it runs:
+//   load cells (water / food / bed)  set a full bowl, then lower it slowly: each step counts as drinking / eating;
+//                                    raising it again is a refill. Bed above 5 kg = dog in bed
+//   DHT22                            room temperature: below 10 °C too cold, above 27 °C too hot
+//   slide switch                     front door open / closed
+//   PIR living room / hallway        click to trigger movement
+//   MPU6050 (collar)                 drag a slider = the dog is moving; let go and it settles after ~3 s
+//   potentiometer (breathing)        breaths per minute while the dog is in bed
+//   photoresistor                    turn the light down = night
+//   buttons                          bark, cough, &quot;I noticed something&quot;
+
+#include &lt;WiFi.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;PubSubClient.h&gt;
+#include &quot;HX711.h&quot;
+#include &quot;DHT.h&quot;
+
+// ---------- settings ----------
+const char* WIFI_SSID   = &quot;Wokwi-GUEST&quot;;
+const char* MQTT_HOST   = &quot;broker.hivemq.com&quot;;   // public test broker: simulated data only
+const int   MQTT_PORT   = 1883;
+const char* TOPIC_STATE = &quot;pawlife/coco-demo/state&quot;;
+const char* TOPIC_EVENT = &quot;pawlife/coco-demo/event&quot;;
+const int   MINUTES_PER_TICK = 1;                // demo clock: one reading = one minute
+
+// ---------- pins ----------
+const int WATER_DT = 4,  WATER_SCK = 5;    // 5 kg load cell, water bowl
+const int FOOD_DT  = 6,  FOOD_SCK  = 7;    // 5 kg load cell, food bowl
+const int BED_DT   = 15, BED_SCK   = 16;   // 50 kg load cells, bed
+const int DHT_PIN  = 17;                   // room climate (SHT40 in the real build)
+const int DOOR_PIN = 18;                   // reed switch, front door
+const int SDA_PIN  = 8,  SCL_PIN   = 9;    // MPU6050 on the collar (real build: Bluetooth)
+const int BREATH_PIN = 1;                  // breathing radar, simulated by a potentiometer
+const int DARK_PIN   = 3;                  // light sensor DO: HIGH when it is dark
+const int PIR_LIVING = 12, PIR_HALL = 13;  // presence radars (LD2410C in the real build)
+const int BARK_BTN = 14, COUGH_BTN = 21;   // sound classifier output (microphone in the real build)
+const int NOTE_BTN = 47;                   // observation button for a family member
+
+const float COUNTS_PER_GRAM = 0.42;        // Wokwi HX711: 5 kg -&gt; 0..2100
+const float COUNTS_PER_KG   = 420.0;       // Wokwi HX711: 50 kg -&gt; 0..21000
+const uint8_t MPU = 0x68;
+const float TOO_COLD_C = 10.0;             // senior dogs feel the cold more; rest is comfortable from about 7 °C
+const float TOO_HOT_C  = 27.0;             // about the top of the comfortable resting range
+const float EMPTY_BOWL_G = 50.0;           // below this the water bowl counts as empty
+
+HX711 water, food, bed;
+DHT dht(DHT_PIN, DHT22);
+WiFiClient net;
+PubSubClient mqtt(net);
+
+// ---------- state ----------
+float waterG = 0, foodG = 0, bedKg = 0, tempC = 0, hum = 0;
+float waterTodayMl = 0, foodTodayG = 0, dogWeightKg = 0;
+bool inBed = false, doorOpen = false, dark = false, breathHigh = false;
+int drinks = 0, meals = 0, bedExits = 0, sleepMin = 0, doorOpens = 0;
+int activityMin = 0, nightMoves = 0, barks = 0, coughs = 0, notes = 0, breathBpm = 0;
+bool pirL = false, pirH = false, barkPrev = false, coughPrev = false, notePrev = false;
+const char* lastRoom = &quot;none&quot;;
+float motion = 0;
+int movingHold = 0;
+bool tempValid = false;
+const char* tempState = &quot;ok&quot;;             // &quot;ok&quot;, &quot;too_cold&quot;, &quot;too_hot&quot;
+bool hotNoWater = false;
+
+// a bowl: what it weighed after the last counted change, and the drink / meal in progress
+struct Bowl { float ref; float session; int quiet; float prev; };
+Bowl waterBowl = {0, 0, 0, 0}, foodBowl = {0, 0, 0, 0};
+unsigned long lastTick = 0;
+bool first = true;
+
+void publishEvent(const char* type, float value, const char* unit) {
+  char msg[160];
+  snprintf(msg, sizeof(msg), &quot;{\&quot;type\&quot;:\&quot;%s\&quot;,\&quot;value\&quot;:%.1f,\&quot;unit\&quot;:\&quot;%s\&quot;,\&quot;ms\&quot;:%lu}&quot;,
+           type, value, unit, millis());
+  mqtt.publish(TOPIC_EVENT, msg);
+  Serial.printf(&quot;event  %-14s %.1f %s\n&quot;, type, value, unit);
+}
+
+// collar: read the accelerometer over I2C and return how much it changed since the last reading (in g).
+// A dog that stops moving reads the same every time, so the change drops to zero whatever the angle.
+float lastAx = 0, lastAy = 0, lastAz = 0;
+bool firstMotion = true;
+float readMotion() {
+  Wire.beginTransmission(MPU); Wire.write(0x3B); Wire.endTransmission(false);
+  Wire.requestFrom(MPU, (uint8_t)6);
+  if (Wire.available() &lt; 6) return 0;
+  int16_t ax = (Wire.read() &lt;&lt; 8) | Wire.read();
+  int16_t ay = (Wire.read() &lt;&lt; 8) | Wire.read();
+  int16_t az = (Wire.read() &lt;&lt; 8) | Wire.read();
+  float x = ax / 16384.0, y = ay / 16384.0, z = az / 16384.0;
+  float change = firstMotion ? 0 : sqrt(sq(x - lastAx) + sq(y - lastAy) + sq(z - lastAz));
+  lastAx = x; lastAy = y; lastAz = z; firstMotion = false;
+  return change;
+}
+
+void connectWiFi() {
+  Serial.print(&quot;Wi-Fi&quot;);
+  WiFi.begin(WIFI_SSID, &quot;&quot;, 6);
+  while (WiFi.status() != WL_CONNECTED) { delay(250); Serial.print(&quot;.&quot;); }
+  Serial.println(&quot; connected&quot;);
+}
+
+void connectMQTT() {
+  while (!mqtt.connected()) {
+    String id = &quot;pawlife-esp32-&quot; + String((uint32_t)esp_random(), HEX);
+    Serial.print(&quot;MQTT &quot;);
+    if (mqtt.connect(id.c_str())) Serial.println(&quot;connected&quot;);
+    else { Serial.printf(&quot;failed (%d), retrying\n&quot;, mqtt.state()); delay(2000); }
+  }
+}
+
+// Count what leaves a bowl, even when it goes down slowly in small steps.
+// Every drop of at least minStep is added to today&#x27;s total and to the current drink / meal.
+// When the bowl stays still for 3 readings, the drink / meal ends and is reported as one event.
+void trackBowl(Bowl &amp;b, float w, float minStep, float refillStep, float &amp;today, int &amp;count,
+               const char* doneType, const char* refillType, const char* liftType, const char* unit) {
+  if (w - b.prev &lt;= -400) {                               // sudden big drop: bowl lifted or spilled
+    publishEvent(liftType, b.prev - w, &quot;g&quot;);
+    b.ref = w; b.session = 0; b.quiet = 0;
+  } else if (b.ref - w &gt;= minStep) {                      // eaten or drunk since the last count
+    float step = b.ref - w;
+    today += step; b.session += step; b.ref = w; b.quiet = 0;
+  } else if (w - b.ref &gt;= refillStep) {                   // filled up
+    if (b.session &gt; 0) { count++; publishEvent(doneType, b.session, unit); b.session = 0; }
+    publishEvent(refillType, w - b.ref, &quot;g&quot;);
+    b.ref = w; b.quiet = 0;
+  } else {
+    if (w &gt; b.ref) b.ref = w;                             // tiny rise: just follow it
+    if (b.session &gt; 0 &amp;&amp; ++b.quiet &gt;= 3) {                // still for 3 readings: the drink / meal is over
+      count++; publishEvent(doneType, b.session, unit); b.session = 0; b.quiet = 0;
+    }
+  }
+  b.prev = w;
+}
+
+bool pressed(int pin, bool &amp;prev) {          // true once per press
+  bool now = digitalRead(pin) == LOW;
+  bool edge = now &amp;&amp; !prev; prev = now; return edge;
+}
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println(&quot;PawLife Senior · prototype 1 (extended)&quot;);
+
+  water.begin(WATER_DT, WATER_SCK); water.set_scale(COUNTS_PER_GRAM);
+  food.begin(FOOD_DT, FOOD_SCK);    food.set_scale(COUNTS_PER_GRAM);
+  bed.begin(BED_DT, BED_SCK);       bed.set_scale(COUNTS_PER_KG);
+  dht.begin();
+  Wire.begin(SDA_PIN, SCL_PIN);
+  Wire.beginTransmission(MPU); Wire.write(0x6B); Wire.write(0); Wire.endTransmission();  // wake MPU6050
+  pinMode(DOOR_PIN, INPUT_PULLUP);
+  pinMode(DARK_PIN, INPUT);
+  pinMode(PIR_LIVING, INPUT); pinMode(PIR_HALL, INPUT);
+  pinMode(BARK_BTN, INPUT_PULLUP); pinMode(COUGH_BTN, INPUT_PULLUP); pinMode(NOTE_BTN, INPUT_PULLUP);
+
+  connectWiFi();
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setBufferSize(1024);
+  connectMQTT();
+}
+
+void loop() {
+  if (!mqtt.connected()) connectMQTT();
+  mqtt.loop();
+
+  // buttons are checked every pass so a short press is never missed
+  if (pressed(BARK_BTN, barkPrev))   { barks++;  publishEvent(&quot;bark&quot;, barks, &quot;count&quot;); }
+  if (pressed(COUGH_BTN, coughPrev)) { coughs++; publishEvent(&quot;cough&quot;, coughs, &quot;count&quot;); }
+  if (pressed(NOTE_BTN, notePrev))   { notes++;  publishEvent(&quot;observation&quot;, notes, &quot;count&quot;); }
+
+  if (millis() - lastTick &lt; 1000) { delay(10); return; }
+  lastTick = millis();
+
+  // 1 · read every sensor
+  waterG = max(0.0f, water.get_units(1));
+  foodG  = max(0.0f, food.get_units(1));
+  bedKg  = max(0.0f, bed.get_units(1));
+  static int tick = 0;
+  if (tick++ % 3 == 0) {                               // DHT22 needs 2 s between reads
+    float t = dht.readTemperature(), h = dht.readHumidity();
+    if (!isnan(t) &amp;&amp; !isnan(h)) { tempC = t; hum = h; tempValid = true; }
+    else Serial.println(&quot;DHT: no reading&quot;);
+  }
+  bool doorNow = digitalRead(DOOR_PIN) == HIGH;
+  dark = digitalRead(DARK_PIN) == HIGH;
+  motion = readMotion();
+  bool pirLNow = digitalRead(PIR_LIVING) == HIGH, pirHNow = digitalRead(PIR_HALL) == HIGH;
+
+  if (first) {
+    waterBowl = {waterG, 0, 0, waterG}; foodBowl = {foodG, 0, 0, foodG};
+    doorOpen = doorNow; first = false;
+  }
+
+  // 2 · turn readings into events
+  trackBowl(waterBowl, waterG, 5, 50, waterTodayMl, drinks, &quot;drink&quot;, &quot;water_refill&quot;, &quot;water_lifted&quot;, &quot;ml&quot;);
+  trackBowl(foodBowl,  foodG,  3, 30, foodTodayG,  meals,  &quot;eat&quot;,   &quot;food_refill&quot;,  &quot;food_lifted&quot;,  &quot;g&quot;);
+
+  // room temperature: warn once when it crosses a limit, and once when it is back to normal
+  if (tempValid) {
+    const char* now = tempC &lt; TOO_COLD_C ? &quot;too_cold&quot; : tempC &gt; TOO_HOT_C ? &quot;too_hot&quot; : &quot;ok&quot;;
+    if (strcmp(now, tempState) != 0) publishEvent(strcmp(now, &quot;ok&quot;) == 0 ? &quot;temp_ok&quot; : now, tempC, &quot;C&quot;);
+    tempState = now;
+    bool hnw = strcmp(now, &quot;too_hot&quot;) == 0 &amp;&amp; waterG &lt; EMPTY_BOWL_G;
+    if (hnw &amp;&amp; !hotNoWater) publishEvent(&quot;hot_no_water&quot;, tempC, &quot;C&quot;);
+    hotNoWater = hnw;
+  }
+
+  bool bedNow = bedKg &gt; 5.0;
+  if (bedNow &amp;&amp; !inBed)           { dogWeightKg = bedKg; publishEvent(&quot;into_bed&quot;, bedKg, &quot;kg&quot;); }
+  if (!bedNow &amp;&amp; inBed)           { bedExits++; publishEvent(&quot;left_bed&quot;, sleepMin, &quot;min&quot;); }
+  inBed = bedNow;
+  if (inBed) sleepMin += MINUTES_PER_TICK;
+
+  if (doorNow &amp;&amp; !doorOpen)       { doorOpens++; publishEvent(&quot;door_open&quot;, doorOpens, &quot;count&quot;); }
+  if (!doorNow &amp;&amp; doorOpen)       { publishEvent(&quot;door_closed&quot;, 0, &quot;&quot;); }
+  doorOpen = doorNow;
+
+  // presence: which room moved last, and movement at night while the dog is out of bed
+  if (pirLNow &amp;&amp; !pirL) { lastRoom = &quot;living room&quot;; if (dark &amp;&amp; !inBed) { nightMoves++; publishEvent(&quot;night_move&quot;, nightMoves, &quot;count&quot;); } }
+  if (pirHNow &amp;&amp; !pirH) { lastRoom = &quot;hallway&quot;;     if (dark &amp;&amp; !inBed) { nightMoves++; publishEvent(&quot;night_move&quot;, nightMoves, &quot;count&quot;); } }
+  pirL = pirLNow; pirH = pirHNow;
+
+  // collar: moving while the reading keeps changing, and for 3 readings after, then still
+  if (motion &gt; 0.05) movingHold = 3; else if (movingHold &gt; 0) movingHold--;
+  bool moving = movingHold &gt; 0;
+  if (moving) activityMin += MINUTES_PER_TICK;
+
+  // breathing: only meaningful while the dog is lying in bed
+  breathBpm = inBed ? map(analogRead(BREATH_PIN), 0, 4095, 10, 40) : 0;
+  bool high = inBed &amp;&amp; breathBpm &gt; 30;
+  if (high &amp;&amp; !breathHigh) publishEvent(&quot;breathing_high&quot;, breathBpm, &quot;bpm&quot;);
+  breathHigh = high;
+
+
+  // 3 · publish one state message per reading
+  char msg[900];
+  snprintf(msg, sizeof(msg),
+    &quot;{\&quot;water_g\&quot;:%.0f,\&quot;food_g\&quot;:%.0f,\&quot;bed_kg\&quot;:%.1f,\&quot;in_bed\&quot;:%s,\&quot;temp_c\&quot;:%.1f,\&quot;hum\&quot;:%.0f,&quot;
+    &quot;\&quot;door_open\&quot;:%s,\&quot;water_today_ml\&quot;:%.0f,\&quot;food_today_g\&quot;:%.0f,\&quot;drinks\&quot;:%d,\&quot;meals\&quot;:%d,&quot;
+    &quot;\&quot;bed_exits\&quot;:%d,\&quot;sleep_min\&quot;:%d,\&quot;door_opens\&quot;:%d,\&quot;dog_kg\&quot;:%.1f,&quot;
+    &quot;\&quot;dark\&quot;:%s,\&quot;room\&quot;:\&quot;%s\&quot;,\&quot;pir_living\&quot;:%s,\&quot;pir_hall\&quot;:%s,\&quot;night_moves\&quot;:%d,&quot;
+    &quot;\&quot;motion_g\&quot;:%.2f,\&quot;moving\&quot;:%s,\&quot;activity_min\&quot;:%d,\&quot;breath_bpm\&quot;:%d,\&quot;barks\&quot;:%d,\&quot;coughs\&quot;:%d,\&quot;notes\&quot;:%d,&quot;
+    &quot;\&quot;drinking_now_ml\&quot;:%.0f,\&quot;eating_now_g\&quot;:%.0f,\&quot;temp_valid\&quot;:%s,\&quot;temp_state\&quot;:\&quot;%s\&quot;,\&quot;hot_no_water\&quot;:%s}&quot;,
+    waterG, foodG, bedKg, inBed ? &quot;true&quot; : &quot;false&quot;, tempC, hum, doorOpen ? &quot;true&quot; : &quot;false&quot;,
+    waterTodayMl, foodTodayG, drinks, meals, bedExits, sleepMin, doorOpens, dogWeightKg,
+    dark ? &quot;true&quot; : &quot;false&quot;, lastRoom, pirLNow ? &quot;true&quot; : &quot;false&quot;, pirHNow ? &quot;true&quot; : &quot;false&quot;, nightMoves,
+    motion, moving ? &quot;true&quot; : &quot;false&quot;, activityMin, breathBpm, barks, coughs, notes,
+    waterBowl.session, foodBowl.session, tempValid ? &quot;true&quot; : &quot;false&quot;, tempState, hotNoWater ? &quot;true&quot; : &quot;false&quot;);
+  mqtt.publish(TOPIC_STATE, msg);
+}
+</code></pre></details>
+<details><summary><span class="t-en">The Wokwi circuit, diagram.json (483 lines)</span><span class="t-zh">Wokwi 电路 diagram.json（483 行）</span></summary><p><span class="t-en"><a href="../code/pawlife/p2-wokwi/diagram.json" download>Download diagram.json</a></span><span class="t-zh"><a href="../code/pawlife/p2-wokwi/diagram.json" download>下载 diagram.json</a></span></p><pre><code>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;Coco Cai&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    {
+      &quot;id&quot;: &quot;esp&quot;,
+      &quot;type&quot;: &quot;board-esp32-s3-devkitc-1&quot;,
+      &quot;top&quot;: 0,
+      &quot;left&quot;: 0,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;water&quot;,
+      &quot;type&quot;: &quot;wokwi-hx711&quot;,
+      &quot;top&quot;: -150,
+      &quot;left&quot;: -390,
+      &quot;attrs&quot;: {
+        &quot;type&quot;: &quot;5kg&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;food&quot;,
+      &quot;type&quot;: &quot;wokwi-hx711&quot;,
+      &quot;top&quot;: -10,
+      &quot;left&quot;: -390,
+      &quot;attrs&quot;: {
+        &quot;type&quot;: &quot;5kg&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;bed&quot;,
+      &quot;type&quot;: &quot;wokwi-hx711&quot;,
+      &quot;top&quot;: 130,
+      &quot;left&quot;: -390,
+      &quot;attrs&quot;: {
+        &quot;type&quot;: &quot;50kg&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;dht&quot;,
+      &quot;type&quot;: &quot;wokwi-dht22&quot;,
+      &quot;top&quot;: 260,
+      &quot;left&quot;: -250,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;door&quot;,
+      &quot;type&quot;: &quot;wokwi-slide-switch&quot;,
+      &quot;top&quot;: 330,
+      &quot;left&quot;: -70,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;collar&quot;,
+      &quot;type&quot;: &quot;wokwi-mpu6050&quot;,
+      &quot;top&quot;: 430,
+      &quot;left&quot;: -250,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;breath&quot;,
+      &quot;type&quot;: &quot;wokwi-potentiometer&quot;,
+      &quot;top&quot;: 440,
+      &quot;left&quot;: -130,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;light&quot;,
+      &quot;type&quot;: &quot;wokwi-photoresistor-sensor&quot;,
+      &quot;top&quot;: 430,
+      &quot;left&quot;: -20,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;pirL&quot;,
+      &quot;type&quot;: &quot;wokwi-pir-motion-sensor&quot;,
+      &quot;top&quot;: 440,
+      &quot;left&quot;: 120,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;pirH&quot;,
+      &quot;type&quot;: &quot;wokwi-pir-motion-sensor&quot;,
+      &quot;top&quot;: 540,
+      &quot;left&quot;: 120,
+      &quot;attrs&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;bark&quot;,
+      &quot;type&quot;: &quot;wokwi-pushbutton&quot;,
+      &quot;top&quot;: 440,
+      &quot;left&quot;: 260,
+      &quot;attrs&quot;: {
+        &quot;color&quot;: &quot;blue&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;cough&quot;,
+      &quot;type&quot;: &quot;wokwi-pushbutton&quot;,
+      &quot;top&quot;: 520,
+      &quot;left&quot;: 260,
+      &quot;attrs&quot;: {
+        &quot;color&quot;: &quot;yellow&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;note&quot;,
+      &quot;type&quot;: &quot;wokwi-pushbutton&quot;,
+      &quot;top&quot;: 600,
+      &quot;left&quot;: 260,
+      &quot;attrs&quot;: {
+        &quot;color&quot;: &quot;green&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl0&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: -180,
+      &quot;left&quot;: -390,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;water bowl&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl1&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: -40,
+      &quot;left&quot;: -390,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;food bowl&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl2&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 100,
+      &quot;left&quot;: -390,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;dog bed&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl3&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 230,
+      &quot;left&quot;: -250,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;room climate&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl4&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 300,
+      &quot;left&quot;: -80,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;front door&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl5&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 405,
+      &quot;left&quot;: -250,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;collar&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl6&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 415,
+      &quot;left&quot;: -130,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;breathing&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl7&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 405,
+      &quot;left&quot;: -20,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;light (day/night)&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl8&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 415,
+      &quot;left&quot;: 120,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;living room&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl9&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 515,
+      &quot;left&quot;: 120,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;hallway&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl10&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 448,
+      &quot;left&quot;: 310,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;bark&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl11&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 528,
+      &quot;left&quot;: 310,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;cough&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;lbl12&quot;,
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;top&quot;: 608,
+      &quot;left&quot;: 310,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;I noticed something&quot;
+      }
+    }
+  ],
+  &quot;connections&quot;: [
+    [
+      &quot;esp:TX&quot;,
+      &quot;$serialMonitor:RX&quot;,
+      &quot;&quot;,
+      []
+    ],
+    [
+      &quot;esp:RX&quot;,
+      &quot;$serialMonitor:TX&quot;,
+      &quot;&quot;,
+      []
+    ],
+    [
+      &quot;water:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;water:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;water:DT&quot;,
+      &quot;esp:4&quot;,
+      &quot;blue&quot;,
+      []
+    ],
+    [
+      &quot;water:SCK&quot;,
+      &quot;esp:5&quot;,
+      &quot;green&quot;,
+      []
+    ],
+    [
+      &quot;food:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;food:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;food:DT&quot;,
+      &quot;esp:6&quot;,
+      &quot;blue&quot;,
+      []
+    ],
+    [
+      &quot;food:SCK&quot;,
+      &quot;esp:7&quot;,
+      &quot;green&quot;,
+      []
+    ],
+    [
+      &quot;bed:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;bed:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;bed:DT&quot;,
+      &quot;esp:15&quot;,
+      &quot;blue&quot;,
+      []
+    ],
+    [
+      &quot;bed:SCK&quot;,
+      &quot;esp:16&quot;,
+      &quot;green&quot;,
+      []
+    ],
+    [
+      &quot;dht:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;dht:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;dht:SDA&quot;,
+      &quot;esp:17&quot;,
+      &quot;orange&quot;,
+      []
+    ],
+    [
+      &quot;door:2&quot;,
+      &quot;esp:18&quot;,
+      &quot;violet&quot;,
+      []
+    ],
+    [
+      &quot;door:1&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;collar:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;collar:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;collar:SDA&quot;,
+      &quot;esp:8&quot;,
+      &quot;blue&quot;,
+      []
+    ],
+    [
+      &quot;collar:SCL&quot;,
+      &quot;esp:9&quot;,
+      &quot;green&quot;,
+      []
+    ],
+    [
+      &quot;breath:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;breath:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;breath:SIG&quot;,
+      &quot;esp:1&quot;,
+      &quot;orange&quot;,
+      []
+    ],
+    [
+      &quot;light:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;light:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;light:DO&quot;,
+      &quot;esp:3&quot;,
+      &quot;orange&quot;,
+      []
+    ],
+    [
+      &quot;pirL:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;pirL:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;pirL:OUT&quot;,
+      &quot;esp:12&quot;,
+      &quot;orange&quot;,
+      []
+    ],
+    [
+      &quot;pirH:VCC&quot;,
+      &quot;esp:3V3.1&quot;,
+      &quot;red&quot;,
+      []
+    ],
+    [
+      &quot;pirH:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;pirH:OUT&quot;,
+      &quot;esp:13&quot;,
+      &quot;orange&quot;,
+      []
+    ],
+    [
+      &quot;bark:1.l&quot;,
+      &quot;esp:14&quot;,
+      &quot;violet&quot;,
+      []
+    ],
+    [
+      &quot;bark:2.l&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;cough:1.l&quot;,
+      &quot;esp:21&quot;,
+      &quot;violet&quot;,
+      []
+    ],
+    [
+      &quot;cough:2.l&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ],
+    [
+      &quot;note:1.l&quot;,
+      &quot;esp:47&quot;,
+      &quot;violet&quot;,
+      []
+    ],
+    [
+      &quot;note:2.l&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      []
+    ]
+  ],
+  &quot;dependencies&quot;: {}
+}</code></pre></details>
+<details><summary><span class="t-en">The p5.js dashboard, sketch.js (370 lines)</span><span class="t-zh">p5.js 仪表盘 sketch.js（370 行）</span></summary><p><span class="t-en"><a href="../code/pawlife/p2-dashboard/sketch.js" download>Download sketch.js</a></span><span class="t-zh"><a href="../code/pawlife/p2-dashboard/sketch.js" download>下载 sketch.js</a></span></p><pre><code>// PawLife Senior · live dashboard (p5.js)
+// Listens over MQTT to the Wokwi ESP32. The rules run here for now and will move onto the hub ESP32.
+// Interact: switch who is looking (top right) · click a tile to chart it · hover a sensor on the plan.
+
+const BROKER = &quot;wss://broker.hivemq.com:8884/mqtt&quot;;
+const TOPIC = &quot;pawlife/coco-demo/#&quot;;
+const DOG = &quot;Milo&quot;;
+
+// this dog&#x27;s normal (prototype values; the hub will learn them from weeks of data)
+const DOG_KG = 15;
+const NORMAL = { water_ml: DOG_KG * 50, door_opens: 4, bed_exits: 2, night_moves: 1, coughs: 1 };
+const BREATHING_LIMIT = 30;
+const TOO_COLD_C = 10, TOO_HOT_C = 27, EMPTY_BOWL_G = 50;
+
+let s = null, lastMsg = 0, connected = false;
+let hub = null, hubAt = 0;
+let events = [], hist = [], doorOpenSince = null;
+let role = &quot;carer&quot;, metric = &quot;water_today_ml&quot;;
+let buttons = [], hotspots = [];
+
+const C = { bg: &quot;#fafafa&quot;, ink: &quot;#111&quot;, muted: &quot;#8c8c8c&quot;, line: &quot;#e4e4e4&quot;, card: &quot;#fff&quot;,
+            pink: &quot;#e07a95&quot;, hl: &quot;#fbe1e8&quot;, orange: &quot;#ee8b5f&quot;, blue: &quot;#6f9fd8&quot;, green: &quot;#a9c98a&quot;,
+            brown: &quot;#b98a5e&quot;, night: &quot;#e9ecf5&quot;, ok: &quot;#5aa469&quot;, watch: &quot;#e0b43a&quot;, check: &quot;#e07a5f&quot;, urgent: &quot;#d94848&quot; };
+const LEVEL_COLOR = { normal: C.ok, watch: C.watch, check: C.check, urgent: C.urgent, waiting: C.muted };
+const ROLES = [[&quot;carer&quot;, &quot;main carer&quot;], [&quot;teen&quot;, &quot;teenager&quot;], [&quot;child&quot;, &quot;child&quot;], [&quot;grand&quot;, &quot;grandparent&quot;]];
+
+const LABELS = { drink: &quot;drank&quot;, eat: &quot;ate&quot;, water_refill: &quot;water bowl refilled&quot;, food_refill: &quot;food bowl refilled&quot;,
+  water_lifted: &quot;water bowl lifted&quot;, food_lifted: &quot;food bowl lifted&quot;, into_bed: &quot;got into bed&quot;,
+  left_bed: &quot;left the bed&quot;, door_open: &quot;front door opened&quot;, door_closed: &quot;front door closed&quot;,
+  night_move: &quot;moving around at night&quot;, breathing_high: &quot;fast breathing at rest&quot;, bark: &quot;barked&quot;,
+  cough: &quot;coughed&quot;, observation: &quot;family note added&quot;, too_hot: &quot;room too hot&quot;, too_cold: &quot;room too cold&quot;,
+  temp_ok: &quot;room temperature back to normal&quot;, hot_no_water: &quot;too hot and no water in the bowl&quot; };
+
+// tiles: label, state key, unit, how &quot;normal&quot; is described, normal value for the chart
+const TILES = [
+  [&quot;water today&quot;, &quot;water_today_ml&quot;, &quot;ml&quot;, nm =&gt; &quot;normal ≈ &quot; + round(nm.water_ml) + &quot; ml&quot;, nm =&gt; nm.water_ml],
+  [&quot;food today&quot;, &quot;food_today_g&quot;, &quot;g&quot;, () =&gt; &quot;eaten today&quot;, null],
+  [&quot;sleep&quot;, &quot;sleep_min&quot;, &quot;min&quot;, () =&gt; &quot;1 reading = 1 min&quot;, null],
+  [&quot;night exits&quot;, &quot;bed_exits&quot;, &quot;&quot;, nm =&gt; &quot;normal ≤ &quot; + nm.bed_exits, nm =&gt; nm.bed_exits],
+  [&quot;trips outside&quot;, &quot;door_opens&quot;, &quot;&quot;, nm =&gt; &quot;normal ≤ &quot; + nm.door_opens, nm =&gt; nm.door_opens],
+  [&quot;weight&quot;, &quot;dog_kg&quot;, &quot;kg&quot;, () =&gt; &quot;from the bed&quot;, null],
+  [&quot;breathing&quot;, &quot;breath_bpm&quot;, &quot;/min&quot;, () =&gt; &quot;at rest, raised &gt; 30&quot;, () =&gt; BREATHING_LIMIT],
+  [&quot;activity&quot;, &quot;activity_min&quot;, &quot;min&quot;, () =&gt; &quot;from the collar&quot;, null],
+  [&quot;night movement&quot;, &quot;night_moves&quot;, &quot;&quot;, nm =&gt; &quot;normal ≤ &quot; + (nm.night_moves || 1), nm =&gt; nm.night_moves || 1],
+  [&quot;barks&quot;, &quot;barks&quot;, &quot;&quot;, () =&gt; &quot;sound counter&quot;, null],
+  [&quot;coughs&quot;, &quot;coughs&quot;, &quot;&quot;, () =&gt; &quot;sound counter&quot;, nm =&gt; (nm.coughs || 1) + 2],
+  [&quot;family notes&quot;, &quot;notes&quot;, &quot;&quot;, () =&gt; &quot;observation button&quot;, null]
+];
+
+function setup() {
+  createCanvas(980, 770);
+  textFont(&quot;Helvetica&quot;);
+  const client = mqtt.connect(BROKER, { clientId: &quot;pawlife-p5-&quot; + floor(random(1e6)), reconnectPeriod: 2000 });
+  client.on(&quot;connect&quot;, () =&gt; { connected = true; client.subscribe(TOPIC); });
+  client.on(&quot;close&quot;, () =&gt; (connected = false));
+  client.on(&quot;message&quot;, (topic, payload) =&gt; {
+    let d; try { d = JSON.parse(payload.toString()); } catch (e) { return; }
+    if (topic.endsWith(&quot;/state&quot;)) {
+      s = d; lastMsg = millis();
+      hist.push(d); if (hist.length &gt; 240) hist.shift();
+      if (d.door_open) { if (doorOpenSince === null) doorOpenSince = millis(); } else doorOpenSince = null;
+    } else if (topic.endsWith(&quot;/alert&quot;)) {
+      hub = d; hubAt = millis();
+    } else if (topic.endsWith(&quot;/event&quot;)) {
+      events.unshift(Object.assign({}, d, { at: new Date() })); events = events.slice(0, 9);
+    }
+  });
+}
+
+function normals() { return hub &amp;&amp; hub.normal ? Object.assign({}, NORMAL, hub.normal) : NORMAL; }
+
+// ---------- the decision: normal / watch / check / urgent ----------
+function assess() {
+  if (!s) return { level: &quot;waiting&quot;, text: &quot;Waiting for the Wokwi simulation…&quot;, signals: [], context: [] };
+  const water = NORMAL.water_ml * (1 + 0.03 * max(0, s.temp_c - 22));
+  const sg = [];
+  if (s.water_today_ml &gt; water * 1.25) sg.push(&quot;drinking &quot; + round(s.water_today_ml) + &quot; ml, normal is about &quot; + round(water) + &quot; ml&quot;);
+  if (s.door_opens &gt; NORMAL.door_opens) sg.push(s.door_opens + &quot; trips outside, normal is &quot; + NORMAL.door_opens);
+  if (s.bed_exits &gt; NORMAL.bed_exits) sg.push(&quot;left the bed &quot; + s.bed_exits + &quot; times, normal is &quot; + NORMAL.bed_exits);
+  if (s.night_moves &gt; NORMAL.night_moves) sg.push(&quot;moving around at night &quot; + s.night_moves + &quot; times, normal is &quot; + NORMAL.night_moves);
+  if (s.in_bed &amp;&amp; s.breath_bpm &gt; BREATHING_LIMIT) sg.push(&quot;breathing &quot; + s.breath_bpm + &quot; times a minute at rest, above &quot; + BREATHING_LIMIT);
+  if (s.coughs &gt; NORMAL.coughs + 2) sg.push(&quot;coughed &quot; + s.coughs + &quot; times today&quot;);
+  if (doorOpenSince !== null &amp;&amp; !s.in_bed &amp;&amp; millis() - doorOpenSince &gt; 10000)
+    return { level: &quot;urgent&quot;, text: &quot;The front door is open and the dog is not in its bed.&quot;, signals: [], context: [], kind: &quot;door&quot; };
+  const t = s.temp_valid ? s.temp_c : null;
+  if (t !== null &amp;&amp; t &gt; TOO_HOT_C &amp;&amp; s.water_g &lt; EMPTY_BOWL_G)
+    return { level: &quot;urgent&quot;, text: &quot;Too hot at home (&quot; + round(t) + &quot; °C) and the water bowl is empty. &quot; + DOG + &quot; needs water now.&quot;, signals: sg, context: [], kind: &quot;heat&quot; };
+  if (t !== null &amp;&amp; t &gt; TOO_HOT_C)
+    return { level: &quot;check&quot;, text: &quot;Too hot at home: &quot; + round(t) + &quot; °C. Make sure &quot; + DOG + &quot; has water and a cool place to lie.&quot;, signals: sg, context: [], kind: &quot;heat&quot; };
+  if (t !== null &amp;&amp; t &lt; TOO_COLD_C)
+    return { level: &quot;check&quot;, text: &quot;Too cold at home: &quot; + round(t) + &quot; °C. &quot; + DOG + &quot; may need a blanket or the heating on.&quot;, signals: sg, context: [], kind: &quot;cold&quot; };
+  if (sg.length &gt;= 2) return { level: &quot;check&quot;, text: &quot;Several signals agree. It may be worth calling the vet.&quot;, signals: sg, context: [] };
+  if (sg.length === 1) return { level: &quot;watch&quot;, text: &quot;One thing has drifted from normal. Nothing to do yet.&quot;, signals: sg, context: [] };
+  return { level: &quot;normal&quot;, text: &quot;A normal day.&quot;, signals: [], context: [] };
+}
+
+function draw() {
+  background(C.bg);
+  buttons = []; hotspots = [];
+  const live = s &amp;&amp; millis() - lastMsg &lt; 60000;
+  noStroke(); fill(C.ink); textSize(22); textStyle(BOLD); textAlign(LEFT, BASELINE);
+  text(&quot;PawLife Senior&quot;, 30, 44);
+  textStyle(NORMAL); textSize(13); fill(C.muted);
+  text(&quot;prototype 2 · Wokwi ESP32-S3 → MQTT → this dashboard&quot;, 30, 64);
+  fill(live ? C.ok : connected ? C.watch : C.urgent); circle(32, 80, 8);
+  fill(C.muted); textSize(11); text(live ? &quot;receiving data&quot; : connected ? &quot;broker connected, waiting for data&quot; : &quot;connecting…&quot;, 42, 84);
+  drawRoleSwitch(width - 30, 30);
+
+  drawHome(30, 100, 470, 330);
+  drawStatus(520, 100, 430, 186);
+  drawEvents(520, 300, 430, 130);
+  drawTiles(30, 446, 920, 62);
+  drawChart(30, 600, 920, 150);
+  drawTooltip();
+  cursor(buttons.some(b =&gt; inside(b)) ? HAND : ARROW);
+}
+
+function inside(b) { return mouseX &gt; b.x &amp;&amp; mouseX &lt; b.x + b.w &amp;&amp; mouseY &gt; b.y &amp;&amp; mouseY &lt; b.y + b.h; }
+function mousePressed() { buttons.forEach(b =&gt; { if (inside(b)) b.go(); }); }
+
+function card(x, y, w, h, title) {
+  fill(C.card); stroke(C.line); strokeWeight(1); rect(x, y, w, h, 12);
+  noStroke(); fill(C.muted); textSize(12); textAlign(LEFT, BASELINE); text(title, x + 16, y + 24);
+}
+
+// ---------- who is looking ----------
+function drawRoleSwitch(right, y) {
+  textSize(12); let x = right;
+  for (let i = ROLES.length - 1; i &gt;= 0; i--) {
+    const [key, label] = ROLES[i];
+    const w = textWidth(label) + 24; x -= w;
+    const on = role === key;
+    stroke(on ? C.ink : C.line); fill(on ? C.ink : C.card); rect(x, y, w, 28, 14);
+    noStroke(); fill(on ? &quot;#fff&quot; : C.ink); textAlign(CENTER, CENTER); text(label, x + w / 2, y + 14);
+    buttons.push({ x: x, y: y, w: w, h: 28, go: () =&gt; (role = key) });
+    x -= 6;
+  }
+  noStroke(); fill(C.muted); textAlign(RIGHT, BASELINE); textSize(11);
+  text(&quot;viewing as&quot;, x - 4, y + 18);
+  textAlign(LEFT, BASELINE);
+}
+
+// ---------- home ----------
+function drawHome(x, y, w, h) {
+  const st = s || {};
+  card(x, y, w, h, st.dark ? &quot;the home · night&quot; : &quot;the home · day&quot;);
+  const L = x + 20, T = y + 40, R = x + w - 20, B = y + h - 20;
+  if (st.dark) { noStroke(); fill(C.night); rect(L, T, R - L, B - T); }
+  stroke(C.ink); strokeWeight(3); noFill(); rect(L, T, R - L, B - T);
+  line(x + 300, T, x + 300, y + 180);
+  line(L, y + 230, x + 180, y + 230); line(x + 240, y + 230, R, y + 230);
+  line(x + 300, y + 230, x + 300, B);
+  noStroke(); fill(C.muted); textSize(11); textAlign(LEFT, BASELINE);
+  text(&quot;living room&quot;, L + 8, T + 16); text(&quot;kitchen&quot;, x + 310, T + 16); text(&quot;hallway&quot;, L + 8, y + 246);
+
+  // sensors on the plan (hover for details)
+  sensor(L + 10, T + 30, st.pir_living, &quot;presence radar · living room&quot;, &quot;LD2410C&quot;, [st.pir_living ? &quot;movement now&quot; : &quot;no movement&quot;, &quot;last seen: &quot; + (st.room || &quot;–&quot;)]);
+  sensor(L + 10, y + 258, st.pir_hall, &quot;presence radar · hallway&quot;, &quot;LD2410C&quot;, [st.pir_hall ? &quot;movement now&quot; : &quot;no movement&quot;, &quot;night movements: &quot; + (st.night_moves || 0)]);
+  sensor(R - 12, T + 12, st.dark, &quot;light sensor&quot;, &quot;photoresistor&quot;, [st.dark ? &quot;dark: night mode&quot; : &quot;light: day mode&quot;]);
+  sensor(x + 318, y + 192, st.temp_valid &amp;&amp; (st.temp_c &gt; TOO_HOT_C || st.temp_c &lt; TOO_COLD_C), &quot;room climate&quot;, &quot;SHT40 (DHT22 in Wokwi)&quot;, [nf(st.temp_c || 0, 1, 1) + &quot; °C, &quot; + round(st.hum || 0) + &quot;% humidity&quot;, &quot;too cold below &quot; + TOO_COLD_C + &quot; °C, too hot above &quot; + TOO_HOT_C + &quot; °C&quot;]);
+  sensor(L + 70, y + 230 + 50, false, &quot;observation button&quot;, &quot;button by the front door&quot;, [&quot;notes today: &quot; + (st.notes || 0)]);
+
+  // front door
+  const dx = x + 340, dy = B;
+  strokeWeight(4); stroke(st.door_open ? C.urgent : C.ink);
+  if (st.door_open) line(dx, dy, dx + 30, dy - 30); else line(dx, dy, dx + 60, dy);
+  sensor(dx + 70, dy - 8, st.door_open, &quot;front door sensor&quot;, &quot;MC-38 reed switch&quot;, [st.door_open ? &quot;open&quot; : &quot;closed&quot;, &quot;trips outside today: &quot; + (st.door_opens || 0)]);
+  noStroke(); fill(st.door_open ? C.urgent : C.muted); textAlign(CENTER); textSize(11);
+  text(st.door_open ? &quot;door open&quot; : &quot;front door&quot;, dx + 30, dy - 36);
+
+  // bed, breathing pulse
+  const bx = x + 110, by = y + 135;
+  stroke(C.blue); strokeWeight(2); fill(st.in_bed ? C.hl : C.card); ellipse(bx, by, 150, 80);
+  if (st.in_bed &amp;&amp; st.breath_bpm) {
+    const phase = (sin(TWO_PI * (st.breath_bpm / 60) * millis() / 1000) + 1) / 2;
+    noFill(); stroke(st.breath_bpm &gt; BREATHING_LIMIT ? C.urgent : C.pink); strokeWeight(2);
+    ellipse(bx, by - 4, 52 + phase * 16, 46 + phase * 14);
+    noStroke(); fill(st.breath_bpm &gt; BREATHING_LIMIT ? C.urgent : C.ink); textSize(12); textAlign(CENTER);
+    text(st.breath_bpm + &quot; breaths / min&quot;, bx, by - 48);
+  }
+  noStroke(); fill(C.muted); textSize(11); textAlign(CENTER);
+  text(st.in_bed ? &quot;in bed · &quot; + nf(st.bed_kg || 0, 1, 1) + &quot; kg&quot; : &quot;dog bed, empty&quot;, bx, by + 56);
+  sensor(bx + 70, by + 30, st.in_bed, &quot;smart bed&quot;, &quot;4 × 50 kg load cells + HX711, breathing radar&quot;, [st.in_bed ? &quot;in bed, &quot; + nf(st.bed_kg || 0, 1, 1) + &quot; kg&quot; : &quot;empty&quot;, &quot;sleep: &quot; + (st.sleep_min || 0) + &quot; min, night exits: &quot; + (st.bed_exits || 0)]);
+
+  // the dog
+  let px = x + 230, py = y + 120;
+  if (st.in_bed) { px = bx; py = by - 4; }
+  else if (st.room === &quot;hallway&quot;) { px = x + 150; py = y + 285; }
+  drawDog(px, py, !!st.moving, !st.in_bed);
+  hotspots.push({ x: px, y: py, r: 22, title: DOG + &quot;&#x27;s collar&quot;, hw: &quot;XIAO nRF52840 Sense (MPU6050 in Wokwi)&quot;,
+    lines: [st.moving ? &quot;moving (change &quot; + nf(st.motion_g || 0, 1, 2) + &quot; g)&quot; : &quot;still&quot;, &quot;active today: &quot; + (st.activity_min || 0) + &quot; min&quot;] });
+
+  // bowls
+  bowl(x + 345, y + 100, st.water_g || 0, 1000, C.blue, &quot;water&quot;, &quot;ml&quot;);
+  bowl(x + 415, y + 100, st.food_g || 0, 400, C.brown, &quot;food&quot;, &quot;g&quot;);
+  hotspots.push({ x: x + 345, y: y + 100, r: 28, title: &quot;water bowl&quot;, hw: &quot;5 kg load cell + HX711&quot;,
+    lines: [round(st.water_g || 0) + &quot; ml in the bowl&quot;, &quot;drunk today: &quot; + round(st.water_today_ml || 0) + &quot; ml in &quot; + (st.drinks || 0) + &quot; drinks&quot;,
+             st.drinking_now_ml &gt; 0 ? &quot;drinking now: &quot; + round(st.drinking_now_ml) + &quot; ml so far&quot; : &quot;not drinking now&quot;] });
+  hotspots.push({ x: x + 415, y: y + 100, r: 28, title: &quot;food bowl&quot;, hw: &quot;5 kg load cell + HX711&quot;,
+    lines: [round(st.food_g || 0) + &quot; g in the bowl&quot;, &quot;eaten today: &quot; + round(st.food_today_g || 0) + &quot; g in &quot; + (st.meals || 0) + &quot; meals&quot;,
+             st.eating_now_g &gt; 0 ? &quot;eating now: &quot; + round(st.eating_now_g) + &quot; g so far&quot; : &quot;not eating now&quot;] });
+  noStroke(); textAlign(CENTER); textSize(11);
+  if (st.drinking_now_ml &gt; 0) { fill(C.blue); text(&quot;drinking… &quot; + round(st.drinking_now_ml) + &quot; ml&quot;, x + 345, y + 174); }
+  if (st.eating_now_g &gt; 0) { fill(C.brown); text(&quot;eating… &quot; + round(st.eating_now_g) + &quot; g&quot;, x + 415, y + 174); }
+  const hot = st.temp_valid &amp;&amp; st.temp_c &gt; TOO_HOT_C, cold = st.temp_valid &amp;&amp; st.temp_c &lt; TOO_COLD_C;
+  textAlign(LEFT); textSize(12); fill(hot ? C.urgent : cold ? C.blue : C.ink);
+  text(st.temp_valid ? nf(st.temp_c, 1, 1) + &quot; °C · &quot; + round(st.hum || 0) + &quot;%&quot; : &quot;– °C&quot;, x + 330, y + 196);
+  if (hot || cold) { textStyle(BOLD); text(hot ? &quot;too hot&quot; : &quot;too cold&quot;, x + 330, y + 212); textStyle(NORMAL); }
+  if (hot &amp;&amp; st.water_g &lt; EMPTY_BOWL_G) { fill(C.urgent); textSize(11); textAlign(CENTER); text(&quot;bowl empty!&quot;, x + 345, y + 174); }
+  textAlign(LEFT);
+  fill(C.muted); textSize(10.5); text(&quot;hover a dot or the dog for details&quot;, L + 4, B + 14);
+}
+
+function sensor(cx, cy, on, title, hw, lines) {
+  const hover = dist(mouseX, mouseY, cx, cy) &lt; 10;
+  noStroke(); fill(on ? C.orange : hover ? C.pink : &quot;#d6d6d6&quot;); circle(cx, cy, hover ? 12 : 9);
+  hotspots.push({ x: cx, y: cy, r: 10, title: title, hw: hw, lines: lines });
+}
+
+function bowl(cx, cy, amount, full, col, label, unit) {
+  const r = 26, level = constrain(amount / full, 0, 1);
+  stroke(C.line); strokeWeight(1); fill(C.card); circle(cx, cy, r * 2);
+  noStroke(); fill(col); circle(cx, cy, r * 2 * sqrt(level));
+  fill(C.ink); textSize(12); textAlign(CENTER); text(round(amount) + &quot; &quot; + unit, cx, cy + r + 18);
+  fill(C.muted); textSize(11); text(label, cx, cy + r + 32);
+}
+
+function drawDog(cx, cy, moving, label) {
+  const wob = moving ? sin(frameCount * 0.4) * 3 : 0;
+  push(); translate(cx + wob, cy);
+  noStroke(); fill(&quot;#c0763b&quot;); ellipse(0, 0, 36, 30);
+  ellipse(-15, -8, 12, 20); ellipse(15, -8, 12, 20);
+  fill(C.ink); circle(-6, -2, 4); circle(6, -2, 4); circle(0, 5, 5);
+  stroke(C.urgent); strokeWeight(3); noFill(); arc(0, 10, 22, 10, 0.3, PI - 0.3);
+  pop();
+  if (!label) return;
+  noStroke(); fill(moving ? C.orange : C.muted); textSize(10.5); textAlign(CENTER);
+  text(moving ? &quot;collar: moving&quot; : &quot;collar: still&quot;, cx, cy + 30);
+}
+
+function drawTooltip() {
+  const h = hotspots.find(p =&gt; dist(mouseX, mouseY, p.x, p.y) &lt; p.r);
+  if (!h) return;
+  textSize(12);
+  const lines = [h.hw].concat(h.lines);
+  const w = max(textWidth(h.title) + 10, ...lines.map(l =&gt; textWidth(l))) + 24;
+  const bh = 30 + lines.length * 17;
+  let tx = mouseX + 14, ty = mouseY + 14;
+  if (tx + w &gt; width - 10) tx = mouseX - w - 14;
+  if (ty + bh &gt; height - 10) ty = mouseY - bh - 14;
+  stroke(C.line); fill(C.card); rect(tx, ty, w, bh, 10);
+  noStroke(); fill(C.ink); textStyle(BOLD); textAlign(LEFT, BASELINE); text(h.title, tx + 12, ty + 20); textStyle(NORMAL);
+  lines.forEach((l, i) =&gt; { fill(i === 0 ? C.pink : C.ink); text(l, tx + 12, ty + 38 + i * 17); });
+}
+
+// ---------- the message, worded for whoever is looking ----------
+function messageFor(a) {
+  const st = s || {};
+  const tasks = [];
+  if (s &amp;&amp; st.water_g &lt; 200) tasks.push(&quot;fill &quot; + DOG + &quot;&#x27;s water bowl&quot;);
+  if (s &amp;&amp; st.food_g &lt; 50) tasks.push(&quot;top up the food bowl&quot;);
+  if (role === &quot;carer&quot;) return a;
+  if (role === &quot;teen&quot;) {
+    if (a.level === &quot;urgent&quot; || a.kind === &quot;heat&quot; || a.kind === &quot;cold&quot;)             // safety and comfort reach teens too,
+      return Object.assign({}, a, { signals: tasks.length ? [&quot;your job: &quot; + tasks.join(&quot;, &quot;)] : [], context: [] });   // health details stay with adults
+    const quiet = a.level === &quot;check&quot; ? &quot;Your parents have been told about a change. Nothing to do right now.&quot; : &quot;All good at home.&quot;;
+    return { level: a.level === &quot;check&quot; ? &quot;watch&quot; : a.level, text: quiet,
+             signals: tasks.length ? [&quot;your job: &quot; + tasks.join(&quot;, &quot;)] : [&quot;no jobs right now&quot;], context: [] };
+  }
+  if (role === &quot;child&quot;) {
+    const good = [];
+    if (st.drinks) good.push(DOG + &quot; had &quot; + st.drinks + &quot; drinks today&quot;);
+    if (st.sleep_min) good.push(DOG + &quot; had a good rest&quot;);
+    if (st.activity_min) good.push(DOG + &quot; played for &quot; + st.activity_min + &quot; minutes&quot;);
+    let hello = tasks.length ? &quot;Can you help &quot; + DOG + &quot;? Please &quot; + tasks[0] + &quot;.&quot; : &quot;Thank you for looking after &quot; + DOG + &quot;!&quot;;
+    if (a.kind === &quot;heat&quot;) hello = &quot;It&#x27;s very warm today. Can you ask a grown-up to give &quot; + DOG + &quot; fresh water?&quot;;
+    if (a.kind === &quot;cold&quot;) hello = &quot;It&#x27;s chilly today! Maybe &quot; + DOG + &quot; would like a blanket.&quot;;
+    return { level: &quot;normal&quot;, text: hello,
+             signals: good.slice(0, 3), context: [], child: true };
+  }
+  // grandparent: plain words, big text, how to add a note
+  const plain = { normal: &quot;Everything looks normal today.&quot;, watch: &quot;Something small has changed. No need to do anything.&quot;,
+                  check: &quot;Some things have changed. The family has been told.&quot;, urgent: &quot;The front door is open and &quot; + DOG + &quot; may be outside.&quot;, waiting: &quot;Waiting for the home to connect.&quot; };
+  const said = (a.kind === &quot;heat&quot; || a.kind === &quot;cold&quot; || a.kind === &quot;door&quot;) ? a.text : plain[a.level];
+  return { level: a.level, text: said, signals: [], context: [&quot;noticed something? press the green button by the door (&quot; + (st.notes || 0) + &quot; today)&quot;], big: true };
+}
+
+function drawStatus(x, y, w, h) {
+  const fromHub = hub &amp;&amp; millis() - hubAt &lt; 120000;
+  const a = messageFor(fromHub ? hub : assess());
+  card(x, y, w, h, &quot;today · &quot; + ROLES.find(r =&gt; r[0] === role)[1] + &quot; view&quot;);
+  noStroke(); fill(fromHub ? C.ok : C.muted); textSize(11); textAlign(RIGHT, BASELINE);
+  text(fromHub ? &quot;decided by the hub&quot; : &quot;rules running in the dashboard&quot;, x + w - 16, y + 24);
+  const pill = a.child ? &quot;hello!&quot; : a.level;
+  fill(a.child ? C.pink : LEVEL_COLOR[a.level] || C.muted); rect(x + 16, y + 38, 92, 28, 14);
+  fill(&quot;#fff&quot;); textSize(13); textStyle(BOLD); textAlign(CENTER, CENTER); text(pill, x + 62, y + 52);
+  textStyle(NORMAL); fill(C.ink); textAlign(LEFT, TOP); textSize(a.big ? 20 : 14);
+  text(a.text, x + 120, y + 40, w - 136, a.big ? 80 : 44);
+  textSize(a.big ? 15 : 12); let ly = y + (a.big ? 128 : 84);
+  fill(C.ink); (a.signals || []).slice(0, 3).forEach(t =&gt; { text(&quot;· &quot; + t, x + 16, ly, w - 32); ly += a.big ? 22 : 18; });
+  fill(C.muted); (a.context || []).slice(0, 2).forEach(t =&gt; { text(&quot;· &quot; + t, x + 16, ly, w - 32); ly += a.big ? 22 : 18; });
+  textAlign(LEFT, BASELINE);
+}
+
+function drawEvents(x, y, w, h) {
+  card(x, y, w, h, &quot;what just happened&quot;);
+  textSize(12); textAlign(LEFT, BASELINE);
+  const hidden = [&quot;breathing_high&quot;, &quot;cough&quot;, &quot;night_move&quot;, &quot;hot_no_water&quot;];
+  const list = role === &quot;child&quot; ? events.filter(e =&gt; !hidden.includes(e.type)) : events;
+  if (!list.length) { fill(C.muted); text(&quot;Move a slider, press a button or flip the door in Wokwi.&quot;, x + 16, y + 50); return; }
+  list.slice(0, 5).forEach((e, i) =&gt; {
+    const t = e.at.toLocaleTimeString([], { hour: &quot;2-digit&quot;, minute: &quot;2-digit&quot;, second: &quot;2-digit&quot; });
+    const withValue = [&quot;drink&quot;, &quot;eat&quot;, &quot;water_refill&quot;, &quot;food_refill&quot;, &quot;breathing_high&quot;].includes(e.type);
+    const v = e.unit === &quot;C&quot; ? &quot; &quot; + round(e.value) + &quot; °C&quot; : withValue ? &quot; &quot; + round(e.value) + &quot; &quot; + e.unit : &quot;&quot;;
+    fill(C.muted); text(t, x + 16, y + 48 + i * 17);
+    fill(C.ink); text((LABELS[e.type] || e.type) + v, x + 90, y + 48 + i * 17);
+  });
+}
+
+// ---------- numbers (click a tile to chart it) ----------
+function drawTiles(x, y, w, h) {
+  const st = s || {}, nm = normals();
+  const tw = (w - 5 * 12) / 6;
+  TILES.forEach((t, i) =&gt; {
+    const [label, key, unit, note] = t;
+    const tx = x + (i % 6) * (tw + 12), ty = y + floor(i / 6) * (h + 10);
+    const on = metric === key, b = { x: tx, y: ty, w: tw, h: h, go: () =&gt; (metric = key) };
+    const hover = inside(b);
+    let v = st[key];
+    if (key === &quot;breath_bpm&quot; &amp;&amp; !st.in_bed) v = null;
+    if (key === &quot;dog_kg&quot; &amp;&amp; !v) v = null;
+    const shown = v === null || v === undefined ? &quot;–&quot; : (key === &quot;dog_kg&quot; ? nf(v, 1, 1) : round(v)) + (unit ? &quot; &quot; + unit : &quot;&quot;);
+    fill(on ? C.hl : C.card); stroke(on ? C.pink : hover ? C.muted : C.line); strokeWeight(on ? 1.5 : 1); rect(tx, ty, tw, h, 12); noStroke();
+    fill(C.muted); textSize(11); textAlign(LEFT, BASELINE); text(label, tx + 14, ty + 19);
+    fill(C.ink); textSize(19); textStyle(BOLD); text(shown, tx + 14, ty + 43); textStyle(NORMAL);
+    fill(C.muted); textSize(10.5); text(note(nm), tx + 14, ty + 57);
+    buttons.push(b);
+  });
+}
+
+function drawChart(x, y, w, h) {
+  const t = TILES.find(t =&gt; t[1] === metric);
+  card(x, y, w, h, t[0] + &quot; over the last &quot; + hist.length + &quot; readings · click another tile to change&quot;);
+  const px = x + 50, py = y + 40, pw = w - 80, ph = h - 60;
+  const vals = hist.map(d =&gt; (metric === &quot;breath_bpm&quot; &amp;&amp; !d.in_bed) ? null : (d[metric] || 0));
+  const normal = t[4] ? t[4](normals()) : null;
+  const maxV = max(1, normal ? normal * 1.4 : 0, ...vals.filter(v =&gt; v !== null)) * 1.1;
+  stroke(C.line); strokeWeight(1);
+  for (let i = 0; i &lt;= 4; i++) {
+    const v = maxV * i / 4, yy = py + ph - (v / maxV) * ph; line(px, yy, px + pw, yy);
+    noStroke(); fill(C.muted); textSize(10.5); textAlign(RIGHT, CENTER); text(round(v), px - 8, yy); stroke(C.line);
+  }
+  if (normal) {
+    const yy = py + ph - (normal / maxV) * ph;
+    stroke(C.pink); strokeWeight(1); drawingContext.setLineDash([5, 4]); line(px, yy, px + pw, yy); drawingContext.setLineDash([]);
+    noStroke(); fill(C.pink); textSize(10.5); textAlign(RIGHT, BASELINE); text(metric === &quot;breath_bpm&quot; ? &quot;raised above&quot; : &quot;normal&quot;, px + pw, yy - 4);
+  }
+  noFill(); stroke(C.blue); strokeWeight(2);
+  let drawing = false;
+  vals.forEach((v, i) =&gt; {
+    const xx = px + (vals.length &gt; 1 ? i / (vals.length - 1) : 0) * pw;
+    if (v === null) { if (drawing) { endShape(); drawing = false; } return; }
+    if (!drawing) { beginShape(); drawing = true; }
+    vertex(xx, py + ph - (v / maxV) * ph);
+  });
+  if (drawing) endShape();
+  if (!hist.length) { noStroke(); fill(C.muted); textSize(12); textAlign(CENTER, CENTER); text(&quot;no data yet&quot;, x + w / 2, y + h / 2); }
+  textAlign(LEFT, BASELINE);
+}
+</code></pre></details>
+<details><summary><span class="t-en">The dashboard page, index.html (14 lines)</span><span class="t-zh">仪表盘页面 index.html（14 行）</span></summary><p><span class="t-en"><a href="../code/pawlife/p2-dashboard/index.html" download>Download index.html</a></span><span class="t-zh"><a href="../code/pawlife/p2-dashboard/index.html" download>下载 index.html</a></span></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;title&gt;PawLife Senior · live dashboard&lt;/title&gt;
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js&quot;&gt;&lt;/script&gt;
+  &lt;style&gt;html,body{margin:0;background:#fafafa}canvas{display:block;margin:0 auto}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;script src=&quot;sketch.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details>
 <h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
 <ul>
 <li>American Kennel Club (n.d.) <em>How to keep your dog cool in the summer heat</em>. Available at: <a href="https://www.akc.org/expert-advice/sports/keep-dog-cool-summer-heat/" rel="noopener" target="_blank">https://www.akc.org/expert-advice/sports/keep-dog-cool-summer-heat/</a> (Accessed: 3 December 2026).</li>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Reflection After the Final Presentation</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title"><span class="t-en">Reflection After the Final Presentation</span><span class="t-zh">期末展示之后的反思</span></h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 18</span><span class="t-zh">开发作品集 · 18</span></p>
+    </div>
+    <article class="prose">
+<p><span class="t-en">Today I presented PawLife Senior from start to finish, from the problem and the theory to four prototypes and what they showed. Telling the whole story in one go made it easier to see which parts belong together and which parts are still missing. This post records three decisions I took away from it. The hub stays small and becomes a network, the home also looks outside, and the front door starts to help the people as well as the dog.</span><span class="t-zh">今天我从头到尾展示了 PawLife Senior，从问题和理论，到四个原型以及它们说明了什么。一次把整个故事讲完，让我更容易看清哪些部分是连在一起的、哪些部分还缺着。这篇文章记录我从中得到的三个决定。中枢保持小巧，并变成一个网络，家也开始关注室外，前门不只照顾狗，也开始帮助人。</span></p>
+<h3><span class="t-en">The presentation</span><span class="t-zh">展示</span></h3>
+<p><span class="t-en">Here is my final presentation video and the slides that go with it.</span><span class="t-zh">这是我的期末展示视频，以及配套的幻灯片。</span></p>
+<figure class="fig-wide"><video controls preload="metadata" playsinline poster="../assets/posts/fp1/final-video-poster.webp"><source src="../assets/posts/fp1/pawlife-senior-video.mp4" type="video/mp4" /></video><figcaption><span class="t-en">PawLife Senior, my final presentation video (10 minutes 25 seconds).</span><span class="t-zh">PawLife Senior 期末展示视频（10 分 25 秒）。</span></figcaption></figure>
+<figure class="fig-wide slides-embed"><iframe src="../assets/posts/fp1/final-presentation.pdf#navpanes=0&amp;view=FitH" title="Final presentation slides" loading="lazy"></iframe><figcaption><span class="t-en">The 18 slides from the final presentation. If they do not show, <a href="../assets/posts/fp1/final-presentation.pdf" target="_blank">open them as a PDF</a> or <a href="../assets/posts/fp1/final-presentation.pptx" download>download the PowerPoint file</a>.</span><span class="t-zh">期末展示的 18 页幻灯片。如果没有显示，可以<a href="../assets/posts/fp1/final-presentation.pdf" target="_blank">用 PDF 打开</a>，或<a href="../assets/posts/fp1/final-presentation.pptx" download>下载 PowerPoint 文件</a>。</span></figcaption></figure>
+<h3><span class="t-en">1. No Raspberry Pi, and a network of ESP32 boards</span><span class="t-zh">1. 不用树莓派，改用多块 ESP32 组成网络</span></h3>
+<p><span class="t-en">Going back to a Raspberry Pi is not the plan. Prototype 1 showed that the hub only needs to collect readings, keep a daily record and run simple rules, and an ESP32 can do all of that with far less power and set-up. The next question is how the objects reach the hub. In a real flat the bowls, the bed, the front door and a sensor outside may be too far apart, or behind too many walls, for every board to talk to the hub directly.</span><span class="t-zh">回到树莓派不在计划里。原型 1 已经说明，中枢只需要收集读数、保存每日记录和运行简单的规则，而 ESP32 都能做到，功耗和设置也少得多。下一个问题是各个物件怎样连到中枢。在真实的公寓里，碗、狗窝、前门和室外的传感器可能离得太远，或者隔着太多墙，不是每块板子都能直接和中枢通信。</span></p>
+<p><span class="t-en">So I want to try several ESP32 boards working as a mesh network, where each board can pass messages on for the others. If the bed cannot reach the hub, its message can travel through the board on the bowls instead. Espressif offers its own mesh option, ESP-WIFI-MESH (Espressif Systems, n.d.), and ESP-NOW messages can also be relayed from board to board. I have not tested either yet. The first test is simple. I will put three boards in three rooms and count how many messages arrive at the hub.</span><span class="t-zh">所以我想试试让多块 ESP32 组成一个网状网络（mesh network），每块板子都可以替其他板子转发消息。如果狗窝连不到中枢，它的消息就可以经过碗上的那块板子传过去。Espressif 有自己的网状网络方案 ESP-WIFI-MESH（Espressif Systems, n.d.），ESP-NOW 的消息也可以在板子之间一块一块地转发。这两种我都还没测试。第一个测试很简单。在三个房间各放一块板子，数一数有多少条消息到达了中枢。</span></p>
+<h3><span class="t-en">2. Looking outside, heat and the daily walk</span><span class="t-zh">2. 关注室外，高温和每天的散步</span></h3>
+<p><span class="t-en">So far the home only knows the temperature inside. But for many dogs the danger on a hot day is outside, on the walk. A UK study of veterinary records found that exercise, not a hot car, was the most common trigger of heat-related illness in dogs, behind about three quarters of cases. It also found that older dogs were at greater risk just from being outside in hot weather (Hall, Carter and O’Neill, 2020). An older dog on a summer walk faces both risks, and that is exactly the dog this project is for.</span><span class="t-zh">到目前为止，家只知道室内的温度。但对很多狗来说，热天真正的危险在室外，在散步的时候。一项基于兽医病历的英国研究发现，狗的热相关疾病最常见的诱因是运动，而不是被留在高温的车里，约占四分之三的病例。研究还发现，老年犬仅仅是在炎热天气待在室外，风险就更高（Hall, Carter and O’Neill, 2020）。夏天出门散步的老年犬同时面临这两种风险，而这正是这个项目所关注的狗。</span></p>
+<p><span class="t-en">So I want to add an outdoor thermometer, a small weatherproof sensor by a window or on a balcony, that sends the real outside temperature to the hub. Each morning the hub sends the family one short message about the day, worded as advice for the walk rather than a weather report.</span><span class="t-zh">所以我想加一个室外温度计，也就是一个放在窗边或阳台上的防水小传感器，把真实的室外温度发送给中枢。每天早上，中枢给家人发一条简短的消息，内容是关于散步的建议，而不是一份天气预报。</span></p>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">outside</span><span class="t-zh">室外</span></th><th><span class="t-en">morning message</span><span class="t-zh">早上的消息</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">mild</span><span class="t-zh">温和</span></td><td><span class="t-en">“A good day for a walk.”</span><span class="t-zh">“今天很适合出门散步。”</span></td></tr>
+<tr><td><span class="t-en">warm</span><span class="t-zh">偏热</span></td><td><span class="t-en">“Warm today. Walk early or late, and take water for Milo.”</span><span class="t-zh">“今天有点热。早点或晚点出门，记得给 Milo 带水。”</span></td></tr>
+<tr><td><span class="t-en">hot</span><span class="t-zh">很热</span></td><td><span class="t-en">“Hot today. Keep walks short, stay in the shade and take plenty of water.”</span><span class="t-zh">“今天很热。散步时间短一点，待在阴凉处，多带些水。”</span></td></tr>
+<tr><td><span class="t-en">cold or wet</span><span class="t-zh">寒冷或下雨</span></td><td><span class="t-en">“Cold and wet. Older dogs feel the cold, so a short walk is enough.”</span><span class="t-zh">“又冷又湿。老年犬怕冷，短短走一圈就够了。”</span></td></tr>
+</tbody></table><figcaption><span class="t-en">A first draft of the morning messages. The temperature bands are not set yet and should be checked with a vet.</span><span class="t-zh">早上消息的初稿。温度区间还没有定，应该请兽医检查。</span></figcaption></figure>
+<p><span class="t-en">This also fits the four voices from prototype 2. The main carer can get the numbers, while the child gets a simple job, such as “today it is your turn to carry Milo’s water”.</span><span class="t-zh">这也和原型 2 里的四种说法相吻合。主要照顾者可以看到具体数字，孩子则得到一个简单的任务，比如 “今天轮到你帮 Milo 带水”。</span></p>
+<h3><span class="t-en">3. The front door as a reminder</span><span class="t-zh">3. 把前门变成提醒</span></h3>
+<p><span class="t-en">The PIR by the front door cannot tell Milo from a person, which was a weakness in prototype 4. Here that does not matter, because the new feature is for the people. When someone is about to go out with the dog, the hub can remind them what to take, such as Milo’s water bottle, poo bags and, if the morning data says rain, an umbrella.</span><span class="t-zh">前门旁边的 PIR 分不清是 Milo 还是人，这在原型 4 里是一个弱点。但在这里这不重要，因为这个新功能是给人用的。当有人准备带狗出门时，中枢可以提醒他们带上需要的东西，比如 Milo 的水杯、拾便袋，如果早上的数据显示会下雨，还有雨伞。</span></p>
+<p><span class="t-en">The order of the two signals decides whether someone is leaving or coming home. Movement inside first, then the door opening, means someone is going out. The door opening first, then movement, means someone has come in. Movement on its own, with the door closed, is just someone walking past.</span><span class="t-zh">两个信号的先后顺序决定了是有人出门还是有人回家。先在屋里检测到动作，然后门打开，说明有人要出门。先开门，然后才检测到动作，说明有人回来了。只有动作、门一直关着，只是有人路过。</span></p>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">what happens</span><span class="t-zh">发生了什么</span></th><th><span class="t-en">what it means</span><span class="t-zh">意味着什么</span></th><th><span class="t-en">reminder?</span><span class="t-zh">提醒？</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">movement, then the door opens</span><span class="t-zh">先有动作，然后门打开</span></td><td><span class="t-en">someone is going out</span><span class="t-zh">有人要出门</span></td><td><span class="t-en">yes</span><span class="t-zh">是</span></td></tr>
+<tr><td><span class="t-en">the door opens, then movement</span><span class="t-zh">先开门，然后有动作</span></td><td><span class="t-en">someone has come home</span><span class="t-zh">有人回家了</span></td><td><span class="t-en">no</span><span class="t-zh">否</span></td></tr>
+<tr><td><span class="t-en">movement, and the door stays closed</span><span class="t-zh">有动作，但门一直关着</span></td><td><span class="t-en">someone walking past</span><span class="t-zh">有人路过</span></td><td><span class="t-en">no</span><span class="t-zh">否</span></td></tr>
+<tr><td><span class="t-en">the door opens, with no movement</span><span class="t-zh">门打开了，但没有动作</span></td><td><span class="t-en">a door left open, as in prototype 4</span><span class="t-zh">门没关好，和原型 4 一样</span></td><td><span class="t-en">no reminder, but the door alert can still apply</span><span class="t-zh">不发提醒，但门的警告仍然可能触发</span></td></tr>
+</tbody></table><figcaption><span class="t-en">When the leaving reminder fires. The two signals must happen within a few seconds of each other.</span><span class="t-zh">出门提醒什么时候触发。两个信号必须在几秒之内先后发生。</span></figcaption></figure>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">step</span><span class="t-zh">步骤</span></th><th><span class="t-en">what happens</span><span class="t-zh">发生了什么</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">1</span><span class="t-zh">1</span></td><td><span class="t-en">the motion sensor sees someone near the door</span><span class="t-zh">运动传感器检测到门口有人</span></td></tr>
+<tr><td><span class="t-en">2</span><span class="t-zh">2</span></td><td><span class="t-en">the door opens within a few seconds</span><span class="t-zh">几秒之内门被打开</span></td></tr>
+<tr><td><span class="t-en">3</span><span class="t-zh">3</span></td><td><span class="t-en">the hub checks the outside temperature and the chance of rain from the morning</span><span class="t-zh">中枢查看早上得到的室外温度和下雨的可能</span></td></tr>
+<tr><td><span class="t-en">4</span><span class="t-zh">4</span></td><td><span class="t-en">a short message on the phone, such as “take water, bags and an umbrella”</span><span class="t-zh">手机上收到一条短消息，比如 “带上水、袋子和雨伞”</span></td></tr>
+</tbody></table><figcaption><span class="t-en">The leaving reminder, step by step.</span><span class="t-zh">出门提醒，一步一步。</span></figcaption></figure>
+<p><span class="t-en">This rule also tests the idea at the centre of the project. Neither sensor means anything on its own, but read together, and in order, they can tell leaving from arriving. It is the same lesson as the escape alert, used for a gentler purpose.</span><span class="t-zh">这条规则也检验了项目的核心想法。两个传感器单独都说明不了什么，但放在一起、按顺序解读，就能分清出门和回家。这和走失提醒是同一个道理，只是用在了一个更温和的地方。</span></p>
+<h3><span class="t-en">What changes in the system</span><span class="t-zh">系统中的变化</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en">part</span><span class="t-zh">部分</span></th><th><span class="t-en">before</span><span class="t-zh">之前</span></th><th><span class="t-en">after this reflection</span><span class="t-zh">这次反思之后</span></th></tr></thead><tbody>
+<tr><td><span class="t-en">hub and links</span><span class="t-zh">中枢与连接</span></td><td><span class="t-en">one ESP32 hub, objects linked directly with ESP-NOW</span><span class="t-zh">一个 ESP32 中枢，物件通过 ESP-NOW 直接连接</span></td><td><span class="t-en">several ESP32 boards in a mesh, so messages can travel through each other</span><span class="t-zh">多块 ESP32 组成网状网络，消息可以互相转发</span></td></tr>
+<tr><td><span class="t-en">temperature</span><span class="t-zh">温度</span></td><td><span class="t-en">inside only, as context for drinking</span><span class="t-zh">只有室内，作为饮水的背景信息</span></td><td><span class="t-en">inside and outside, with a morning message about the walk</span><span class="t-zh">室内和室外，并在早上发一条关于散步的消息</span></td></tr>
+<tr><td><span class="t-en">front door</span><span class="t-zh">前门</span></td><td><span class="t-en">escape and door-left-open alerts</span><span class="t-zh">走失和门没关好的警告</span></td><td><span class="t-en">also a leaving reminder, triggered only by movement followed by the door opening</span><span class="t-zh">还有出门提醒，只在先有动作、再开门时触发</span></td></tr>
+</tbody></table><figcaption><span class="t-en">Three changes after the final presentation.</span><span class="t-zh">期末展示之后的三个变化。</span></figcaption></figure>
+<h3><span class="t-en">Reflection</span><span class="t-zh">反思</span></h3>
+<p><span class="t-en">Until now every feature has been about noticing a problem with the dog. Both new ideas are different. The morning message and the leaving reminder help the family on ordinary days, before anything has gone wrong. I think this matters for whether a family keeps the system at all. A system that only speaks when something is wrong is easy to forget, or to fear. One that is quietly useful every day earns a place in the home, so that when it does say something has changed, people are still listening.</span><span class="t-zh">到目前为止，每一个功能都是为了察觉狗身上的问题。这两个新想法不一样。早上的消息和出门提醒在平常的日子里帮助家人，在任何问题出现之前。我觉得这关系到一个家庭会不会一直用这个系统。一个只在出问题时才说话的系统很容易被忘掉，或者让人害怕。而一个每天都安静地派上用场的系统，会在家里占有一席之地，这样当它真的说 “有东西变了” 的时候，大家还在听。</span></p>
+<p><span class="t-en">There are new risks too. An outdoor sensor needs power and protection from rain, a daily message could become one more notification people ignore, and too many reminders at the door could become a nag. My next steps are to test a network of three boards, put a weatherproof temperature sensor outside and compare it with a weather service for a week, and try the leaving rule on a real door, counting how often it fires correctly when someone goes out and stays silent when someone comes home.</span><span class="t-zh">新的风险也随之而来。室外传感器需要供电，也需要防雨。每天的消息可能变成又一条被忽略的通知，门口的提醒太多也可能让人厌烦。我的下一步是测试由三块板子组成的网状网络，在室外放一个防水温度传感器并和天气服务对比一周，以及在一扇真实的门上试用出门规则，统计有人出门时它正确触发了多少次，有人回家时它是否保持安静。</span></p>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
+<ul>
+<li>Espressif Systems (n.d.) <em>ESP-WIFI-MESH programming guide</em>. ESP-IDF documentation. Available at: <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-wifi-mesh.html" rel="noopener" target="_blank">https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/esp-wifi-mesh.html</a> (Accessed: 11 December 2026).</li>
+<li>Hall, E.J., Carter, A.J. and O’Neill, D.G. (2020) ‘Dogs don’t die just in hot cars: exertional heat-related illness (heatstroke) is a greater threat to UK dogs’, <em>Animals</em>, 10(8), 1324. Available at: <a href="https://doi.org/10.3390/ani10081324" rel="noopener" target="_blank">https://doi.org/10.3390/ani10081324</a> (Accessed: 11 December 2026).</li>
+</ul>
+</article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

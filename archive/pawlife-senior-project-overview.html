@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / PawLife Senior, a Home That Notices</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y3/fp1" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y3/fp1"><span class="t-en">year 3 · final project 1</span><span class="t-zh">三年级 · 毕业项目 1</span></a></p>
+      <h1 class="post__title"><span class="t-en">PawLife Senior, a Home That Notices</span><span class="t-zh">PawLife Senior，一个会察觉变化的家</span></h1>
+      <p class="post__meta"><span class="t-en">development portfolio · 01</span><span class="t-zh">开发作品集 · 01</span></p>
+    </div>
+    <article class="prose">
+<p><span class="t-en">PawLife Senior is a whole-home system for older dogs. Sensors in the bowls, the bed and the front door learn what is normal for one dog, and tell the family in plain words when something slowly starts to change.</span><span class="t-zh">PawLife Senior 是一个为老年犬设计的全屋系统。碗、狗窝和前门上的传感器会学习一只狗平时是什么样子，当有东西开始慢慢改变时，就用简单的话告诉家人。</span></p>
+<figure class="fig-wide"><img alt="A small home scene in a classroom with paper food and water bowls on the floor, a toy dog called Milo, and an ESP32 hub with sensors and a laptop showing a live dashboard on a low table" height="789" loading="lazy" src="../assets/posts/fp1/wizard-of-oz-scene.webp" width="1400"/><figcaption><span class="t-en">A home scene in a classroom, with paper bowls, a paper bed, Milo the toy dog, real sensors on one hub and a live dashboard.</span><span class="t-zh">教室里搭的家庭场景，有纸碗、纸狗窝、玩具狗 Milo、接在一个中枢上的真实传感器，以及一个实时仪表盘。</span></figcaption></figure>
+<h3><span class="t-en">Why it matters</span><span class="t-zh">为什么要做这个</span></h3>
+<p><span class="t-en">Older dogs change slowly. They drink a little more, sleep a little longer and get up more stiffly. The people who see them every day are often the last to notice, and many owners put real signs of illness down to old age (Wallis et al., 2023). The information is already there in small daily habits, but nobody is writing it down.</span><span class="t-zh">老年犬的变化很慢。它们喝水多了一点，睡得久了一点，起身时更僵硬一点。每天和它们在一起的人，往往是最后才注意到的，很多主人会把真正的病征当成年纪大了（Wallis et al., 2023）。这些信息其实就藏在日常的小习惯里，只是没有人把它记下来。</span></p>
+<h3><span class="t-en">What it does</span><span class="t-zh">它做什么</span></h3>
+<p><span class="t-en">Load cells under the bowls and the bed, a sensor on the front door and a room thermometer all report to one small hub at home. Over the first weeks the hub learns this dog’s normal day. After that it stays quiet, and only speaks when several signals change together. Then it sends one calm message, written a little differently for each person in the family. It never names an illness, it never touches the dog, and it keeps working even if a company’s server goes down.</span><span class="t-zh">碗和狗窝下面的称重传感器、前门上的传感器和一个室温计，都把数据交给家里的一个小中枢。最初几周，中枢会学习这只狗平常的一天是什么样子。之后它就保持安静，只有当好几个信号一起变化时才开口。这时它会发出一条平静的消息，并为家里每个人换一种说法。它从不说出病名，从不接触狗的身体，即使某家公司的服务器停了，它也照样运行。</span></p>
+<h3><span class="t-en">The main idea</span><span class="t-zh">核心观点</span></h3>
+<p><span class="t-en">A home can notice slow change in an older dog early, if it watches through the things the dog already uses, compares the dog only with itself, and keeps what it learns at home. It can do this without treating the dog like a patient, the home like a hospital, or the family like full-time carers.</span><span class="t-zh">一个家可以尽早察觉老年犬身上缓慢的变化，前提是它通过狗本来就在用的东西来观察，只把狗和它自己比较，并把学到的东西留在家里。这样做不需要把狗当成病人，不需要把家变成医院，也不需要让家人变成全天候的看护。</span></p>
+<h3><span class="t-en">The project in brief</span><span class="t-zh">项目简述</span></h3>
+<figure class="ccfig"><table class="spec"><thead><tr><th><span class="t-en"></span><span class="t-zh"></span></th><th><span class="t-en"></span><span class="t-zh"></span></th></tr></thead><tbody>
+<tr><td><span class="t-en">field</span><span class="t-zh">领域</span></td><td><span class="t-en">Interaction design and creative computing, where pet technology, the smart home and animal care meet.</span><span class="t-zh">交互设计与创意计算，处在宠物科技、智能家居和动物照护的交汇处。</span></td></tr>
+<tr><td><span class="t-en">question</span><span class="t-zh">关键问题</span></td><td><span class="t-en">How can a home help a family see slow change in an older dog, without making a diagnosis, without bothering the dog, and without relying on a company’s server?</span><span class="t-zh">一个家怎样才能帮家人看到老年犬身上缓慢的变化，同时不做诊断、不打扰狗，也不依赖某家公司的服务器？</span></td></tr>
+<tr><td><span class="t-en">who it is for</span><span class="t-zh">为谁设计</span></td><td><span class="t-en">The person who mainly looks after an older family dog. Other family members, from children to grandparents, and the vet also read what it says.</span><span class="t-zh">主要照顾一只老年家犬的人。家里的其他成员，从孩子到祖父母，还有兽医，也会看到它说的内容。</span></td></tr>
+<tr><td><span class="t-en">who takes part</span><span class="t-zh">谁参与</span></td><td><span class="t-en">The dog, who uses the objects but cannot say yes or no in words, and my own family once ethics approval allows it. Until then a toy dog called Milo stands in.</span><span class="t-zh">狗，它使用这些物件，但不能用语言说好或不好。还有我的家人，等伦理审批允许之后再参与。在那之前，由一只叫 Milo 的玩具狗代替。</span></td></tr>
+<tr><td><span class="t-en">the experience</span><span class="t-zh">体验</span></td><td><span class="t-en">On a normal day nothing happens. When drinking, sleep or trips outside change together, one short message arrives. A one-page summary can be taken to the vet.</span><span class="t-zh">平常的日子里什么都不会发生。当饮水、睡眠或出门次数一起发生变化时，会收到一条简短的消息。还可以把一页总结带给兽医。</span></td></tr>
+</tbody></table></figure>
+<figure class="fig-wide"><img alt="The final app design with a palette of cream, charcoal, pale blue, slate and rust orange, and four screens with warm cream backgrounds and large numbers" height="882" loading="lazy" src="../assets/posts/fp1/app-final-design.webp" width="1400"/><figcaption><span class="t-en">The app the family would see. Pale blue means everything is as usual, and rust means something has changed.</span><span class="t-zh">家人会看到的应用。浅蓝色表示一切如常，铁锈橙表示有东西变了。</span></figcaption></figure>
+<h3><span class="t-en">Where the project is now</span><span class="t-zh">项目现在的进度</span></h3>
+<p><span class="t-en">Four prototypes have tested different parts of the system, and the <a href="reflection-prototypes-so-far.html">reflection on them</a> sets out what works and what is still simulated. In short, the bowls and the bed are still made of paper, and nothing has been tested with a real dog yet. My final presentation video and slides are on <a href="reflection-after-the-final-presentation.html">page 18</a>.</span><span class="t-zh">四个原型分别测试了系统的不同部分，<a href="reflection-prototypes-so-far.html">对它们的反思</a>写清楚了哪些能用、哪些还是模拟的。简单来说，碗和狗窝还是纸做的，也还没有和真正的狗一起测试过。我的期末展示视频和幻灯片在<a href="reflection-after-the-final-presentation.html">第 18 页</a>。</span></p>
+<h3><span class="t-en">How to read this portfolio</span><span class="t-zh">怎样阅读这个作品集</span></h3>
+<ul>
+<li><span class="t-en"><a href="possibility-map-comparing-the-options.html">Page 3</a> compares the options I started with, and pages 4 to 7 hold the early research.</span><span class="t-zh"><a href="possibility-map-comparing-the-options.html">第 3 页</a>比较了我最初的几个选项，第 4 到 7 页是早期的研究。</span></li>
+<li><span class="t-en"><a href="project-proposal-a-home-that-notices.html">Page 2</a> is my first proposal, and <a href="revised-proposal-week-7.html">page 8</a> is the revised one from week 7.</span><span class="t-zh"><a href="project-proposal-a-home-that-notices.html">第 2 页</a>是我的第一版提案，<a href="revised-proposal-week-7.html">第 8 页</a>是第 7 周的修订版。</span></li>
+<li><span class="t-en">Pages 9 to 15 cover the system design, ethics and four prototypes.</span><span class="t-zh">第 9 到 15 页是系统设计、伦理和四个原型。</span></li>
+<li><span class="t-en"><a href="decision-record.html">Page 16</a> records the decisions that changed the project.</span><span class="t-zh"><a href="decision-record.html">第 16 页</a>记录了改变项目方向的那些决定。</span></li>
+<li><span class="t-en"><a href="professional-industry-and-global-positioning.html">Page 17</a> places the project in its industry and the wider world.</span><span class="t-zh"><a href="professional-industry-and-global-positioning.html">第 17 页</a>把项目放到它所在的行业和更大的世界里。</span></li>
+<li><span class="t-en"><a href="reflection-after-the-final-presentation.html">Page 18</a> is my reflection after the final presentation.</span><span class="t-zh"><a href="reflection-after-the-final-presentation.html">第 18 页</a>是期末展示之后的反思。</span></li>
+</ul>
+<h3><span class="t-en">Bibliography</span><span class="t-zh">参考文献</span></h3>
+<ul>
+<li>Wallis, L.J., Radford, A.D., Belshaw, Z., Jackson, J., Kubinyi, E., German, A.J. and Westgarth, C. (2023) ‘“Just old age” – a qualitative investigation of owner and veterinary professional experiences of and attitudes to ageing in dogs in the UK’, <em>Journal of Small Animal Practice</em>. doi: 10.1111/jsap.13610.</li>
+</ul>
+</article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "author": "Coco Cai",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-s3-devkitc-1",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "id": "water",
+      "type": "wokwi-hx711",
+      "top": -150,
+      "left": -390,
+      "attrs": {
+        "type": "5kg"
+      }
+    },
+    {
+      "id": "food",
+      "type": "wokwi-hx711",
+      "top": -10,
+      "left": -390,
+      "attrs": {
+        "type": "5kg"
+      }
+    },
+    {
+      "id": "bed",
+      "type": "wokwi-hx711",
+      "top": 130,
+      "left": -390,
+      "attrs": {
+        "type": "50kg"
+      }
+    },
+    {
+      "id": "dht",
+      "type": "wokwi-dht22",
+      "top": 260,
+      "left": -250,
+      "attrs": {}
+    },
+    {
+      "id": "door",
+      "type": "wokwi-slide-switch",
+      "top": 330,
+      "left": -70,
+      "attrs": {}
+    },
+    {
+      "id": "collar",
+      "type": "wokwi-mpu6050",
+      "top": 430,
+      "left": -250,
+      "attrs": {}
+    },
+    {
+      "id": "breath",
+      "type": "wokwi-potentiometer",
+      "top": 440,
+      "left": -130,
+      "attrs": {}
+    },
+    {
+      "id": "light",
+      "type": "wokwi-photoresistor-sensor",
+      "top": 430,
+      "left": -20,
+      "attrs": {}
+    },
+    {
+      "id": "pirL",
+      "type": "wokwi-pir-motion-sensor",
+      "top": 440,
+      "left": 120,
+      "attrs": {}
+    },
+    {
+      "id": "pirH",
+      "type": "wokwi-pir-motion-sensor",
+      "top": 540,
+      "left": 120,
+      "attrs": {}
+    },
+    {
+      "id": "bark",
+      "type": "wokwi-pushbutton",
+      "top": 440,
+      "left": 260,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "cough",
+      "type": "wokwi-pushbutton",
+      "top": 520,
+      "left": 260,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "note",
+      "type": "wokwi-pushbutton",
+      "top": 600,
+      "left": 260,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "lbl0",
+      "type": "wokwi-text",
+      "top": -180,
+      "left": -390,
+      "attrs": {
+        "text": "water bowl"
+      }
+    },
+    {
+      "id": "lbl1",
+      "type": "wokwi-text",
+      "top": -40,
+      "left": -390,
+      "attrs": {
+        "text": "food bowl"
+      }
+    },
+    {
+      "id": "lbl2",
+      "type": "wokwi-text",
+      "top": 100,
+      "left": -390,
+      "attrs": {
+        "text": "dog bed"
+      }
+    },
+    {
+      "id": "lbl3",
+      "type": "wokwi-text",
+      "top": 230,
+      "left": -250,
+      "attrs": {
+        "text": "room climate"
+      }
+    },
+    {
+      "id": "lbl4",
+      "type": "wokwi-text",
+      "top": 300,
+      "left": -80,
+      "attrs": {
+        "text": "front door"
+      }
+    },
+    {
+      "id": "lbl5",
+      "type": "wokwi-text",
+      "top": 405,
+      "left": -250,
+      "attrs": {
+        "text": "collar"
+      }
+    },
+    {
+      "id": "lbl6",
+      "type": "wokwi-text",
+      "top": 415,
+      "left": -130,
+      "attrs": {
+        "text": "breathing"
+      }
+    },
+    {
+      "id": "lbl7",
+      "type": "wokwi-text",
+      "top": 405,
+      "left": -20,
+      "attrs": {
+        "text": "light (day/night)"
+      }
+    },
+    {
+      "id": "lbl8",
+      "type": "wokwi-text",
+      "top": 415,
+      "left": 120,
+      "attrs": {
+        "text": "living room"
+      }
+    },
+    {
+      "id": "lbl9",
+      "type": "wokwi-text",
+      "top": 515,
+      "left": 120,
+      "attrs": {
+        "text": "hallway"
+      }
+    },
+    {
+      "id": "lbl10",
+      "type": "wokwi-text",
+      "top": 448,
+      "left": 310,
+      "attrs": {
+        "text": "bark"
+      }
+    },
+    {
+      "id": "lbl11",
+      "type": "wokwi-text",
+      "top": 528,
+      "left": 310,
+      "attrs": {
+        "text": "cough"
+      }
+    },
+    {
+      "id": "lbl12",
+      "type": "wokwi-text",
+      "top": 608,
+      "left": 310,
+      "attrs": {
+        "text": "I noticed something"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "water:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "water:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "water:DT",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "water:SCK",
+      "esp:5",
+      "green",
+      []
+    ],
+    [
+      "food:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "food:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "food:DT",
+      "esp:6",
+      "blue",
+      []
+    ],
+    [
+      "food:SCK",
+      "esp:7",
+      "green",
+      []
+    ],
+    [
+      "bed:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "bed:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bed:DT",
+      "esp:15",
+      "blue",
+      []
+    ],
+    [
+      "bed:SCK",
+      "esp:16",
+      "green",
+      []
+    ],
+    [
+      "dht:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:17",
+      "orange",
+      []
+    ],
+    [
+      "door:2",
+      "esp:18",
+      "violet",
+      []
+    ],
+    [
+      "door:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "collar:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "collar:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "collar:SDA",
+      "esp:8",
+      "blue",
+      []
+    ],
+    [
+      "collar:SCL",
+      "esp:9",
+      "green",
+      []
+    ],
+    [
+      "breath:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "breath:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "breath:SIG",
+      "esp:1",
+      "orange",
+      []
+    ],
+    [
+      "light:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "light:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "light:DO",
+      "esp:3",
+      "orange",
+      []
+    ],
+    [
+      "pirL:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "pirL:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pirL:OUT",
+      "esp:12",
+      "orange",
+      []
+    ],
+    [
+      "pirH:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "pirH:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pirH:OUT",
+      "esp:13",
+      "orange",
+      []
+    ],
+    [
+      "bark:1.l",
+      "esp:14",
+      "violet",
+      []
+    ],
+    [
+      "bark:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "cough:1.l",
+      "esp:21",
+      "violet",
+      []
+    ],
+    [
+      "cough:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "note:1.l",
+      "esp:47",
+      "violet",
+      []
+    ],
+    [
+      "note:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

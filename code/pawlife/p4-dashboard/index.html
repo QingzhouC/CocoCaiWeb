@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawLife Senior · Live hub</title>
+<script src="p5.min.js"></script>
+<style>
+  :root { --ink:#1F2A33; --muted:#6B7680; --rust:#B4532A; --blue:#4F7FA8; --bg:#F6F3EE; --line:#E3DED6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #bar { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 18px;
+    border-bottom: 1px solid var(--line); background: #fff; font-size: 14px; flex-wrap: nowrap; overflow-x: auto; }
+  .brand { font-size: 16px; white-space: nowrap; }
+  button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--ink);
+    background: var(--ink); color: #fff; cursor: pointer; white-space: nowrap; }
+  button.ghost { background: #fff; color: var(--ink); }
+  button:disabled { opacity: .4; cursor: default; }
+  .pill { padding: 5px 12px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+  .pill.off { background: #ECE8E1; color: var(--muted); }
+  .pill.live { background: #DDF1E5; color: #1F6B43; }
+  .pill.demo { background: #FCEBD9; color: #8A4B12; }
+  .pill.stale { background: #F6E3DA; color: var(--rust); }
+  label { white-space: nowrap; color: var(--muted); }
+  label span { color: var(--ink); font-weight: 600; display: inline-block; min-width: 2.2em; text-align: right; }
+  input[type=range] { width: 110px; vertical-align: middle; accent-color: var(--rust); }
+  .spacer { flex: 1; }
+  #stage { position: absolute; top: 56px; left: 0; right: 0; bottom: 0; }
+</style>
+</head>
+<body>
+  <header id="bar">
+    <div class="brand"><b>PawLife Senior</b> · live hub</div>
+    <button id="connect">Connect hub (USB)</button>
+    <button id="demo" class="ghost">Demo data</button>
+    <span id="status" class="pill off">Not connected</span>
+    <div class="spacer"></div>
+    <label>Hot alert at <span id="hotv">27</span> °C <input id="hot" type="range" min="18" max="35" step="0.5" value="27"></label>
+    <label>High heart rate at <span id="hrv">110</span> bpm <input id="hr" type="range" min="60" max="160" step="1" value="110"></label>
+  </header>
+  <main id="stage"></main>
+  <script src="sketch.js"></script>
+</body>
+</html>
