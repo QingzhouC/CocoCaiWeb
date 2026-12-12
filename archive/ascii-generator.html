@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / ASCII Generator</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#personal" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#personal"><span class="t-en">personal</span><span class="t-zh">个人项目</span></a></p>
+      <h1 class="post__title"><span class="t-en">ASCII Generator</span><span class="t-zh">ASCII 生成器</span></h1>
+      <p class="post__meta"><span class="t-en">personal project · creative coding tool</span><span class="t-zh">个人项目 · 创意编程工具</span></p>
+    </div>
+    <article class="prose">
+      <figure class="fig-narrow-wide"><video controls="" muted="" playsinline="" poster="../assets/posts/ascii/v-ascii-wave-poster.webp" preload="metadata" src="../assets/posts/ascii/v-ascii-wave.mp4"></video><figcaption><span class="t-en">A water-splash clip turned into moving ASCII characters with the default settings.</span><span class="t-zh">一段水花视频，用默认参数变成了流动的 ASCII 字符。</span></figcaption></figure>
+
+      <p><span class="t-en">ASCII Generator is a browser tool I built in my own time. You drop in a video or an image and it redraws every frame as characters such as <code>.</code>, <code>=</code>, <code>#</code> and <code>@</code>. I wanted the result to feel like water rather than a flat grid of letters, so a lot of the work went into motion, depth and the way the characters react to the mouse. It runs on plain HTML, CSS and JavaScript with no libraries, and the code is on <a href="https://github.com/QingzhouC/ascii-generator" rel="noopener" target="_blank">GitHub</a>.</span><span class="t-zh">ASCII 生成器是我在课余时间做的一个浏览器工具。拖入一段视频或一张图片，它就会把每一帧都用 <code>.</code>、<code>=</code>、<code>#</code>、<code>@</code> 这样的字符重新画出来。我希望效果像水一样流动，而不是一张平平的字母格子，所以大部分功夫都花在了运动感、厚度，以及字符对鼠标的反应上。它只用了原生的 HTML、CSS 和 JavaScript，没有用任何库，代码放在 <a href="https://github.com/QingzhouC/ascii-generator" rel="noopener" target="_blank">GitHub</a> 上。</span></p>
+
+      <h2><span class="t-en">1. The interface</span><span class="t-zh">1. 界面</span></h2>
+      <figure><img alt="Dark interface with a settings panel on the left and a white preview showing a wave drawn in blue ASCII characters" height="900" loading="lazy" src="../assets/posts/ascii/interface.webp" width="1440" /><figcaption><span class="t-en">The settings panel on the left and the live preview on the right.</span><span class="t-zh">左边是参数面板，右边是实时预览。</span></figcaption></figure>
+      <p><span class="t-en">The left panel groups the settings into image processing, background detection, subject detection, characters, colour, thickness, animation and playback. Every slider has a tooltip that explains what it changes, and one button puts everything back to the defaults. The whole interface switches between Chinese and English. I also replaced the blue interface text with high-contrast colours, because the blue was hard to read on the dark background.</span><span class="t-zh">左边的面板把参数分成几组：图像处理、背景识别、主体识别、字符、颜色、厚度、动画和播放。每个滑块都有提示，说明它会改变什么，还有一个按钮可以一键恢复默认值。整个界面可以在中文和英文之间切换。我还把界面里的蓝色文字换成了高对比度的颜色，因为蓝字在深色背景上很难看清。</span></p>
+
+      <h2><span class="t-en">2. From pixels to characters</span><span class="t-zh">2. 从像素到字符</span></h2>
+      <p><span class="t-en">Each frame is shrunk onto a hidden canvas, one pixel for each character cell. For video, the tool first decides whether the background is light or dark from the average brightness, then drops the background pixels so only the subject is drawn. For the rest it builds three maps. The body map is the brightness of the subject. The edge map comes from how much each cell differs from its neighbours. The motion map compares the frame with the one before. I mix them at 60%, 33% and 7%, and smooth the result over time so the characters drift instead of jumping.</span><span class="t-zh">每一帧先被缩小画到一块隐藏的画布上，一个像素对应一个字符格。对于视频，工具先根据平均亮度判断背景是亮还是暗，再把背景像素去掉，只画主体。剩下的部分会生成三张图：主体图是主体的亮度，边缘图来自每个格子和相邻格子的差别，运动图则把这一帧和上一帧做比较。我把它们按 60%、33% 和 7% 混合，再在时间上做平滑，这样字符会缓缓漂移，而不是跳来跳去。</span></p>
+      <p><span class="t-en">The final value of a cell picks the character, from the lightest to the heaviest in the character set. The default set is <code>.:-=+*01#%@</code>, and there are presets for blocks, Braille and dots. It also decides how likely the cell is to be drawn at all, so faint areas break up into scattered marks. Stronger cells are drawn several times, each copy shifted a little along the slope of the image and fainter than the last. This stacking gives the wave its thickness.</span><span class="t-zh">每个格子最后的数值决定用哪个字符，从字符集里最轻的到最重的依次对应。默认字符集是 <code>.:-=+*01#%@</code>，另外还有方块、盲文和点阵等预设。这个数值也决定这个格子被画出来的概率，所以较淡的区域会散成零星的符号。越强的格子会被画好几遍，每一层都沿着图像的坡度稍微错开，而且比上一层更淡。这种叠加让水波有了厚度。</span></p>
+      <p><span class="t-en">Images go through a separate path tuned for light and shade. The tool stretches the brightness range, adds an embossed shading as if lit from the top left, and can apply Bayer or Floyd–Steinberg dithering to fake smoother gradients with only a few characters.</span><span class="t-zh">图片走另一条单独的流程，重点在明暗层次。工具会拉伸亮度范围，加上一层仿佛从左上方打光的浮雕阴影，还可以使用 Bayer 或 Floyd–Steinberg 抖动，用很少的几种字符模拟出更平滑的渐变。</span></p>
+
+      <h2><span class="t-en">3. Motion and effects</span><span class="t-zh">3. 运动和效果</span></h2>
+      <p><span class="t-en">On top of the conversion there are five animations (fade in, scanline, flicker, wave and glitch) and three ways for the picture to appear (from the centre, from the top or from the edges). If looping is off, the video stops on its last frame, but the picture keeps moving. The characters ease into a slow drift, and a small share of them twinkle at their own pace, so the still frame looks like light on water.</span><span class="t-zh">在转换之上，还有五种动画（淡入、扫描线、闪烁、波浪和故障），以及三种画面出现的方式（从中心、从上到下、从边缘）。如果关掉循环，视频会停在最后一帧，但画面不会静止。字符会缓缓进入一种慢慢漂移的状态，还有一小部分字符按各自的节奏闪烁，让定格的画面看起来像水面上的波光。</span></p>
+
+      <h2><span class="t-en">4. Exporting and the water ripple</span><span class="t-zh">4. 导出和水波涟漪</span></h2>
+      <p><span class="t-en">There are three ways to take the result away. You can record the animation as an MP4, which falls back to WebM where the browser can't record MP4. You can save an image result as a PNG. You can also export the code, which writes one standalone HTML file with the media and every setting built in, so it can go straight onto a website.</span><span class="t-zh">结果可以用三种方式带走：把动画录成 MP4 视频（浏览器不支持录 MP4 时改用 WebM），把图片结果存成 PNG，或者导出代码。导出代码会生成一个独立的 HTML 文件，媒体和所有参数都内嵌在里面，可以直接放到网站上。</span></p>
+      <figure class="fig-narrow-wide"><video controls="" muted="" playsinline="" poster="../assets/posts/ascii/v-ripple-poster.webp" preload="metadata" src="../assets/posts/ascii/v-ripple.mp4"></video><figcaption><span class="t-en">Clicking an exported page drops water into the characters.</span><span class="t-zh">在导出的页面上点击，就像往字符里滴了一滴水。</span></figcaption></figure>
+      <p><span class="t-en">The exported page is interactive. When the mouse moves, nearby characters slide out of its way and leave a short empty trail behind it. A click drops a drop of water. The click pushes a crater shape into a height field, deep in the middle with a raised rim, and a two-dimensional wave equation spreads it outwards as a ring that slowly fades. Two smaller drops land a moment later, like the splash falling back. In earlier versions the ripples also followed the mouse. In this version they only appear on a click.</span><span class="t-zh">导出的页面是可以交互的。鼠标移动时，附近的字符会向两边让开，身后留下一小段空白的轨迹。点击则像滴下一滴水：点击会在一张高度场里压出一个弹坑形状，中间深陷、边缘隆起，再由一个二维波动方程把它向外扩散成一圈慢慢消失的波纹。过一小会儿还会落下两滴更小的水珠，就像溅起的水花又落回水面。早期版本里波纹也会跟着鼠标出现，现在只有点击时才会出现。</span></p>
+
+      <h2><span class="t-en">5. Making it reliable</span><span class="t-zh">5. 让它更可靠</span></h2>
+      <p><span class="t-en">I tested the tool with Playwright scripts that load a test video and image, export the HTML, and check the recorded files with ffprobe. My last round of changes fixed the problems those tests and my own use turned up. Settings written into the exported file are now escaped, so the text <code>&lt;/script&gt;</code> can no longer break the page. A media file that fails to load no longer leaves the buttons stuck. Recording and exporting lock the media until they finish, so switching files halfway can't produce a broken result.</span><span class="t-zh">我用 Playwright 脚本测试这个工具：脚本会载入一段测试视频和图片、导出 HTML，再用 ffprobe 检查录出来的文件。最后一轮改动修复了这些测试和我自己使用时发现的问题。写进导出文件的参数现在会被转义，<code>&lt;/script&gt;</code> 这样的文字不会再把页面弄坏。媒体加载失败时，按钮不会再一直卡住。录制和导出进行时会锁住媒体，中途切换文件不会再导致结果出错。</span></p>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

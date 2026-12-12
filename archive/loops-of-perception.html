@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / Loops of Perception</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#personal" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#personal"><span class="t-en">personal</span><span class="t-zh">个人项目</span></a></p>
+      <h1 class="post__title"><span class="t-en">Loops of Perception</span><span class="t-zh">感知循环</span></h1>
+      <p class="post__meta"><span class="t-en">personal project · interactive mixed media</span><span class="t-zh">个人项目 · 交互式综合媒介</span></p>
+    </div>
+    <article class="prose">
+      <figure class="fig-narrow-wide"><img alt="A painted pond framed by white and lilac paper flowers, hung on a gallery wall with projected light on the paper" height="880" src="../assets/posts/river/exhibited.webp" width="804" /><figcaption><span class="t-en"><em>Loops of Perception</em> on the wall, with the projection running.</span><span class="t-zh">挂在墙上的《感知循环》，投影正在运行。</span></figcaption></figure>
+
+      <p><span class="t-en"><em>Loops of Perception</em> is a project I made outside my course with Jocelyn, Vidula and Nana-Shireen. It takes its name from the <a href="loops-of-perception-workshop.html">Loops of Perception workshop</a>, where we talked about a loop between human desire, robotic vision, the images a machine produces and the way people read them again. We wanted to follow that loop all the way round with a real place. A robot would look under the surface of a river, and we would build the river back from what it saw.</span><span class="t-zh">《感知循环》是我在课程之外和 Jocelyn、Vidula、Nana-Shireen 一起做的项目。它的名字来自 <a href="loops-of-perception-workshop.html">Loops of Perception 工作坊</a>。工作坊里我们讨论了一个循环：人的愿望、机器人的视觉、机器生成的图像，以及人如何重新解读这些图像。我们想用一个真实的地方把这个循环完整地走一遍：让机器人看向河面之下，再由我们根据它看到的东西，把这条河重新做出来。</span></p>
+
+      <h3><span class="t-en">1. Sensors for an underwater robot</span><span class="t-zh">1. 给水下机器人做传感器</span></h3>
+      <p><span class="t-en">The first part of the project was technical. We helped build a temperature sensor and a camera sensor, which were mounted on an underwater robot and sent down into the river to collect images and readings.</span><span class="t-zh">项目的第一部分是技术工作。我们帮忙搭建了温度传感器和相机传感器，把它们装到一台水下机器人上，放进河里采集图像和读数。</span></p>
+      <figure class="fig--narrow"><img alt="A slow river under trees, seen from a wooden footbridge" height="1000" loading="lazy" src="../assets/posts/river/river-site.webp" width="750" /><figcaption><span class="t-en">The river the robot went into.</span><span class="t-zh">机器人下水的那条河。</span></figcaption></figure>
+      <p><span class="t-en">For temperature we used a waterproof stainless-steel probe connected to an Arduino Uno through a breadboard, read with the OneWire library. Before it went anywhere near the river we tested it in a cup of water. The serial monitor printed a steady line of readings between 22.37 and 22.56 °C, which told us the wiring and the code were working.</span><span class="t-zh">温度部分，我们用了一根防水的不锈钢探头，通过面包板接到 Arduino Uno 上，用 OneWire 库读取数据。在放进河里之前，我们先在一杯水里测试。串口监视器上持续打印出 22.37 到 22.56 °C 之间的读数，说明接线和代码都没问题。</span></p>
+      <figure class="fig-pair" style="grid-template-columns:1.78fr 0.56fr"><img alt="An Arduino Uno and a breadboard on a laptop, with a steel temperature probe wired in" height="788" loading="lazy" src="../assets/posts/river/temperature-probe.webp" width="1400" /><img alt="An Arduino with an expansion shield, its wires running to a white screw terminal" height="1400" loading="lazy" src="../assets/posts/river/probe-shield.webp" width="787" /><figcaption><span class="t-en">Left: the first test with the probe on a breadboard. Right: the probe connected through a screw terminal to an expansion shield.</span><span class="t-zh">左：探头接在面包板上的第一次测试。右：探头通过接线端子连到扩展板上。</span></figcaption></figure>
+      <p><span class="t-en">The camera was an infrared camera. Living plants reflect a lot of near-infrared light, so the waterweed did not come back green. It came back pink, magenta and violet, with soft green and white streaks where the light passed through the water. The robot also wrote the water temperature onto the frame, so each picture carried a little piece of data with it.</span><span class="t-zh">相机是一台红外相机。活着的植物会反射大量近红外光，所以拍回来的水草不是绿色的，而是粉色、洋红和紫色，光穿过水的地方还带着淡绿色和白色的条纹。机器人还会把水温写在画面上，所以每张照片都带着一小段数据。</span></p>
+      <figure class="fig-narrow-wide"><img alt="Infrared underwater photo of waterweed in pink and green, with 23.81 (C) written in the corner" height="1050" loading="lazy" src="../assets/posts/river/ir-reading.webp" width="1400" /><figcaption><span class="t-en">One frame from the robot, with the water temperature in the corner: 23.81 °C.</span><span class="t-zh">机器人拍到的一帧，角落里是水温：23.81 °C。</span></figcaption></figure>
+      <figure><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start"><img alt="Infrared photo of feathery waterweed in bright pink" height="751" loading="lazy" src="../assets/posts/river/ir-pink.webp" style="width:100%;height:auto;border-radius:8px" width="1000" /><img alt="Infrared photo of waterweed in violet and white" height="751" loading="lazy" src="../assets/posts/river/ir-violet.webp" style="width:100%;height:auto;border-radius:8px" width="1000" /><img alt="Infrared photo of long reeds in purple, green and white" height="751" loading="lazy" src="../assets/posts/river/ir-reeds.webp" style="width:100%;height:auto;border-radius:8px" width="1000" /></div><figcaption><span class="t-en">The river as the infrared camera saw it.</span><span class="t-zh">红外相机眼中的河。</span></figcaption></figure>
+
+      <h3><span class="t-en">2. From the photos to a pond</span><span class="t-zh">2. 从照片到池塘</span></h3>
+      <p><span class="t-en">When we looked through the photos together, two things stood out. The first was the colour. The pink and violet were nothing like the river we had stood next to, but they were beautiful, and we decided to keep them instead of correcting them. The second was the movement. Even in still frames the waterweed looked as if it was drifting in the current. Our mood board took the palette straight from the photos (magenta, pale green, grey-blue and lilac) and put it next to water lilies, origami seaweed and a projector.</span><span class="t-zh">我们一起翻看这些照片时，有两点特别突出。第一是颜色。粉色和紫色和我们站在河边看到的完全不一样，但很美，所以我们决定保留它们，而不是把颜色校正回来。第二是动感。即使是静止的画面，水草看起来也像在水流里飘动。我们的情绪板直接从照片里取色（洋红、淡绿、灰蓝和淡紫），再配上睡莲、折纸水草和投影仪。</span></p>
+      <figure class="fig-narrow-wide"><img alt="Mood board titled Loops of Perception with infrared photos, water lilies, lotus flowers and four colour swatches" height="843" loading="lazy" src="../assets/posts/river/moodboard.webp" width="1053" /><figcaption><span class="t-en">Our mood board, with the colours taken from the infrared photos.</span><span class="t-zh">我们的情绪板，颜色取自红外照片。</span></figcaption></figure>
+      <p><span class="t-en">The first layout sketch was for an A2 canvas. Two bands of origami curve down the canvas and follow the line of the river, and these bands are also where the projection would land. Between them is a painting of the pond.</span><span class="t-zh">最初的布局草图画在一张 A2 画布上。两条折纸带沿着河流的走向弯曲而下，投影也会打在这两条折纸带上。它们中间是一幅池塘的画。</span></p>
+      <figure class="fig-narrow-wide"><img alt="Pencil sketch of a canvas with two curved shaded bands labelled origami, and a note saying A2 size canvas" height="978" loading="lazy" src="../assets/posts/river/layout-sketch.webp" width="1400" /><figcaption><span class="t-en">The layout sketch: origami along the river, painting in the middle.</span><span class="t-zh">布局草图：河道两边是折纸，中间是画。</span></figcaption></figure>
+
+      <h3><span class="t-en">3. Paper sculpture</span><span class="t-zh">3. 纸雕塑</span></h3>
+      <p><span class="t-en">The edges of the frame are covered in origami. There are underwater creatures, and there are water lilies, lotus flowers and lily pads, the plants that grow along the bank, folded in white and pale lilac paper and grouped into one continuous paper sculpture. In the middle we painted the pond as it was when we visited, with dark green lily pads, small yellow-green leaves and red water lilies on blue-green water.</span><span class="t-zh">画框四周全是折纸，有水下生物，也有长在岸边的睡莲、荷花和荷叶。它们用白色和淡紫色的纸折成，组合成一整片连续的纸雕塑。中间我们画的是当时那个池塘的样子：蓝绿色的水面上有深绿的荷叶、黄绿色的小叶子和红色的睡莲。</span></p>
+      <figure class="fig-pair"><img alt="Pleated paper creatures laid out on white board along a pencil outline of the river" height="1184" loading="lazy" src="../assets/posts/river/origami-layout.webp" width="876" /><img alt="The finished canvas lying on a table, the pond painting framed by white and lilac origami flowers" height="1400" loading="lazy" src="../assets/posts/river/finished-flat.webp" width="1050" /><figcaption><span class="t-en">Left: placing the pleated creatures along the outline. Right: the finished piece before it was hung.</span><span class="t-zh">左：沿着轮廓摆放折好的生物。右：挂起来之前完成的作品。</span></figcaption></figure>
+
+      <h3><span class="t-en">4. Creatures that breathe</span><span class="t-zh">4. 会呼吸的生物</span></h3>
+      <p><span class="t-en">Some of the creatures move. We mounted them on servo motors, and the motors lift them and let them sink again, slowly, so they look as if they are breathing. One of them, honestly, looks a bit like a dead sea urchin, which made it one of our favourites.</span><span class="t-zh">其中一些生物是会动的。我们把它们装在舵机上，舵机慢慢地把它们抬起、再放下，看起来就像在呼吸。说实话，其中一个长得有点像死掉的海胆，所以它反而成了我们最喜欢的一个。</span></p>
+      <figure class="fig--narrow"><video controls="" muted="" playsinline="" poster="../assets/posts/river/breathing-creature-poster.webp" preload="metadata" src="../assets/posts/river/breathing-creature.mp4"></video><figcaption><span class="t-en">A paper creature moving up and down on its servo.</span><span class="t-zh">一个纸做的生物在舵机带动下上下起伏。</span></figcaption></figure>
+      <p><span class="t-en">All the electronics live behind the canvas. Two Arduino boards sit inside the back of the frame, and each one controls four servo motors. The servos are fixed along the inside edge of the frame, right behind the paper creatures, and the wiring is held under a clear plastic sheet with masking tape so nothing catches on the easel.</span><span class="t-zh">所有电子元件都藏在画布后面。画框背面装着两块 Arduino，每块各控制四个舵机。舵机固定在画框内侧的边上，正好在纸做的生物后面。线都用透明塑料膜和美纹纸压住，这样不会挂到画架上。</span></p>
+      <figure class="fig--narrow"><img alt="The back of the canvas on an easel, with wires under a plastic sheet held by masking tape and black servo motors along the right edge" height="1400" loading="lazy" src="../assets/posts/river/canvas-back.webp" width="1075" /><figcaption><span class="t-en">The back of the piece: two Arduinos under the plastic, with their servos along the edge.</span><span class="t-zh">作品背面：塑料膜下面是两块 Arduino，它们控制的舵机装在边上。</span></figcaption></figure>
+
+      <h3><span class="t-en">5. Projection mapping</span><span class="t-zh">5. 投影映射</span></h3>
+      <p><span class="t-en">The last layer is light. We mapped the projection onto the two bands of origami and left the painting in the middle unlit. The projected light moves across the paper in pink, white and rainbow ripples, close to the colours of the infrared photos, so the folded flowers look as if they are under water, with light moving through the surface above them. With the breathing creatures underneath, the whole bank seems to sway.</span><span class="t-zh">最后一层是光。我们把投影映射到两条折纸带上，中间的画不打光。投影的光在纸上流动，有粉色、白色和彩虹色的波纹，和红外照片的颜色很接近，所以折纸花看起来就像在水下，头顶的水面上有光在流动。再加上下面会呼吸的生物，整条河岸都像在轻轻摇摆。</span></p>
+      <figure class="fig-pair"><video controls="" muted="" playsinline="" poster="../assets/posts/river/projection-1-poster.webp" preload="metadata" src="../assets/posts/river/projection-1.mp4"></video><video controls="" muted="" playsinline="" poster="../assets/posts/river/projection-2-poster.webp" preload="metadata" src="../assets/posts/river/projection-2.mp4"></video><figcaption><span class="t-en">The projection mapping running in a dark room.</span><span class="t-zh">投影映射在暗室里运行的样子。</span></figcaption></figure>
+
+      <h3><span class="t-en">Reflection</span><span class="t-zh">反思</span></h3>
+      <p><span class="t-en">In the workshop the loop was a diagram. In this project we actually went round it. A machine looked at a river where we could not see, its infrared eye turned the plants pink, and we chose to trust that version of the river and build from it. The piece is not the river as we saw it from the bridge. It is the river as the robot saw it, told back again by hand.</span><span class="t-zh">在工作坊里，这个循环只是一张图。在这个项目里，我们真的把它走了一遍。机器看向了我们看不到的河底，它的红外眼睛把植物变成了粉色，而我们选择相信这个版本的河，并从它出发去创作。这件作品不是我们站在桥上看到的那条河，而是机器人看到的河，再由我们用双手重新讲述一遍。</span></p>
+      <p><span class="t-en">It was also the first time I worked across so many materials at once: sensors and code at the start, then paint and paper, then servos and a projector at the end. The data never appears as numbers on the wall, but it is everywhere in the piece, in the colours, in the movement and in the shape of the river. Working as a team of four made this possible, because no single one of us could have built the sensors, folded all the paper and painted the pond in the time we had.</span><span class="t-zh">这也是我第一次同时用这么多种材料：一开始是传感器和代码，然后是颜料和纸，最后是舵机和投影仪。墙上的作品里从来没有出现过数字，但数据无处不在：在颜色里，在动态里，也在河流的形状里。四个人一起合作让这一切成为可能，因为在有限的时间里，我们谁也不可能一个人既做好传感器，又折完所有的纸，还画完整个池塘。</span></p>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>

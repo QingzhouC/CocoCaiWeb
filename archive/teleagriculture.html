@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="copyright" content="© 2026 Qingzhou Cai. All rights reserved." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coco. / TeleAgriCulture: A Globe of Environmental Data</title>
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="rs-page">
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__left">
+      
+      <a href="../archive.html#ug/y2/ci" class="nav__back" id="back" aria-label="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <a href="../index.html" class="nav__logo">c<span>.</span></a>
+    </div>
+    <nav class="nav__links" id="navLinks">
+      <a href="../index.html#about" data-i18n="nav.about">about</a>
+      <a href="../index.html#projects" data-i18n="nav.projects">projects</a>
+      <a href="../index.html#experience" data-i18n="nav.experience">experience</a>
+      <a href="../index.html#blog" data-i18n="nav.blog">blog</a>
+      <a href="../index.html#contact" data-i18n="nav.contact">contact</a>
+      <a href="../archive.html" class="nav__archive is-active" data-i18n="nav.archive">archive</a>
+    </nav>
+    <div class="nav__right">
+      <button class="lang" id="langToggle" aria-label="switch language">
+        <span data-lang="en">EN</span><span class="lang__slash">/</span><span data-lang="zh">中</span>
+      </button>
+      <button class="nav__burger" id="burger" aria-label="open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="rs post">
+    <div class="rs__head">
+      <p class="rs__crumb"><a href="../archive.html" data-i18n="ar.title">archive</a><span>/</span><a href="../archive.html#ug/y2/ci"><span class="t-en">year 2 · creative industries</span><span class="t-zh">二年级 · 创意产业</span></a></p>
+      <h1 class="post__title"><span class="t-en">TeleAgriCulture: A Globe of Environmental Data</span><span class="t-zh">TeleAgriCulture：一个环境数据地球仪</span></h1>
+      <p class="post__meta"><span class="t-en">feb – may 2026 · creative industries · group project</span><span class="t-zh">2026 年 2 月至 5 月 · 创意产业 · 小组项目</span></p>
+    </div>
+    <article class="prose">
+      <figure class="fig-narrow-wide"><img alt="A dark green 3D globe with glowing country outlines, a popup for Togo above Africa and a time slider set to 2007 at the bottom" height="607" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.01.13-1-1024x607.png" width="1024" /><figcaption><span class="t-en">The globe I built in React, with Togo selected and the time slider set to 2007.</span><span class="t-zh">我用 React 做的地球仪：选中了多哥，时间滑块停在 2007 年。</span></figcaption></figure>
+
+      <p><span class="t-en">TeleAgriCulture is a live art, research and technology platform. Its sensor kits collect readings such as temperature and humidity from places around the world. For the Creative Industries module I worked on a redesign of its web app with Nana, supervised by Julian Stadon, the project director. Omar collected and archived the historical data, and Vidula built a prediction model. My part was the research, the interface design and the interactive globe that became the entry point of the app. This post covers the whole project, from my pitch in February to the working prototype in May.</span><span class="t-zh">TeleAgriCulture 是一个正在运行的艺术、研究和技术平台。它的传感器套件从世界各地收集温度、湿度等读数。在创意产业这门课里，我和 Nana 一起重新设计它的网页应用，由项目总监 Julian Stadon 指导。Omar 负责收集和整理历史数据，Vidula 做了一个预测模型。我负责的是调研、界面设计，以及后来成为整个应用入口的交互地球仪。这篇文章完整记录了这个项目，从 2 月的提案一直到 5 月做出来的可运行原型。</span></p>
+
+      <h2><span class="t-en">1. The brief and my pitch</span><span class="t-zh">1. 任务和我的提案</span></h2>
+      <p><span class="t-en">The platform already held years of sensor data, but most of it appeared as raw numbers or plain line graphs, mixed across countries, cities and sensor types. A farmer, a student or an artist would struggle to find one kit, let alone understand what its readings meant. In my pitch on 13 February I proposed to rebuild part of the web app around three ideas. Visual story modules would turn readings into icons, colour and animation. A community module would let people discuss what they saw. A prototyping sandbox would let us test which visuals people actually understood before field pilots. The full pitch is in my <a href="teleagriculture-web-app-rebuild-development-pitch-document.html">pitch document</a>.</span><span class="t-zh">这个平台已经积累了好几年的传感器数据，但大多数只是以原始数字或简单折线图的形式出现，而且不同国家、城市和传感器类型的数据混在一起。农民、学生或艺术家连找到某一个套件都很困难，更不用说理解它的读数意味着什么。在 2 月 13 日的提案里，我提出围绕三个想法重建网页应用的一部分：用图标、颜色和动画把读数变成直观画面的“视觉故事模块”，让大家讨论自己看到的数据的“社区模块”，以及在实地试点之前测试哪种视觉最容易被理解的“原型沙盒”。完整的提案见我的<a href="teleagriculture-web-app-rebuild-development-pitch-document.html">提案文档</a>。</span></p>
+
+      <h2><span class="t-en">2. Mapping the context</span><span class="t-zh">2. 梳理项目背景</span></h2>
+      <figure class="fig-narrow-wide"><img alt="Diagram of the project's goals split into creative aspects and deliverables" height="663" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-15-at-02.53.35-1024x663.png" width="1024" /><figcaption><span class="t-en">The core diagram: what the project is for and what it should deliver.</span><span class="t-zh">项目核心图：这个项目要做什么、要交付什么。</span></figcaption></figure>
+      <p><span class="t-en">Before designing anything I built a context map in Miro. It covered the industry sectors the platform sits between (participatory media, environmental data, climate tech and agritech), the technical landscape, the stakeholders, the audience, sustainability and risks. Two decisions came out of it. The primary audience is non-experts such as community members and field pilot users, and specialist data analysts are deliberately not the target. The work also had to sit on top of the existing system, because there was no room to rebuild its database or architecture.</span><span class="t-zh">在开始设计之前，我先在 Miro 上做了一张背景地图。它涵盖了平台所处的几个行业（参与式媒体、环境数据、气候科技和农业科技）、技术环境、利益相关者、受众、可持续性和风险。从中得出了两个决定：主要受众是社区成员、实地试点用户这样的非专业人士，专业数据分析师刻意不作为目标用户。另外，我们的工作必须建立在现有系统之上，因为没有条件重建它的数据库或架构。</span></p>
+      <figure class="fig--narrow"><img alt="Concentric stakeholder map with the project lead, university and funders at the centre, developers, designers and data managers in the middle ring, and local participants, farmers and students outside" height="1024" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-05-at-01.31.40-1021x1024.png" width="1021" /><figcaption><span class="t-en">The stakeholder map, from decision makers at the centre to community users at the edge.</span><span class="t-zh">利益相关者地图：中心是决策者，最外圈是社区用户。</span></figcaption></figure>
+      <p><span class="t-en">I also listed the assumptions the project depended on and rated how risky each one was. The riskiest was that people would understand icons more easily than numbers. To test it I wrote success criteria. Two thirds of participants should tell whether the temperature was rising or falling without seeing a number, they should do it within five seconds, and they should describe the interface as clear or easy. The full mapping is in <a href="concept-development.html">Concept Development</a>.</span><span class="t-zh">我还列出了这个项目所依赖的假设，并评估了每个假设的风险。风险最高的是“人们理解图标比理解数字更容易”。为了验证它，我写了成功标准：三分之二的参与者应该在不看数字的情况下判断出温度是在上升还是下降，判断要在五秒之内完成，而且他们会用“清楚”“容易懂”来形容这个界面。完整的分析见<a href="concept-development.html">概念发展</a>。</span></p>
+
+      <h2><span class="t-en">3. Research</span><span class="t-zh">3. 调研</span></h2>
+      <p><span class="t-en">I looked at good and bad examples of environmental data on screen. NASA's Eyes on the Earth showed how a 3D globe can make planetary data explorable. Windy.com showed how smooth animated layers make weather readable at a glance. Datawrapper showed how much clarity and hierarchy matter for non-experts. On the other side, overloaded scientific dashboards, dense tables and government open-data portals that only offer CSV downloads all assume the user already knows how to read data. These became the things to avoid. The analysis is in <a href="research-experimentation.html">Research &amp; Experimentation</a>.</span><span class="t-zh">我研究了环境数据在屏幕上的好例子和坏例子。NASA 的 Eyes on the Earth 展示了 3D 地球仪如何让全球数据变得可以探索，Windy.com 展示了流畅的动画图层如何让天气一眼就能看懂，Datawrapper 则说明了清晰度和层级对非专业人士有多重要。反过来，信息过载的科学仪表盘、密密麻麻的表格，以及只提供 CSV 下载的政府开放数据门户，都默认用户已经会读数据。这些成了我们要避免的做法。详细分析见<a href="research-experimentation.html">调研与实验</a>。</span></p>
+
+      <h2><span class="t-en">4. Design: from world to city</span><span class="t-zh">4. 设计：从世界到城市</span></h2>
+      <figure class="fig--narrow"><img alt="Hand-drawn sketch of a world map narrowing down to a country, a city and a data panel" height="1024" loading="lazy" src="../assets/archive/2026/05/IMG_3207-745x1024.jpg" width="745" /><figcaption><span class="t-en">My sketch of the drill-down: world, continent, country, city, data.</span><span class="t-zh">我画的逐层深入草图：世界、大洲、国家、城市、数据。</span></figcaption></figure>
+      <p><span class="t-en">The biggest problem in the existing platform was finding anything. I proposed a drill-down structure in which you start from the whole world and narrow down to a continent, a country, a city and finally one kit's readings. Each step hides what you no longer need, so the screen never shows everything at once.</span><span class="t-zh">现有平台最大的问题是什么都很难找。我提出了一个逐层深入的结构：从整个世界开始，依次缩小到大洲、国家、城市，最后到一个套件的读数。每往下一步都会隐藏不再需要的内容，所以屏幕上永远不会一次堆满所有信息。</span></p>
+      <figure class="fig-pair"><img alt="Flat world map made of coloured geometric continent blocks" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-21-at-02.39.04-1024x578.png" width="1024" /><img alt="Globe made of thousands of green particles on black with white country pins" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-21-at-02.38.32-1024x578.png" width="1024" /><figcaption><span class="t-en">The two directions I coded: a flat 2D map and a particle globe.</span><span class="t-zh">我写代码做的两个方向：平面的 2D 地图和粒子地球仪。</span></figcaption></figure>
+      <p><span class="t-en">I coded two versions of the top level. The 2D map was fast and easy to read. The 3D particle globe was slower to build but felt like a living system, which suited a platform about interconnected ecosystems. Julian preferred the globe, and we chose it.</span><span class="t-zh">我写代码做了最上层的两个版本。2D 地图加载快、容易看懂。3D 粒子地球仪做起来更费功夫，但感觉像一个活的系统，和这个讨论生态相互联系的平台更契合。Julian 更喜欢地球仪，我们就选了它。</span></p>
+      <figure class="fig-pair"><img alt="Illustrated greenhouse scene with a plant, rain clouds and floating gas labels" height="753" loading="lazy" src="../assets/archive/2026/05/IMG_3208-1024x753.jpg" width="1024" /><img alt="Sketch of a dashboard with atmosphere, soil, system health and gas concentration modules" height="768" loading="lazy" src="../assets/archive/2026/05/IMG_3209-1024x768.jpg" width="1024" /><figcaption><span class="t-en">Two ways to show one kit's data: an illustrated greenhouse and a modular dashboard.</span><span class="t-zh">展示一个套件数据的两种方式：插画温室和模块化仪表盘。</span></figcaption></figure>
+      <p><span class="t-en">For the data itself I sketched two ideas. The first was an illustrated greenhouse in which a plant, rain clouds and floating gas clouds stood for the readings, like a page from a picture book. The second turned the same readings into modules for atmosphere, soil, system health and gas levels, with icons and simple labels such as "DRY" next to the numbers. After feedback from Julian we chose the dashboard. The greenhouse was friendly but too busy and hard to scale, while the dashboard still kept the readings precise for technical users.</span><span class="t-zh">对于数据本身，我画了两个想法。第一个是一幅插画温室：用植物、雨云和漂浮的气体云代表各项读数，像绘本里的一页。第二个把同样的读数分成大气、土壤、系统状态和气体浓度几个模块，在数字旁边加上图标和“干燥”这样的简单标签。听取 Julian 的意见后，我们选了仪表盘。温室很亲切，但画面太杂，也很难扩展，而仪表盘仍然能为技术用户保留精确的读数。</span></p>
+
+      <h2><span class="t-en">5. Designing the app with Nana</span><span class="t-zh">5. 和 Nana 一起设计应用</span></h2>
+      <p><span class="t-en">Nana's pitch focused on organising the archive, and mine on visualising it, so we combined them. Nana built the first mobile prototype in Figma from my globe and dashboard ideas. We kept the look of her login page and agreed a shared colour palette, with a deep mint green (#00A67E) for the brand, a brighter emerald for active states, a soft neon green for data and glows, and a green-tinted black (#171D1A) instead of pure black.</span><span class="t-zh">Nana 的提案侧重整理数据档案，我的侧重把数据可视化，所以我们把两者结合了起来。Nana 根据我的地球仪和仪表盘构想，在 Figma 里做出了第一版手机原型。我们保留了她登录页的风格，并一起定了一套配色：品牌主色是深薄荷绿（#00A67E），激活状态用更亮的翠绿，数据和发光效果用柔和的荧光绿，背景用带一点绿的黑色（#171D1A）代替纯黑。</span></p>
+      <figure class="fig-narrow-wide"><img alt="Five mobile screens in dark green: home, globe, country map, raw data and dashboard" height="1024" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-11.44.25-1024x1024.png" width="1024" /><figcaption><span class="t-en">The high-fidelity Figma prototype after I reworked it with the new palette.</span><span class="t-zh">我用新配色重新调整后的高保真 Figma 原型。</span></figcaption></figure>
+      <p><span class="t-en">I then reworked the screens with the palette into a high-fidelity prototype. It follows the same path, from world to country, city, raw data and dashboard. Julian asked for a shop, so I designed one where users can buy kit bundles, sensors and core hardware such as ESP32 boards. This closes a loop, because someone who notices a missing reading can add the sensor that measures it. I also designed the bottom navigation (Explore, Shop, Project and About) and the About, Team and Project pages, while Nana added the user profile and an AI assistant. All the screens are in the <a href="https://www.figma.com/proto/zzuGSFXBiE8gLKPRHud4Cd/TeleAgriCulture?node-id=0-1&amp;t=ER6MtF5ExuEMhU4U-1" rel="noopener" target="_blank">Figma prototype</a> and in <a href="collaboration-professional-practice.html">Collaboration &amp; Professional Practice</a>.</span><span class="t-zh">接着我用这套配色把各个页面重新调整成高保真原型。它沿着同一条路径：从世界到国家、城市、原始数据，再到仪表盘。Julian 希望加一个商店，于是我设计了一个可以购买套件组合、传感器以及 ESP32 主板等核心硬件的商店。这样就形成了一个闭环：发现缺少某项读数的人，可以直接加装测量它的传感器。我还设计了底部导航（探索、商店、项目和关于）以及关于、团队和项目页面，Nana 则加入了用户资料页和一个 AI 助手。所有页面都可以在 <a href="https://www.figma.com/proto/zzuGSFXBiE8gLKPRHud4Cd/TeleAgriCulture?node-id=0-1&amp;t=ER6MtF5ExuEMhU4U-1" rel="noopener" target="_blank">Figma 原型</a>和<a href="collaboration-professional-practice.html">协作与职业实践</a>里看到。</span></p>
+
+      <h2><span class="t-en">6. User testing</span><span class="t-zh">6. 用户测试</span></h2>
+      <p><span class="t-en">We tested the Figma prototype with a short questionnaire. Every participant agreed that features were easy to find, and every participant said they understood what the data represented. People liked the globe and the colours. The criticism was just as useful. Some pages, especially Shop and Project, held too much content. The detail and dashboard pages felt split apart. Some participants wanted to customise the dashboard, to have a wiki and troubleshooting pages, and to see whether each sensor was online. Several also judged the prototype as if it were a finished app, which told us to explain the scope more clearly before the next round. The results are in <a href="user-testing.html">User Testing</a>.</span><span class="t-zh">我们用一份简短的问卷测试了 Figma 原型。所有参与者都认为功能很容易找到，也都表示看懂了数据代表什么。大家喜欢地球仪和配色。批评意见同样有用：有些页面，尤其是商店和项目页，内容太多。详情页和仪表盘页让人感觉是割裂的。有人希望能自定义仪表盘，希望有百科和故障排查页面，还希望能看到每个传感器是否在线。还有几位参与者把原型当成成品应用来评价，这提醒我们下一轮测试前要把范围说清楚。结果见<a href="user-testing.html">用户测试</a>。</span></p>
+
+      <h2><span class="t-en">7. Building it in React</span><span class="t-zh">7. 用 React 做出来</span></h2>
+      <p><span class="t-en">After the Figma review we agreed with Julian that the globe was the part most worth building for real, since every journey starts there. I built it in React with react-globe.gl, which runs on Three.js, plus topojson-client for real country borders and React Router for the pages. In my version, choosing a country zoomed the globe in on it and showed a glowing node for each city, with a panel offering Detail and Dashboard.</span><span class="t-zh">Figma 评审之后，我们和 Julian 一致认为最值得真正做出来的是地球仪，因为所有操作都从这里开始。我用 React 和基于 Three.js 的 react-globe.gl 搭建了它，用 topojson-client 显示真实的国界，用 React Router 管理页面。在我的版本里，选择一个国家后，地球仪会拉近到这个国家，每个城市显示一个发光的节点，并弹出带有“详情”和“仪表盘”两个选项的面板。</span></p>
+      <figure class="fig-narrow-wide"><img alt="Globe zoomed to show only the United States, with a panel for the city node Baldwinsville offering Detail and Dashboard" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-13.52.37-1-1024x607.png" width="1024" /><figcaption><span class="t-en">My country view: the US on its own, with the city node Baldwinsville selected.</span><span class="t-zh">我做的国家视图：只显示美国，选中了城市节点 Baldwinsville。</span></figcaption></figure>
+      <p><span class="t-en">When the globe and this flow were working I handed the code to Nana. She refined the country step into an overview page and built the detail and dashboard pages on top of it. The code is on <a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">GitHub</a>, and I explain my part in <a href="technical-process.html">Technical Process</a>.</span><span class="t-zh">地球仪和这套流程可以运行后，我把代码交给了 Nana。她把国家这一步优化成了一个概览页，并在此基础上做了详情页和仪表盘页。代码放在 <a href="https://github.com/nanashireen/Creative-Industries/tree/main/src" rel="noopener" target="_blank">GitHub</a> 上，我在<a href="technical-process.html">技术过程</a>里讲解了我负责的部分。</span></p>
+
+      <h2><span class="t-en">8. The final outcome</span><span class="t-zh">8. 最终成果</span></h2>
+      <p><span class="t-en">The outcome is a working web prototype that runs in the browser. It has five pages, and a visitor moves through them in this order: landing page, globe, country overview, then either the detail page or the dashboard.</span><span class="t-zh">最终成果是一个可以在浏览器里运行的网页原型。它有五个页面，访客按这个顺序经过它们：首页、地球仪、国家概览，然后进入详情页或仪表盘。</span></p>
+
+      <h3><span class="t-en">Landing page (Nana)</span><span class="t-zh">首页（Nana）</span></h3>
+      <figure class="fig-narrow-wide"><img alt="Dark green landing page reading Monitor the world's agricultural future, with three statistics and a Get Started button" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.00.35-1024x607.png" width="1024" /></figure>
+      <p><span class="t-en">The first page introduces the platform with the TeleAgriCulture logo, a short line about monitoring agricultural conditions, three headline figures and a Get Started button.</span><span class="t-zh">第一个页面介绍这个平台：TeleAgriCulture 的标志、一句关于监测农业环境的简介、三个关键数字和一个“开始”按钮。</span></p>
+
+      <h3><span class="t-en">The globe (my part)</span><span class="t-zh">地球仪（我负责）</span></h3>
+      <figure class="fig-narrow-wide"><img alt="Rotating dark globe with glowing green country borders and a time slider at 1980" height="607" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.00.45-1-1024x607.png" width="1024" /></figure>
+      <p><span class="t-en">Get Started opens a slowly rotating Earth with country borders traced in mint green. Nine countries carry a pulsing marker: Austria, Germany, the UK, the US, Canada, Belgium, Togo, Finland and Australia. Clicking one opens a small panel with the country's name, its code, the selected year and a Detail button. At the bottom, a time slider runs from 1980 to 2031, labelled from historical to prediction. The chosen year is shared with the later pages.</span><span class="t-zh">点击“开始”后会出现一个缓缓旋转的地球，国界用薄荷绿描出。九个国家带有闪动的标记：奥地利、德国、英国、美国、加拿大、比利时、多哥、芬兰和澳大利亚。点击其中一个，会弹出一个小面板，显示国家名称、国家代码、当前选择的年份和一个“详情”按钮。底部的时间滑块从 1980 年到 2031 年，标注着从“历史”到“预测”。选好的年份会传给之后的页面。</span></p>
+
+      <h3><span class="t-en">Country overview (Nana, built on my flow)</span><span class="t-zh">国家概览（Nana，基于我的流程）</span></h3>
+      <figure class="fig-narrow-wide"><img alt="Light-mode page titled Lomé, TG Overview with a map of Togo marking Lomé and Sokodé, and a live weather card" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.02.36-1024x578.png" width="1024" /></figure>
+      <p><span class="t-en">Detail opens an overview of the country's kit, for example the Kara (Minodu 01) kit in Lomé, Togo. A map of the country marks its cities, such as Lomé and Sokodé. Below it are four cards:</span><span class="t-zh">点击“详情”会打开这个国家套件的概览页，比如多哥洛美的 Kara（Minodu 01）套件。页面上有一张这个国家的地图，标出了洛美、索科德等城市。地图下面有四张卡片：</span></p>
+      <ul>
+        <li><span class="t-en"><strong>Live weather.</strong> The page asks the Open-Meteo weather service for the current temperature, humidity, wind speed and conditions at the kit's location.</span><span class="t-zh"><strong>实时天气。</strong>页面向 Open-Meteo 天气服务请求套件所在地当前的气温、湿度、风速和天气状况。</span></li>
+        <li><span class="t-en"><strong>Drought risk</strong> (Togo only). A score from 0 to 100 worked out from the Open-Meteo archive for the year chosen on the globe. It combines the average rainfall over the last 30 days, the evaporation over the last 14 days and the latest maximum temperature. Below 35 is low risk, 35 to 59 is moderate, and 60 or above is high. A bar chart shows the 30 days of rainfall behind the score.</span><span class="t-zh"><strong>干旱风险</strong>（仅限多哥）。根据 Open-Meteo 历史档案中地球仪上所选年份的数据算出一个 0 到 100 的分数，综合了最近 30 天的平均降雨量、最近 14 天的蒸发量和最近一天的最高气温。低于 35 是低风险，35 到 59 是中等，60 及以上是高风险。柱状图显示了这个分数背后 30 天的降雨情况。</span></li>
+        <li><span class="t-en"><strong>Kit status.</strong> The kit's name, ID, status and last sync date, taken from TeleAgriCulture's kit records.</span><span class="t-zh"><strong>套件状态。</strong>套件的名称、编号、状态和最后同步日期，来自 TeleAgriCulture 的套件记录。</span></li>
+        <li><span class="t-en"><strong>Details and Dashboard</strong> buttons that lead to the last two pages.</span><span class="t-zh">通往最后两个页面的<strong>“详情”和“仪表盘”</strong>按钮。</span></li>
+      </ul>
+      <p><span class="t-en">A button switches the page between dark and light mode, and a small preview in the corner keeps the bigger picture in view.</span><span class="t-zh">页面上有一个按钮可以在深色和浅色模式之间切换，角落里还有一个小预览图，让人始终看得到整体。</span></p>
+
+      <h3><span class="t-en">Detail page (Nana)</span><span class="t-zh">详情页（Nana）</span></h3>
+      <figure class="fig-narrow-wide"><img alt="Page titled Lomé, TG Details with live weather, drought risk and the kit name Kara (Minodu 01)" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.02.58-1024x578.png" width="1024" /></figure>
+      <p><span class="t-en">The detail page repeats the weather and drought cards and adds the raw readings from the kit's own sensors, such as ambient temperature, humidity and gas levels in parts per million where the kit measures them.</span><span class="t-zh">详情页同样有天气和干旱卡片，并加上了套件自身传感器的原始读数，比如环境温度、湿度，以及套件有测量时的气体浓度（以 ppm 为单位）。</span></p>
+
+      <h3><span class="t-en">Dashboard (Nana)</span><span class="t-zh">仪表盘（Nana）</span></h3>
+      <figure class="fig-narrow-wide"><img alt="Page titled Lomé, TG Dashboard with an efficiency trend chart and an ambient temperature card" height="578" loading="lazy" src="../assets/archive/2026/05/Screenshot-2026-05-22-at-14.03.09-1024x578.png" width="1024" /></figure>
+      <p><span class="t-en">The dashboard turns the recorded readings into summaries. It shows a 24-hour efficiency trend, the minimum, average and maximum temperature and humidity with a state label such as OPTIMAL or HIGH, and gas concentrations for kits that measure them. The app holds kit records for Austria, Germany, the US, Canada and Togo.</span><span class="t-zh">仪表盘把记录下来的读数整理成摘要：24 小时的效率趋势，气温和湿度的最低值、平均值和最高值，并配上“最佳”或“偏高”这样的状态标签。对于测量气体的套件，还会显示气体浓度。应用里收录了奥地利、德国、美国、加拿大和多哥的套件记录。</span></p>
+
+      <h3><span class="t-en">What is not finished yet</span><span class="t-zh">还没有完成的部分</span></h3>
+      <ul>
+        <li><span class="t-en">The prediction side of the time slider is not connected. Vidula's model is in the repository, but the web app does not call it yet. Apart from the popup, the chosen year only changes the drought score, and a year after the current one shows that the data is outside the archive range.</span><span class="t-zh">时间滑块的预测部分还没有接通。Vidula 的模型已经放在代码仓库里，但网页应用还没有调用它。除了弹出面板，所选年份目前只会影响干旱分数，而选择今年之后的年份时，页面会显示数据超出档案范围。</span></li>
+        <li><span class="t-en">The drought score only works for Togo, and only for 2020 onwards, because that is what the weather archive request covers.</span><span class="t-zh">干旱分数目前只对多哥有效，而且只能看 2020 年以后的数据，因为天气档案的请求只覆盖这个范围。</span></li>
+        <li><span class="t-en">Belgium, Finland and Australia have markers on the globe but no kit records yet. The UK entry currently shows the same US kit as the US entry.</span><span class="t-zh">比利时、芬兰和澳大利亚在地球仪上有标记，但还没有套件记录。英国目前显示的是和美国相同的那个美国套件。</span></li>
+        <li><span class="t-en">The shop, the community features and the other pages from the Figma prototype exist as designs only.</span><span class="t-zh">商店、社区功能以及 Figma 原型里的其他页面目前只停留在设计阶段。</span></li>
+      </ul>
+
+      <h2><span class="t-en">9. What I took from it</span><span class="t-zh">9. 我的收获</span></h2>
+      <p><span class="t-en">This project put me inside a real platform with live users, an existing system and a team split across design, data and modelling. I learned to design within constraints I could not change, and to hand work over in a state someone else could build on. Building the globe gave me more confidence with React, Three.js and routing. User testing showed me that a polished prototype raises expectations, so the next round has to say clearly what is working and what is still a design. The testing and the gaps above point to the next steps, which are connecting the predictions to the slider, showing whether each sensor is online, letting people customise the dashboard and cutting down the busiest pages. My full reflection is in <a href="final-reflection.html">Final Reflection</a>.</span><span class="t-zh">这个项目让我真正进入了一个有真实用户、已有系统，并且团队分工横跨设计、数据和建模的平台。我学会了在无法改变的限制里做设计，也学会了把工作交接成别人可以继续搭建的状态。做地球仪让我对 React、Three.js 和路由更有把握。用户测试让我明白，越精致的原型越会抬高人们的期待，所以下一轮测试必须说清楚哪些已经能用、哪些还只是设计。测试结果和上面这些缺口也指明了下一步：把预测接到时间滑块上，显示每个传感器是否在线，让大家可以自定义仪表盘，以及精简内容最多的几个页面。完整的反思见<a href="final-reflection.html">最终反思</a>。</span></p>
+      <p><span class="t-en">Final presentation: <a href="https://canva.link/rzbq3zwhv52m2ld" rel="noopener" target="_blank">Canva slides</a></span><span class="t-zh">最终展示：<a href="https://canva.link/rzbq3zwhv52m2ld" rel="noopener" target="_blank">Canva 演示文稿</a></span></p>
+    </article>
+  </main>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/page.js"></script>
+  <script src="../js/archive-zh.js"></script>
+  <script src="../js/archive-data.js"></script>
+  <script src="../js/archive-extra.js"></script>
+  <script src="../js/archive-sections.js"></script>
+  <script src="../js/post-nav.js"></script>
+</body>
+</html>
